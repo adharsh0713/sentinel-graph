@@ -1,0 +1,238 @@
+{
+  "project": "SentinelGraph",
+  "dataset": "CIC-IDS2018",
+  "config_path": "config\\pipeline.yaml",
+  "config_sha256": "7e94eeb68beb3ccd67603d9a1066d34c878bac93624cb28e8f205c349bb8fb05",
+  "random_seed": 42,
+  "window_seconds": 30,
+  "sequence_length": 10,
+  "horizons_steps": [
+    1,
+    2,
+    4,
+    10
+  ],
+  "features": [
+    "total_packets_mean",
+    "total_packets_sum",
+    "total_packets_max",
+    "total_bytes_mean",
+    "total_bytes_sum",
+    "total_bytes_max",
+    "avg_packet_size_mean",
+    "avg_packet_size_max",
+    "fwd_ratio_mean",
+    "fwd_ratio_max",
+    "bwd_ratio_mean",
+    "bwd_ratio_max",
+    "byte_rate_mean",
+    "byte_rate_max",
+    "packet_rate_mean",
+    "packet_rate_max",
+    "syn_rate_mean",
+    "syn_rate_max",
+    "ack_rate_mean",
+    "ack_rate_max",
+    "rst_rate_mean",
+    "rst_rate_max",
+    "flow_duration_mean",
+    "flow_duration_max"
+  ],
+  "split_days": {
+    "train": [
+      "Wednesday-14-02-2018_TrafficForML_CICFlowMeter.npz",
+      "Thursday-15-02-2018_TrafficForML_CICFlowMeter.npz",
+      "Friday-16-02-2018_TrafficForML_CICFlowMeter.npz",
+      "Wednesday-21-02-2018_TrafficForML_CICFlowMeter.npz"
+    ],
+    "val": [
+      "Thursday-22-02-2018_TrafficForML_CICFlowMeter.npz",
+      "Friday-23-02-2018_TrafficForML_CICFlowMeter.npz"
+    ],
+    "test": [
+      "Wednesday-28-02-2018_TrafficForML_CICFlowMeter.npz",
+      "Friday-02-03-2018_TrafficForML_CICFlowMeter.npz"
+    ]
+  },
+  "cleaning": [
+    {
+      "source_file": "Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv",
+      "input_rows": 1048575,
+      "repeated_header_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "invalid_label_rows": 0,
+      "out_of_range_timestamp_rows": 5,
+      "output_rows": 1048570,
+      "attack_flows": 380949,
+      "benign_flows": 667621,
+      "distinct_labels": 3
+    },
+    {
+      "source_file": "Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv",
+      "input_rows": 1048575,
+      "repeated_header_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "invalid_label_rows": 0,
+      "out_of_range_timestamp_rows": 0,
+      "output_rows": 1048575,
+      "attack_flows": 52498,
+      "benign_flows": 996077,
+      "distinct_labels": 3
+    },
+    {
+      "source_file": "Friday-16-02-2018_TrafficForML_CICFlowMeter.csv",
+      "input_rows": 1048575,
+      "repeated_header_rows": 1,
+      "invalid_timestamp_rows": 0,
+      "invalid_label_rows": 0,
+      "out_of_range_timestamp_rows": 0,
+      "output_rows": 1048574,
+      "attack_flows": 601802,
+      "benign_flows": 446772,
+      "distinct_labels": 3
+    },
+    {
+      "source_file": "Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+      "input_rows": 1048575,
+      "repeated_header_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "invalid_label_rows": 0,
+      "out_of_range_timestamp_rows": 0,
+      "output_rows": 1048575,
+      "attack_flows": 687742,
+      "benign_flows": 360833,
+      "distinct_labels": 3
+    },
+    {
+      "source_file": "Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv",
+      "input_rows": 1048575,
+      "repeated_header_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "invalid_label_rows": 0,
+      "out_of_range_timestamp_rows": 9,
+      "output_rows": 1048566,
+      "attack_flows": 362,
+      "benign_flows": 1048204,
+      "distinct_labels": 4
+    },
+    {
+      "source_file": "Friday-23-02-2018_TrafficForML_CICFlowMeter.csv",
+      "input_rows": 1048575,
+      "repeated_header_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "invalid_label_rows": 0,
+      "out_of_range_timestamp_rows": 0,
+      "output_rows": 1048575,
+      "attack_flows": 566,
+      "benign_flows": 1048009,
+      "distinct_labels": 4
+    },
+    {
+      "source_file": "Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv",
+      "input_rows": 613104,
+      "repeated_header_rows": 33,
+      "invalid_timestamp_rows": 0,
+      "invalid_label_rows": 0,
+      "out_of_range_timestamp_rows": 0,
+      "output_rows": 613071,
+      "attack_flows": 68871,
+      "benign_flows": 544200,
+      "distinct_labels": 2
+    },
+    {
+      "source_file": "Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+      "input_rows": 1048575,
+      "repeated_header_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "invalid_label_rows": 0,
+      "out_of_range_timestamp_rows": 0,
+      "output_rows": 1048575,
+      "attack_flows": 286191,
+      "benign_flows": 762384,
+      "distinct_labels": 2
+    }
+  ],
+  "day_summaries": [
+    {
+      "day": "Wednesday-14-02-2018_TrafficForML_CICFlowMeter",
+      "flow_rows": 1048570,
+      "state_windows": 1440,
+      "empty_windows": 354,
+      "attack_windows": 380,
+      "sequences": 1421,
+      "h1_attack_targets": 380,
+      "h1_onsets": 2
+    },
+    {
+      "day": "Thursday-15-02-2018_TrafficForML_CICFlowMeter",
+      "flow_rows": 1048575,
+      "state_windows": 1440,
+      "empty_windows": 296,
+      "attack_windows": 118,
+      "sequences": 1421,
+      "h1_attack_targets": 118,
+      "h1_onsets": 5
+    },
+    {
+      "day": "Friday-16-02-2018_TrafficForML_CICFlowMeter",
+      "flow_rows": 1048574,
+      "state_windows": 1436,
+      "empty_windows": 1171,
+      "attack_windows": 101,
+      "sequences": 1417,
+      "h1_attack_targets": 101,
+      "h1_onsets": 2
+    },
+    {
+      "day": "Wednesday-21-02-2018_TrafficForML_CICFlowMeter",
+      "flow_rows": 1048575,
+      "state_windows": 1056,
+      "empty_windows": 748,
+      "attack_windows": 115,
+      "sequences": 1037,
+      "h1_attack_targets": 106,
+      "h1_onsets": 2
+    },
+    {
+      "day": "Thursday-22-02-2018_TrafficForML_CICFlowMeter",
+      "flow_rows": 1048566,
+      "state_windows": 1440,
+      "empty_windows": 343,
+      "attack_windows": 129,
+      "sequences": 1421,
+      "h1_attack_targets": 129,
+      "h1_onsets": 103
+    },
+    {
+      "day": "Friday-23-02-2018_TrafficForML_CICFlowMeter",
+      "flow_rows": 1048575,
+      "state_windows": 1440,
+      "empty_windows": 328,
+      "attack_windows": 196,
+      "sequences": 1421,
+      "h1_attack_targets": 191,
+      "h1_onsets": 86
+    },
+    {
+      "day": "Wednesday-28-02-2018_TrafficForML_CICFlowMeter",
+      "flow_rows": 613071,
+      "state_windows": 1440,
+      "empty_windows": 302,
+      "attack_windows": 266,
+      "sequences": 1421,
+      "h1_attack_targets": 266,
+      "h1_onsets": 2
+    },
+    {
+      "day": "Friday-02-03-2018_TrafficForML_CICFlowMeter",
+      "flow_rows": 1048575,
+      "state_windows": 1440,
+      "empty_windows": 392,
+      "attack_windows": 684,
+      "sequences": 1421,
+      "h1_attack_targets": 665,
+      "h1_onsets": 1
+    }
+  ],
+  "warning": "Empty windows between the first and last flow timestamp in each day file are treated as zero-traffic states. The raw dataset does not independently prove capture availability during every such interval."
+}

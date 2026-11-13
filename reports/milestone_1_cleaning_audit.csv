@@ -1,0 +1,9 @@
+source_file,input_rows,repeated_header_rows,invalid_timestamp_rows,invalid_label_rows,out_of_range_timestamp_rows,output_rows,attack_flows,benign_flows,distinct_labels
+Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv,1048575,0,0,0,5,1048570,380949,667621,3
+Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv,1048575,0,0,0,0,1048575,52498,996077,3
+Friday-16-02-2018_TrafficForML_CICFlowMeter.csv,1048575,1,0,0,0,1048574,601802,446772,3
+Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv,1048575,0,0,0,0,1048575,687742,360833,3
+Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv,1048575,0,0,0,9,1048566,362,1048204,4
+Friday-23-02-2018_TrafficForML_CICFlowMeter.csv,1048575,0,0,0,0,1048575,566,1048009,4
+Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv,613104,33,0,0,0,613071,68871,544200,2
+Friday-02-03-2018_TrafficForML_CICFlowMeter.csv,1048575,0,0,0,0,1048575,286191,762384,2

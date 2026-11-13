@@ -1,0 +1,9 @@
+day,flow_rows,state_windows,empty_windows,attack_windows,sequences,h1_attack_targets,h1_onsets
+Wednesday-14-02-2018_TrafficForML_CICFlowMeter,1048570,1440,354,380,1421,380,2
+Thursday-15-02-2018_TrafficForML_CICFlowMeter,1048575,1440,296,118,1421,118,5
+Friday-16-02-2018_TrafficForML_CICFlowMeter,1048574,1436,1171,101,1417,101,2
+Wednesday-21-02-2018_TrafficForML_CICFlowMeter,1048575,1056,748,115,1037,106,2
+Thursday-22-02-2018_TrafficForML_CICFlowMeter,1048566,1440,343,129,1421,129,103
+Friday-23-02-2018_TrafficForML_CICFlowMeter,1048575,1440,328,196,1421,191,86
+Wednesday-28-02-2018_TrafficForML_CICFlowMeter,613071,1440,302,266,1421,266,2
+Friday-02-03-2018_TrafficForML_CICFlowMeter,1048575,1440,392,684,1421,665,1
