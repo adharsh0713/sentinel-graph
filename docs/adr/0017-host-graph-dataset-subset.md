@@ -23,6 +23,8 @@ recorded there (cap 10 GiB; actual well under).
 - Host coverage is a subset (~23 capture hosts/day plus their peers), not
   the full ~440-host network. Windows/states are complete for the 8 days;
   hosts are not.
+- Packet counts are capture-observed without cross-capture deduplication
+  (bounded double-count for internal-internal traffic inside the subset).
 - Labels are the existing global state labels; there is no per-host
   ground truth.
 - Timestamp alignment (verified 2026-12-15): processed-CSV timestamps are

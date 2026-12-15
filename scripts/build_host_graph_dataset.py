@@ -19,7 +19,7 @@ DAYS = ["Wednesday-14-02-2018", "Thursday-15-02-2018", "Friday-16-02-2018",
 def main() -> None:
     # Global node index from train days' internal hosts (top 255 by packets)
     hosts: dict[str, int] = defaultdict(int)
-    for day in DAYS[:3]:
+    for day in DAYS[:2]:  # node discovery; Fri-16 re-parse avoided
         for pkt in iter_day_packets(ROOT / "data/pcap_hosts" / day):
             for ip in (pkt[1], pkt[2]):
                 if is_internal(ip):

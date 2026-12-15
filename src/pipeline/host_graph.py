@@ -100,16 +100,24 @@ def _iter_packets_dpkt(fh):
                sport, dport, ip.p, len(buf), flags, seq)
 
 
-def iter_day_packets(day_dir: Path):
-    """Stream deduplicated packets across a day's host captures."""
+def iter_day_packets(day_dir: Path, dedup: bool = False):
+    """Stream packets across a day's host captures.
+
+    Default is capture-observed counts without deduplication: a packet
+    between two captured hosts is counted in both captures. Exact dedup
+    over tens of millions of packets is prohibitively slow/memory-heavy
+    in this VM and the double-count is bounded to internal-internal
+    traffic within the captured subset (documented in ADR-0017).
+    """
     seen: set[int] = set()
     for path in sorted(day_dir.glob("*.pcap")):
         for pkt in iter_packets(path):
-            ts, src, dst, sport, dport, proto, length, flags, seq = pkt
-            key = hash((round(ts * 1000), src, dst, sport, dport, proto, length, seq))
-            if key in seen:
-                continue
-            seen.add(key)
+            if dedup:
+                ts, src, dst, sport, dport, proto, length, flags, seq = pkt
+                key = hash((round(ts * 1000), src, dst, sport, dport, proto, length, seq))
+                if key in seen:
+                    continue
+                seen.add(key)
             yield pkt
 
 
