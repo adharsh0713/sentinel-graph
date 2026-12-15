@@ -100,9 +100,9 @@ def _iter_packets_dpkt(fh):
                sport, dport, ip.p, len(buf), flags, seq)
 
 
-def collect_day(day_dir: Path) -> list[tuple]:
-    seen: set[bytes] = set()
-    packets = []
+def iter_day_packets(day_dir: Path):
+    """Stream deduplicated packets across a day's host captures."""
+    seen: set[int] = set()
     for path in sorted(day_dir.glob("*.pcap")):
         for pkt in iter_packets(path):
             ts, src, dst, sport, dport, proto, length, flags, seq = pkt
@@ -110,9 +110,11 @@ def collect_day(day_dir: Path) -> list[tuple]:
             if key in seen:
                 continue
             seen.add(key)
-            packets.append(pkt)
-    packets.sort(key=lambda p: p[0])
-    return packets
+            yield pkt
+
+
+def collect_day(day_dir: Path) -> list[tuple]:
+    return list(iter_day_packets(day_dir))
 
 
 def state_index(ts: float, grid_start_tod: float) -> int:
@@ -127,21 +129,12 @@ def state_index(ts: float, grid_start_tod: float) -> int:
     return int((naive_tod - grid_start_tod) // 30)
 
 
-def alignment_correlation(packets, states) -> float:
-    grid_tod = (states["timestamp"].iloc[0].hour * 3600
-                + states["timestamp"].iloc[0].minute * 60
-                + states["timestamp"].iloc[0].second)
-    n = len(states)
-    idx = np.array([state_index(p[0], grid_tod) for p in packets])
-    valid = (idx >= 0) & (idx < n)
-    counts = np.bincount(idx[valid], minlength=n)
+def alignment_correlation(counts, states) -> float:
     profile = np.log1p(states["total_packets_sum"].to_numpy(dtype=float))
     return float(np.corrcoef(np.log1p(counts), profile)[0, 1])
 
 
 def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | None = None):
-    packets = collect_day(day_dir)
-    corr = alignment_correlation(packets, states)
     shift = -4 * 3600.0
     grid_start_tod = (states["timestamp"].iloc[0].hour * 3600
                       + states["timestamp"].iloc[0].minute * 60
@@ -150,7 +143,7 @@ def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | 
 
     if node_index is None:
         hosts = defaultdict(int)
-        for _, src, dst, *_ in packets:
+        for _, src, dst, *_ in iter_day_packets(day_dir):
             if is_internal(src):
                 hosts[src] += 1
             if is_internal(dst):
@@ -170,10 +163,14 @@ def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | 
     def node_of(ip: str) -> int:
         return node_index.get(ip, ext) if is_internal(ip) else ext
 
-    for ts, src, dst, sport, dport, proto, length, flags, seq in packets:
+    packet_count = 0
+    state_counts = np.zeros(n_states, dtype=np.int64)
+    for ts, src, dst, sport, dport, proto, length, flags, seq in iter_day_packets(day_dir):
+        packet_count += 1
         s = state_index(ts, grid_start_tod)
         if s < 0 or s >= n_states:
             continue
+        state_counts[s] += 1
         u, v = node_of(src), node_of(dst)
         f = node_feat[s]
         f[u, 1] += 1; f[u, 3] += length
@@ -221,5 +218,5 @@ def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | 
         "edge_index": edge_index, "edge_features": edge_feat,
         "labels": labels, "intensity": intensity,
         "node_index": node_index, "offset_seconds": shift,
-        "offset_correlation": corr, "packets": len(packets),
+        "offset_correlation": alignment_correlation(state_counts, states), "packets": packet_count,
     }

@@ -8,7 +8,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.pipeline.host_graph import build_day, collect_day, is_internal  # noqa: E402
+from src.pipeline.host_graph import build_day, iter_day_packets, is_internal  # noqa: E402
 from collections import defaultdict  # noqa: E402
 
 DAYS = ["Wednesday-14-02-2018", "Thursday-15-02-2018", "Friday-16-02-2018",
@@ -20,7 +20,7 @@ def main() -> None:
     # Global node index from train days' internal hosts (top 255 by packets)
     hosts: dict[str, int] = defaultdict(int)
     for day in DAYS[:3]:
-        for pkt in collect_day(ROOT / "data/pcap_hosts" / day):
+        for pkt in iter_day_packets(ROOT / "data/pcap_hosts" / day):
             for ip in (pkt[1], pkt[2]):
                 if is_internal(ip):
                     hosts[ip] += 1
