@@ -100,3 +100,4 @@ data/splits*/
 data/family_labels/
 
 data/pcap_sample/
+data/pcap_inventory_full.json
