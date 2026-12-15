@@ -98,3 +98,5 @@ data/splits*/
 *.tsbuildinfo
 
 data/family_labels/
+
+data/pcap_sample/

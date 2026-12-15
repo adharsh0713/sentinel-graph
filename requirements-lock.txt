@@ -8,3 +8,4 @@ scipy==1.18.1
 tabulate==0.10.0
 xgboost==3.4.1
 # CPU torch is installed separately (see README): pip install torch --index-url https://download.pytorch.org/whl/cpu
+dpkt==1.9.8

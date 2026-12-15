@@ -33,6 +33,7 @@ Rules:
 | [0013](0013-calibration-leadtime-findings.md) | Calibration and lead-time findings (R1) | Accepted |
 | [0014](0014-r2-family-mitre-negative-result.md) | R2 family classifier — negative result, MITRE assignment off | Accepted |
 | [0015](0015-gru-and-sequence-length-ablation.md) | GRU challenger and sequence-length ablation | Accepted |
+| [0016](0016-pcap-sample-host-graph-prototype.md) | PCAP sample extraction and host-graph prototype | Accepted |
 
 ## Template
 
