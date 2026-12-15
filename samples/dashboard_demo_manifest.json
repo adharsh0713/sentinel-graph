@@ -1,0 +1,151 @@
+{
+  "selection_basis": "Held-out test set; selected using true 30-second target and the validation-selected 30-second threshold.",
+  "thresholds": {
+    "30s": 0.24810107052326202,
+    "60s": 0.2551535964012146,
+    "120s": 0.2610705494880676,
+    "300s": 0.32281380891799927
+  },
+  "samples": {
+    "dashboard_benign_true_negative.csv": {
+      "source_day": "Wednesday-28-02-2018",
+      "sequence_index": 581,
+      "true_attack_label_by_horizon": {
+        "30s": 0,
+        "60s": 0,
+        "120s": 0,
+        "300s": 0
+      },
+      "predicted_risk_by_horizon": {
+        "30s": 0.05876311659812927,
+        "60s": 0.060312848538160324,
+        "120s": 0.06422320753335953,
+        "300s": 0.0744946077466011
+      },
+      "threshold_by_horizon": {
+        "30s": 0.24810107052326202,
+        "60s": 0.2551535964012146,
+        "120s": 0.2610705494880676,
+        "300s": 0.32281380891799927
+      },
+      "predicted_intensity_by_horizon": {
+        "30s": 0.007703130599111319,
+        "60s": 0.012626275420188904,
+        "120s": 0.012587266974151134,
+        "300s": 0.013804598711431026
+      },
+      "true_intensity_by_horizon": {
+        "30s": 0.0,
+        "60s": 0.0,
+        "120s": 0.0,
+        "300s": 0.0
+      },
+      "classification_at_30s": "TN"
+    },
+    "dashboard_attack_true_positive.csv": {
+      "source_day": "Friday-02-03-2018",
+      "sequence_index": 170,
+      "true_attack_label_by_horizon": {
+        "30s": 1,
+        "60s": 1,
+        "120s": 1,
+        "300s": 1
+      },
+      "predicted_risk_by_horizon": {
+        "30s": 0.9581893682479858,
+        "60s": 0.9727185368537903,
+        "120s": 0.9689725041389465,
+        "300s": 0.9636371731758118
+      },
+      "threshold_by_horizon": {
+        "30s": 0.24810107052326202,
+        "60s": 0.2551535964012146,
+        "120s": 0.2610705494880676,
+        "300s": 0.32281380891799927
+      },
+      "predicted_intensity_by_horizon": {
+        "30s": 0.4884414076805115,
+        "60s": 0.4971076548099518,
+        "120s": 0.4511813819408417,
+        "300s": 0.46811145544052124
+      },
+      "true_intensity_by_horizon": {
+        "30s": 0.24128685891628265,
+        "60s": 0.33500000834465027,
+        "120s": 0.32425743341445923,
+        "300s": 0.447761207818985
+      },
+      "classification_at_30s": "TP"
+    },
+    "dashboard_attack_false_negative.csv": {
+      "source_day": "Wednesday-28-02-2018",
+      "sequence_index": 129,
+      "true_attack_label_by_horizon": {
+        "30s": 1,
+        "60s": 1,
+        "120s": 1,
+        "300s": 1
+      },
+      "predicted_risk_by_horizon": {
+        "30s": 0.23168818652629852,
+        "60s": 0.23895372450351715,
+        "120s": 0.24338805675506592,
+        "300s": 0.3035021126270294
+      },
+      "threshold_by_horizon": {
+        "30s": 0.24810107052326202,
+        "60s": 0.2551535964012146,
+        "120s": 0.2610705494880676,
+        "300s": 0.32281380891799927
+      },
+      "predicted_intensity_by_horizon": {
+        "30s": 0.005267389118671417,
+        "60s": 0.006747839972376823,
+        "120s": 0.009698519483208656,
+        "300s": 0.009036213159561157
+      },
+      "true_intensity_by_horizon": {
+        "30s": 0.06209150329232216,
+        "60s": 0.07134725153446198,
+        "120s": 0.3636363744735718,
+        "300s": 0.4067796468734741
+      },
+      "classification_at_30s": "FN"
+    },
+    "dashboard_benign_false_positive.csv": {
+      "source_day": "Friday-02-03-2018",
+      "sequence_index": 340,
+      "true_attack_label_by_horizon": {
+        "30s": 0,
+        "60s": 0,
+        "120s": 0,
+        "300s": 0
+      },
+      "predicted_risk_by_horizon": {
+        "30s": 0.957380473613739,
+        "60s": 0.9713200926780701,
+        "120s": 0.9676699638366699,
+        "300s": 0.9618027806282043
+      },
+      "threshold_by_horizon": {
+        "30s": 0.24810107052326202,
+        "60s": 0.2551535964012146,
+        "120s": 0.2610705494880676,
+        "300s": 0.32281380891799927
+      },
+      "predicted_intensity_by_horizon": {
+        "30s": 0.4838027358055115,
+        "60s": 0.494998037815094,
+        "120s": 0.4467843770980835,
+        "300s": 0.4643304646015167
+      },
+      "true_intensity_by_horizon": {
+        "30s": 0.0,
+        "60s": 0.0,
+        "120s": 0.0,
+        "300s": 0.0
+      },
+      "classification_at_30s": "FP"
+    }
+  }
+}

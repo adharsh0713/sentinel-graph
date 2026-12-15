@@ -423,6 +423,67 @@ def _file_stem(value: str) -> str:
     return Path(value).stem
 
 
+def build_day_states_chunked(raw_path: Path, dataset: dict[str, Any], chunksize: int = 400_000):
+    """Chunked raw CSV -> 30s states (ADR-0007).
+
+    Reads only the columns the pipeline uses, aggregates each chunk to
+    states, then merges exactly: sums add, maxes max, means are
+    flow-count weighted. Peak memory stays in the hundreds of MB even for
+    the 3.8 GiB 20 Feb file. Returns (states, CleaningStats).
+    """
+    wanted = set(COLUMN_MAP)
+    chunk_states = []
+    totals = dict(input_rows=0, repeated_header_rows=0, invalid_timestamp_rows=0,
+                  invalid_label_rows=0, out_of_range_timestamp_rows=0,
+                  output_rows=0, attack_flows=0, benign_flows=0)
+    labels: set[str] = set()
+    reader = pd.read_csv(
+        raw_path, low_memory=False, encoding="utf-8-sig", chunksize=chunksize,
+        usecols=lambda c: _normalize_column_name(c) in wanted,
+    )
+    for raw in reader:
+        flows, stats = clean_flows(
+            raw, raw_path.name,
+            day_first=bool(dataset.get("timestamp_day_first", True)),
+            year_min=int(dataset.get("timestamp_year_min", 2018)),
+            year_max=int(dataset.get("timestamp_year_max", 2019)),
+        )
+        for key in totals:
+            totals[key] += int(getattr(stats, key))
+        labels.update(str(v) for v in flows["label"].unique())
+        chunk_states.append(aggregate_network_states(
+            engineer_flow_features(flows),
+            window_seconds=int(dataset["window_seconds"])))
+    all_states = pd.concat(chunk_states, ignore_index=True)
+    sum_cols = [c for c in all_states.columns if c.endswith("_sum")] + ["flow_count", "attack_flow_count"]
+    max_cols = [c for c in all_states.columns if c.endswith("_max")]
+    mean_cols = [c for c in all_states.columns if c.endswith("_mean") and c != "is_attack_mean"]
+    grouped = all_states.groupby("timestamp", sort=True)
+    merged = grouped[sum_cols].sum()
+    for c in max_cols:
+        merged[c] = grouped[c].max()
+    weights = all_states["flow_count"].to_numpy(dtype=float)
+    for c in mean_cols:
+        weighted = all_states[c].fillna(0).to_numpy(dtype=float) * weights
+        tmp = pd.DataFrame({"timestamp": all_states["timestamp"], "w": weighted})
+        merged[c] = tmp.groupby("timestamp")["w"].sum() / merged["flow_count"].replace(0, np.nan)
+    merged = merged.reset_index()
+    freq = f"{int(dataset['window_seconds'])}s"
+    full = pd.date_range(merged["timestamp"].min(), merged["timestamp"].max(), freq=freq, name="timestamp")
+    merged = merged.set_index("timestamp").reindex(full).reset_index()
+    empty = merged["flow_count"].isna() | merged["flow_count"].eq(0)
+    feature_cols = [c for c in merged.columns if c not in
+                    ("timestamp", "flow_count", "attack_flow_count", "is_empty_window", "is_attack_mean")]
+    merged.loc[empty, feature_cols] = 0.0
+    merged["flow_count"] = merged["flow_count"].fillna(0).astype("int64")
+    merged["attack_flow_count"] = merged["attack_flow_count"].fillna(0).astype("int64")
+    merged["is_attack_mean"] = np.where(
+        merged["flow_count"] > 0, merged["attack_flow_count"] / merged["flow_count"], 0.0)
+    merged["is_empty_window"] = empty.to_numpy(dtype=bool)
+    stats = CleaningStats(source_file=raw_path.name, distinct_labels=len(labels), **totals)
+    return merged, stats
+
+
 def run_build(config: dict[str, Any], root: Path = PROJECT_ROOT) -> dict[str, Any]:
     """Run the canonical raw CSV -> Parquet -> states -> sequences -> splits flow."""
     dataset = config["dataset"]
@@ -439,7 +500,7 @@ def run_build(config: dict[str, Any], root: Path = PROJECT_ROOT) -> dict[str, An
         formatted = "\n".join(f"  - {path}" for path in missing_files)
         raise FileNotFoundError(
             "The canonical pipeline requires all configured CIC-IDS2018 day files. "
-            f"Missing files:\n{formatted}\nDownload/place the eight CSV files under {raw_dir}."
+            f"Missing files:\n{formatted}\nDownload/place the configured CSV files under {raw_dir}."
         )
 
     # Clear only generated directories belonging to this canonical pipeline.
@@ -455,28 +516,9 @@ def run_build(config: dict[str, Any], root: Path = PROJECT_ROOT) -> dict[str, An
     generated_sequence_files: dict[str, Path] = {}
 
     for raw_path in raw_files:
-        print(f"[clean] {raw_path.name}")
-        raw = pd.read_csv(raw_path, low_memory=False, encoding="utf-8-sig")
-        flows, clean_stats = clean_flows(
-            raw,
-            raw_path.name,
-            day_first=bool(dataset.get("timestamp_day_first", True)),
-            year_min=int(dataset.get("timestamp_year_min", 2018)),
-            year_max=int(dataset.get("timestamp_year_max", 2019)),
-        )
-        interim_path = interim_dir / f"{raw_path.stem}.parquet"
-        _write_parquet_atomic(flows, interim_path)
-
-        print(f"[features] {raw_path.name}")
-        featured = engineer_flow_features(flows)
-        features_path = features_dir / f"{raw_path.stem}.parquet"
-        _write_parquet_atomic(featured, features_path)
-
-        print(f"[states] {raw_path.name}")
-        states = aggregate_network_states(
-            featured,
-            window_seconds=int(dataset["window_seconds"]),
-        )
+        print(f"[states:chunked] {raw_path.name}")
+        states, clean_stats = build_day_states_chunked(raw_path, dataset)
+        flows = None  # chunked path does not materialise per-flow frames
         missing_state_features = set(features) - set(states.columns)
         if missing_state_features:
             raise ValueError(
@@ -501,7 +543,7 @@ def run_build(config: dict[str, Any], root: Path = PROJECT_ROOT) -> dict[str, An
         state_attack = (states["is_attack_mean"] > 0).astype(int)
         sequence_summaries.append({
             "day": raw_path.stem,
-            "flow_rows": int(len(flows)),
+            "flow_rows": int(clean_stats.output_rows),
             "state_windows": int(len(states)),
             "empty_windows": int(states["is_empty_window"].sum()),
             "attack_windows": int(state_attack.sum()),
@@ -510,7 +552,7 @@ def run_build(config: dict[str, Any], root: Path = PROJECT_ROOT) -> dict[str, An
             "h1_onsets": int(arrays.get("y_onset_h1", np.array([])).sum()),
         })
         print(
-            f"  flows={len(flows):,}; states={len(states):,}; "
+            f"  flows={clean_stats.output_rows:,}; states={len(states):,}; "
             f"sequences={len(arrays['X']):,}; empty_states={int(states['is_empty_window'].sum()):,}"
         )
 

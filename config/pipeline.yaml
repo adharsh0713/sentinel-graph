@@ -15,10 +15,12 @@ dataset:
     - Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv
     - Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv
     - Friday-16-02-2018_TrafficForML_CICFlowMeter.csv
+    - Tuesday-20-02-2018_TrafficForML_CICFlowMeter.csv
     - Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv
     - Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv
     - Friday-23-02-2018_TrafficForML_CICFlowMeter.csv
     - Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv
+    - Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv
     - Friday-02-03-2018_TrafficForML_CICFlowMeter.csv
   timestamp_day_first: true
   timestamp_year_min: 2018
@@ -59,18 +61,21 @@ features:
     - flow_duration_max
 
 splits:
-  # Day-level holdout: no time window or sequence is shared across splits.
-  # Validation contains web-attack days; test contains infiltration and bot days.
+  # Chronological 5/2/3 day-level split (ADR-0002): no window or sequence is
+  # shared across splits. Train adds 20 Feb DDoS; validation unchanged
+  # (web-attack days); test adds 1 Mar infiltration.
   train:
     - Wednesday-14-02-2018_TrafficForML_CICFlowMeter
     - Thursday-15-02-2018_TrafficForML_CICFlowMeter
     - Friday-16-02-2018_TrafficForML_CICFlowMeter
+    - Tuesday-20-02-2018_TrafficForML_CICFlowMeter
     - Wednesday-21-02-2018_TrafficForML_CICFlowMeter
   val:
     - Thursday-22-02-2018_TrafficForML_CICFlowMeter
     - Friday-23-02-2018_TrafficForML_CICFlowMeter
   test:
     - Wednesday-28-02-2018_TrafficForML_CICFlowMeter
+    - Thursday-01-03-2018_TrafficForML_CICFlowMeter
     - Friday-02-03-2018_TrafficForML_CICFlowMeter
 
 benchmark:

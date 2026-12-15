@@ -27,7 +27,7 @@ def command_inventory(config: dict, root: Path) -> int:
             missing.append(name)
     print(f"\nAvailable: {len(expected) - len(missing)}/{len(expected)}")
     if missing:
-        print("The build command requires all eight configured source files.")
+        print("The build command requires all configured source files.")
         return 2
     return 0
 

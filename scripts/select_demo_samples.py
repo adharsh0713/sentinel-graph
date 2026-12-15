@@ -8,8 +8,9 @@ false-negative / false-positive examples, plus a JSON truth/prediction manifest.
 """
 from __future__ import annotations
 
-import json
+import json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
 import torch
@@ -17,7 +18,7 @@ import yaml
 
 from src.pipeline.m2_inference import MultiHorizonLSTM, HORIZONS
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = ROOT / "models" / "multi_horizon" / "model.pt"
 SEQUENCE_DIR = ROOT / "data" / "sequences_unified"
 TEST_DAYS = [
@@ -110,6 +111,7 @@ def main() -> None:
         "samples": {},
     }
 
+    (ROOT / "samples").mkdir(exist_ok=True)
     created = 0
     for filename, candidates in categories.items():
         if not candidates:
@@ -117,7 +119,7 @@ def main() -> None:
             continue
         selected = sorted(candidates, key=selectors[filename])[0]
         np.savetxt(
-            ROOT / filename,
+            (ROOT / "samples") / filename,
             selected["sequence"],
             delimiter=",",
             header=",".join(feature_names),
@@ -141,10 +143,10 @@ def main() -> None:
         print(f"  30s: truth={item['true_attack_label_by_horizon']['30s']}  risk={item['predicted_risk_by_horizon']['30s']:.4f}  threshold={thresholds[1]:.4f}  => {item['classification_at_30s']}")
         print(f"  60s/120s/300s risks: {[round(item['predicted_risk_by_horizon'][f'{h * 30}s'], 4) for h in HORIZONS[1:]]}")
 
-    (ROOT / "dashboard_demo_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (ROOT / "samples" / "demo_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     if created < 2:
         raise RuntimeError("Could not create both correctly classified demo classes. Inspect test labels, thresholds and model behavior.")
-    print(f"\nCreated {created} sample(s) and dashboard_demo_manifest.json")
+    print(f"\nCreated {created} sample(s) and samples/demo_manifest.json")
     print("Use the TP and TN files for the main live demo. Use FN/FP files to discuss limitations when available.")
 
 

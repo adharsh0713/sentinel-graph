@@ -13,9 +13,9 @@ from sklearn.metrics import f1_score, confusion_matrix, precision_score, recall_
 ROOT = Path(__file__).resolve().parents[2]
 HORIZONS = (1, 2, 4, 10)
 DAYS = {
-    "train": ["Wednesday-14-02-2018", "Thursday-15-02-2018", "Friday-16-02-2018", "Wednesday-21-02-2018"],
+    "train": ["Wednesday-14-02-2018", "Thursday-15-02-2018", "Friday-16-02-2018", "Tuesday-20-02-2018", "Wednesday-21-02-2018"],
     "val": ["Thursday-22-02-2018", "Friday-23-02-2018"],
-    "test": ["Wednesday-28-02-2018", "Friday-02-03-2018"],
+    "test": ["Wednesday-28-02-2018", "Thursday-01-03-2018", "Friday-02-03-2018"],
 }
 
 class MultiHorizonLSTM(nn.Module):
