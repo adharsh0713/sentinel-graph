@@ -1,0 +1,1769 @@
+{
+  "selection": "UCAP172.31.69.* + 15 cheapest common hosts",
+  "extra_hosts": [
+    "capWIN-J6GMIG1DQE5-172.31.64.112",
+    "capWIN-J6GMIG1DQE5-172.31.64.12",
+    "capWIN-J6GMIG1DQE5-172.31.64.39",
+    "capWIN-J6GMIG1DQE5-172.31.64.86",
+    "capWIN-J6GMIG1DQE5-172.31.64.89",
+    "capWIN-J6GMIG1DQE5-172.31.65.103",
+    "capWIN-J6GMIG1DQE5-172.31.65.105",
+    "capWIN-J6GMIG1DQE5-172.31.65.114",
+    "capWIN-J6GMIG1DQE5-172.31.65.42",
+    "capWIN-J6GMIG1DQE5-172.31.65.9",
+    "capWIN-J6GMIG1DQE5-172.31.67.22",
+    "capWIN-J6GMIG1DQE5-172.31.67.26",
+    "capWIN-J6GMIG1DQE5-172.31.67.30",
+    "capWIN-J6GMIG1DQE5-172.31.67.71",
+    "capWIN-J6GMIG1DQE5-172.31.67.95"
+  ],
+  "days": [
+    "Wednesday-14-02-2018",
+    "Thursday-15-02-2018",
+    "Friday-16-02-2018",
+    "Thursday-22-02-2018",
+    "Friday-23-02-2018",
+    "Wednesday-28-02-2018",
+    "Thursday-01-03-2018",
+    "Friday-02-03-2018"
+  ],
+  "downloaded_bytes_this_run": 2126259794,
+  "total_compressed_selected": 3294395447,
+  "entries": [
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/UCAP172.31.69.22",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/UCAP172.31.69.22.pcap",
+      "compressed": 551024,
+      "uncompressed": 1282048,
+      "crc32": 2751719647,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/UCAP172.31.69.18",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/UCAP172.31.69.18.pcap",
+      "compressed": 635141,
+      "uncompressed": 1376256,
+      "crc32": 3526896191,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/UCAP172.31.69.7",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/UCAP172.31.69.7.pcap",
+      "compressed": 3970784,
+      "uncompressed": 5136384,
+      "crc32": 3525852980,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/UCAP172.31.69.27",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/UCAP172.31.69.27.pcap",
+      "compressed": 4167826,
+      "uncompressed": 5570560,
+      "crc32": 965817894,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.89",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.64.89.pcap",
+      "compressed": 6139533,
+      "uncompressed": 10894363,
+      "crc32": 3513340690,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.26",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.67.26.pcap",
+      "compressed": 6386111,
+      "uncompressed": 11547973,
+      "crc32": 1347281280,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.39",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.64.39.pcap",
+      "compressed": 6571402,
+      "uncompressed": 11975326,
+      "crc32": 2848252430,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/UCAP172.31.69.21",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/UCAP172.31.69.21.pcap",
+      "compressed": 8079704,
+      "uncompressed": 9973760,
+      "crc32": 2781897129,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.71",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.67.71.pcap",
+      "compressed": 8934433,
+      "uncompressed": 15279498,
+      "crc32": 189185859,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.114",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.65.114.pcap",
+      "compressed": 9334351,
+      "uncompressed": 15231344,
+      "crc32": 1989365923,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.30",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.67.30.pcap",
+      "compressed": 10906607,
+      "uncompressed": 16842768,
+      "crc32": 1721426434,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.42",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.65.42.pcap",
+      "compressed": 11249454,
+      "uncompressed": 20355512,
+      "crc32": 3075506681,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.103",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.65.103.pcap",
+      "compressed": 12292049,
+      "uncompressed": 19024519,
+      "crc32": 3556356410,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.105",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.65.105.pcap",
+      "compressed": 12669523,
+      "uncompressed": 18242666,
+      "crc32": 1224876168,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.95",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.67.95.pcap",
+      "compressed": 13291953,
+      "uncompressed": 18893384,
+      "crc32": 3674925537,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.86",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.64.86.pcap",
+      "compressed": 14223393,
+      "uncompressed": 21028509,
+      "crc32": 172120035,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.112",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.64.112.pcap",
+      "compressed": 14899389,
+      "uncompressed": 25776135,
+      "crc32": 721853533,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.9",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.65.9.pcap",
+      "compressed": 17075199,
+      "uncompressed": 23761385,
+      "crc32": 806045135,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.12",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.64.12.pcap",
+      "compressed": 17873738,
+      "uncompressed": 24737686,
+      "crc32": 3328321946,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.22",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/capWIN-J6GMIG1DQE5-172.31.67.22.pcap",
+      "compressed": 23449945,
+      "uncompressed": 32104762,
+      "crc32": 2998489605,
+      "status": "already_present"
+    },
+    {
+      "day": "Wednesday-14-02-2018",
+      "entry": "pcap/UCAP172.31.69.25",
+      "file": "data/pcap_hosts/Wednesday-14-02-2018/UCAP172.31.69.25.pcap",
+      "compressed": 419348396,
+      "uncompressed": 852795392,
+      "crc32": 3256110313,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/UCAP172.31.69.22",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/UCAP172.31.69.22.pcap",
+      "compressed": 182224,
+      "uncompressed": 536576,
+      "crc32": 790719935,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/UCAP172.31.69.18",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/UCAP172.31.69.18.pcap",
+      "compressed": 231821,
+      "uncompressed": 663552,
+      "crc32": 3578859651,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/UCAP172.31.69.15",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/UCAP172.31.69.15.pcap",
+      "compressed": 285404,
+      "uncompressed": 806912,
+      "crc32": 2509699602,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/UCAP172.31.69.27",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/UCAP172.31.69.27.pcap",
+      "compressed": 350150,
+      "uncompressed": 1077248,
+      "crc32": 1255380423,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/UCAP172.31.69.7",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/UCAP172.31.69.7.pcap",
+      "compressed": 415355,
+      "uncompressed": 1159168,
+      "crc32": 2706481762,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/UCAP172.31.69.21",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/UCAP172.31.69.21.pcap",
+      "compressed": 2693001,
+      "uncompressed": 3375104,
+      "crc32": 3886171387,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.26",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.67.26.pcap",
+      "compressed": 5815734,
+      "uncompressed": 10574962,
+      "crc32": 3438197727,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.103",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.65.103.pcap",
+      "compressed": 7174353,
+      "uncompressed": 12494801,
+      "crc32": 2938300941,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.22",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.67.22.pcap",
+      "compressed": 7661243,
+      "uncompressed": 13432170,
+      "crc32": 454608102,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.9",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.65.9.pcap",
+      "compressed": 7947457,
+      "uncompressed": 13002976,
+      "crc32": 4145788572,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.39",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.64.39.pcap",
+      "compressed": 10694484,
+      "uncompressed": 15883061,
+      "crc32": 654867935,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.30",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.67.30.pcap",
+      "compressed": 11616173,
+      "uncompressed": 17030700,
+      "crc32": 766216345,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.12",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.64.12.pcap",
+      "compressed": 12808061,
+      "uncompressed": 19429946,
+      "crc32": 144177436,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.95",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.67.95.pcap",
+      "compressed": 13636259,
+      "uncompressed": 23860361,
+      "crc32": 2537121765,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.114",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.65.114.pcap",
+      "compressed": 14474461,
+      "uncompressed": 21881853,
+      "crc32": 763808654,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.71",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.67.71.pcap",
+      "compressed": 14526168,
+      "uncompressed": 21543837,
+      "crc32": 3101111197,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.112",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.64.112.pcap",
+      "compressed": 16856594,
+      "uncompressed": 26532822,
+      "crc32": 587497480,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.89",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.64.89.pcap",
+      "compressed": 17193370,
+      "uncompressed": 22901494,
+      "crc32": 3665818992,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.42",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.65.42.pcap",
+      "compressed": 17223839,
+      "uncompressed": 23998777,
+      "crc32": 831207568,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.86",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.64.86.pcap",
+      "compressed": 18837258,
+      "uncompressed": 27148675,
+      "crc32": 4128455923,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.105",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/capWIN-J6GMIG1DQE5-172.31.65.105.pcap",
+      "compressed": 28580277,
+      "uncompressed": 36982798,
+      "crc32": 2499069808,
+      "status": "already_present"
+    },
+    {
+      "day": "Thursday-15-02-2018",
+      "entry": "pcap/UCAP172.31.69.25",
+      "file": "data/pcap_hosts/Thursday-15-02-2018/UCAP172.31.69.25.pcap",
+      "compressed": 120661078,
+      "uncompressed": 189153280,
+      "crc32": 3050995615,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/UCAP172.31.69.27",
+      "file": "data/pcap_hosts/Friday-16-02-2018/UCAP172.31.69.27.pcap",
+      "compressed": 197794,
+      "uncompressed": 655360,
+      "crc32": 4115022046,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/UCAP172.31.69.7",
+      "file": "data/pcap_hosts/Friday-16-02-2018/UCAP172.31.69.7.pcap",
+      "compressed": 258231,
+      "uncompressed": 765952,
+      "crc32": 1856973922,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/UCAP172.31.69.15",
+      "file": "data/pcap_hosts/Friday-16-02-2018/UCAP172.31.69.15.pcap",
+      "compressed": 259920,
+      "uncompressed": 749568,
+      "crc32": 2154485486,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/UCAP172.31.69.25-part2.pcap",
+      "file": "data/pcap_hosts/Friday-16-02-2018/UCAP172.31.69.25-part2.pcap",
+      "compressed": 268558,
+      "uncompressed": 815212,
+      "crc32": 1983433685,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/UCAP172.31.69.22",
+      "file": "data/pcap_hosts/Friday-16-02-2018/UCAP172.31.69.22.pcap",
+      "compressed": 285099,
+      "uncompressed": 815104,
+      "crc32": 2080048875,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/UCAP172.31.69.21",
+      "file": "data/pcap_hosts/Friday-16-02-2018/UCAP172.31.69.21.pcap",
+      "compressed": 2592404,
+      "uncompressed": 3403776,
+      "crc32": 3899380896,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/UCAP172.31.69.18",
+      "file": "data/pcap_hosts/Friday-16-02-2018/UCAP172.31.69.18.pcap",
+      "compressed": 3077021,
+      "uncompressed": 3813376,
+      "crc32": 1484171915,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.89",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.64.89.pcap",
+      "compressed": 8114698,
+      "uncompressed": 14381652,
+      "crc32": 1603500014,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.12",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.64.12.pcap",
+      "compressed": 9663713,
+      "uncompressed": 17246327,
+      "crc32": 3131094580,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.9",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.65.9.pcap",
+      "compressed": 10127804,
+      "uncompressed": 16128300,
+      "crc32": 3888238879,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.39",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.64.39.pcap",
+      "compressed": 11059263,
+      "uncompressed": 17949350,
+      "crc32": 3890829536,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.30",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.67.30.pcap",
+      "compressed": 11719306,
+      "uncompressed": 18179932,
+      "crc32": 3279816136,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.71",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.67.71.pcap",
+      "compressed": 12047575,
+      "uncompressed": 19248529,
+      "crc32": 3828462218,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.86",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.64.86.pcap",
+      "compressed": 12975861,
+      "uncompressed": 20867326,
+      "crc32": 1371339589,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.114",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.65.114.pcap",
+      "compressed": 13187773,
+      "uncompressed": 20706134,
+      "crc32": 1189952929,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.105",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.65.105.pcap",
+      "compressed": 13556401,
+      "uncompressed": 19800218,
+      "crc32": 1629770610,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.95",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.67.95.pcap",
+      "compressed": 13917980,
+      "uncompressed": 21939781,
+      "crc32": 1260756034,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.112",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.64.112.pcap",
+      "compressed": 15335520,
+      "uncompressed": 23352180,
+      "crc32": 3368762924,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.22",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.67.22.pcap",
+      "compressed": 16618436,
+      "uncompressed": 29226849,
+      "crc32": 2970979219,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.26",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.67.26.pcap",
+      "compressed": 19540562,
+      "uncompressed": 28021832,
+      "crc32": 950486818,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.42",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.65.42.pcap",
+      "compressed": 20142219,
+      "uncompressed": 27243312,
+      "crc32": 2849668398,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.103",
+      "file": "data/pcap_hosts/Friday-16-02-2018/capWIN-J6GMIG1DQE5-172.31.65.103.pcap",
+      "compressed": 21274796,
+      "uncompressed": 29850824,
+      "crc32": 4049528866,
+      "status": "already_present"
+    },
+    {
+      "day": "Friday-16-02-2018",
+      "entry": "pcap/UCAP172.31.69.25-part1.pcap",
+      "file": "data/pcap_hosts/Friday-16-02-2018/UCAP172.31.69.25-part1.pcap",
+      "compressed": 640028043,
+      "uncompressed": 4312494308,
+      "crc32": 3027323594,
+      "status": "extracted",
+      "sha256": "d96c91d69a15122c1766b614f540b442f62a57cc7ce29e0c34294e7d2b05dc35"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/UCAP172.31.69.18",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/UCAP172.31.69.18.pcap",
+      "compressed": 559908,
+      "uncompressed": 1449984,
+      "crc32": 6456979,
+      "status": "extracted",
+      "sha256": "b1ec4e37795c22a41520d87139dc8a4b5611511990bdb3e167dff3bb100af380"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/UCAP172.31.69.15",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/UCAP172.31.69.15.pcap",
+      "compressed": 597213,
+      "uncompressed": 1536000,
+      "crc32": 2659605392,
+      "status": "extracted",
+      "sha256": "6e86b4b998f6e6b69666245b54f8563aec0f266c84bd15df625980f500a16d01"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.86",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.64.86.pcap",
+      "compressed": 6777286,
+      "uncompressed": 12162974,
+      "crc32": 731009845,
+      "status": "extracted",
+      "sha256": "66b6feaf5552f6d8602530272bd4c82e7650e3b3538fbb64cfc51de3918d1231"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.30",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.67.30.pcap",
+      "compressed": 8361584,
+      "uncompressed": 14354131,
+      "crc32": 737052175,
+      "status": "extracted",
+      "sha256": "a832e48acca56cd8d106b67ba4d85b430a7e8181c91a8209ea3247fc70673395"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/UCAP172.31.69.28",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/UCAP172.31.69.28.pcap",
+      "compressed": 9490759,
+      "uncompressed": 25669632,
+      "crc32": 1981358611,
+      "status": "extracted",
+      "sha256": "1488978ba2ae7cfc17c0dcb378bd821a6394caf6ae7b5aa097243f9966303f4b"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.114",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.65.114.pcap",
+      "compressed": 11956212,
+      "uncompressed": 17891363,
+      "crc32": 1813656607,
+      "status": "extracted",
+      "sha256": "dd56d1b139d3e77ded0850a573db441030a48fbe7643a2891f16ce3b75db0833"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.105",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.65.105.pcap",
+      "compressed": 12306173,
+      "uncompressed": 21295937,
+      "crc32": 2895921870,
+      "status": "extracted",
+      "sha256": "4988105f3474fd95176efab215cc16b6a76f9aed36c3617b2a6ba4cc18771e1a"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.112",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.64.112.pcap",
+      "compressed": 12658114,
+      "uncompressed": 20347555,
+      "crc32": 1139098115,
+      "status": "extracted",
+      "sha256": "fceac03ccb7693562a1d671c90b2c6c330d5089ebab22cccc740c46fe3cc460f"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.22",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.67.22.pcap",
+      "compressed": 13288793,
+      "uncompressed": 23834730,
+      "crc32": 2065996526,
+      "status": "extracted",
+      "sha256": "fb6abe62179b2cbf92062091bfb3fea7c69df7d5d5b6cb255739aee793f1d7b2"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.12",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.64.12.pcap",
+      "compressed": 14745628,
+      "uncompressed": 21255006,
+      "crc32": 2621800933,
+      "status": "extracted",
+      "sha256": "15e2ae5fc7511d1e1a0bfc005db6baedbe125a78ec244882bd646f2b2bad65de"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.39",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.64.39.pcap",
+      "compressed": 15876582,
+      "uncompressed": 30881538,
+      "crc32": 1352202562,
+      "status": "extracted",
+      "sha256": "65135007fdcac0af9f58cf84c6e6a2bb100fb4f413df739a6ca3aba7b47b58bb"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.71",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.67.71.pcap",
+      "compressed": 18280754,
+      "uncompressed": 32211720,
+      "crc32": 1004676266,
+      "status": "extracted",
+      "sha256": "fe107ceb12cdbab8274666d3d68e5d2ff62d6d3e5ce928170a803dbf7c3b2ee1"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.103",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.65.103.pcap",
+      "compressed": 21016945,
+      "uncompressed": 34812241,
+      "crc32": 4183591318,
+      "status": "extracted",
+      "sha256": "abd5f7647e5a17fc11ace9bb28fb87248f973ec99b1b30a25cff6d0f2f09b720"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.89",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.64.89.pcap",
+      "compressed": 21824787,
+      "uncompressed": 33816612,
+      "crc32": 2691589409,
+      "status": "extracted",
+      "sha256": "d6db1f6cc4cf20f24e34f6886fe449b53323505582cc9ed95b8967db311762f9"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.95",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.67.95.pcap",
+      "compressed": 22020454,
+      "uncompressed": 33224511,
+      "crc32": 2072633640,
+      "status": "extracted",
+      "sha256": "13a021bc7e2e4f1ec49df33b32ac532db623f28c0f43103082ec42424416e306"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.26",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.67.26.pcap",
+      "compressed": 23768761,
+      "uncompressed": 36364921,
+      "crc32": 2117419373,
+      "status": "extracted",
+      "sha256": "28411d65b17ad0f75347205fd8bdee69f0bf126390efae82f463bd67b3f23b6b"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.42",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.65.42.pcap",
+      "compressed": 25867420,
+      "uncompressed": 33960406,
+      "crc32": 1360970882,
+      "status": "extracted",
+      "sha256": "fbe95e49996104618571e8154042770ca51344725881e1b27247841cae2281a7"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.9",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/capWIN-J6GMIG1DQE5-172.31.65.9.pcap",
+      "compressed": 30915376,
+      "uncompressed": 46044933,
+      "crc32": 1538245332,
+      "status": "extracted",
+      "sha256": "da8eaa930fdee8c6fcf7c92577f64cef7c2879766622ce0a8137c15d913ba0b5"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/UCAP172.31.69.22",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/UCAP172.31.69.22.pcap",
+      "compressed": 33826526,
+      "uncompressed": 34836480,
+      "crc32": 444350590,
+      "status": "extracted",
+      "sha256": "83fb7cafbbd965c7e40f37b3c96a3e8b3572d84b2606c78045011ebd236d84f6"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/UCAP172.31.69.7",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/UCAP172.31.69.7.pcap",
+      "compressed": 33884771,
+      "uncompressed": 35069952,
+      "crc32": 3870899640,
+      "status": "extracted",
+      "sha256": "e27609433ab60915e7e2db06cfeb94d85f02cc14fbea66ff31144b432e95d871"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/UCAP172.31.69.25",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/UCAP172.31.69.25.pcap",
+      "compressed": 33981012,
+      "uncompressed": 35082240,
+      "crc32": 2652372862,
+      "status": "extracted",
+      "sha256": "807b6ba4c0ce34c9f567b130dc70b3e6800a8b1b58e4223a52441fe3404d0e72"
+    },
+    {
+      "day": "Thursday-22-02-2018",
+      "entry": "pcap/UCAP172.31.69.21",
+      "file": "data/pcap_hosts/Thursday-22-02-2018/UCAP172.31.69.21.pcap",
+      "compressed": 34216410,
+      "uncompressed": 35688448,
+      "crc32": 2364070516,
+      "status": "extracted",
+      "sha256": "b729b349db5d6ab3c055208b63a7fc71cfe696f969379167c63b9e6057add677"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/UCAP172.31.69.7",
+      "file": "data/pcap_hosts/Friday-23-02-2018/UCAP172.31.69.7.pcap",
+      "compressed": 272007,
+      "uncompressed": 806912,
+      "crc32": 3582240486,
+      "status": "extracted",
+      "sha256": "b5b4ff1ecc16d6a52bc51fe1e5723f1a7e5f812958ae2d3cce5c1657f3cd0d92"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/UCAP172.31.69.15",
+      "file": "data/pcap_hosts/Friday-23-02-2018/UCAP172.31.69.15.pcap",
+      "compressed": 293922,
+      "uncompressed": 901120,
+      "crc32": 532346135,
+      "status": "extracted",
+      "sha256": "bf83a39f7534552e4ed923dceae28e7d805c4f4651709a19d2f2c80af49bc70e"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/UCAP172.31.69.21",
+      "file": "data/pcap_hosts/Friday-23-02-2018/UCAP172.31.69.21.pcap",
+      "compressed": 325154,
+      "uncompressed": 905216,
+      "crc32": 3507202833,
+      "status": "extracted",
+      "sha256": "659cb1dcb45adfd97bb5969d38c60613291dacbaabf84cd7fb9bfbf55a6d7bbb"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/UCAP172.31.69.18",
+      "file": "data/pcap_hosts/Friday-23-02-2018/UCAP172.31.69.18.pcap",
+      "compressed": 385622,
+      "uncompressed": 1110016,
+      "crc32": 1658690624,
+      "status": "extracted",
+      "sha256": "f372f4b67ac7e63de8045e48732fb634043961e99c5db9a8e36c4bd18be4c1a0"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/UCAP172.31.69.22",
+      "file": "data/pcap_hosts/Friday-23-02-2018/UCAP172.31.69.22.pcap",
+      "compressed": 2382683,
+      "uncompressed": 3260416,
+      "crc32": 3468906022,
+      "status": "extracted",
+      "sha256": "9b2f964532f3eb6a69881e0193deee8787a56a689c6c112b7e218b87b5936400"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/UCAP172.31.69.25",
+      "file": "data/pcap_hosts/Friday-23-02-2018/UCAP172.31.69.25.pcap",
+      "compressed": 2436787,
+      "uncompressed": 3366912,
+      "crc32": 613764254,
+      "status": "extracted",
+      "sha256": "5e20b9c3b867096aa7cda0a10c28a425540d3678e519d14f98a4b8b17da70c04"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.86",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.64.86.pcap",
+      "compressed": 6336337,
+      "uncompressed": 12233452,
+      "crc32": 2321100959,
+      "status": "extracted",
+      "sha256": "e52724215a7c4704ab9216d7805640fefaa2dd7f17b1b4fdddf8dff8866168ce"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.103",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.65.103.pcap",
+      "compressed": 9227644,
+      "uncompressed": 17096046,
+      "crc32": 3910182600,
+      "status": "extracted",
+      "sha256": "966248635200ad376f97d8c6448350a5f40093bef31a3dee539b0ab31296c716"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.42",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.65.42.pcap",
+      "compressed": 9939484,
+      "uncompressed": 16047968,
+      "crc32": 1071134665,
+      "status": "extracted",
+      "sha256": "ac0bdfd5ea2615506c469e41bd9400210aabd7e1fa8362ce0c704c5a17aea683"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.26",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.67.26.pcap",
+      "compressed": 10757145,
+      "uncompressed": 19893688,
+      "crc32": 2990088674,
+      "status": "extracted",
+      "sha256": "3de21c0aa0513fd993b5f797b28dc143295518b2bdec77139001ee9adb837e6f"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.71",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.67.71.pcap",
+      "compressed": 10832827,
+      "uncompressed": 17792557,
+      "crc32": 2368502039,
+      "status": "extracted",
+      "sha256": "766ddf81ea76cf24dc71198cfdda00ac44abf7f9acc3b41131c88ae12d4faf00"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.12",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.64.12.pcap",
+      "compressed": 11261362,
+      "uncompressed": 16958762,
+      "crc32": 2317919316,
+      "status": "extracted",
+      "sha256": "27821b61ac4fdbd3bae7439c913b2ee803b1ff3288936d6b73bbde6579870d62"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.95",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.67.95.pcap",
+      "compressed": 11875675,
+      "uncompressed": 18622059,
+      "crc32": 3343534550,
+      "status": "extracted",
+      "sha256": "03418ff9ab16f37b3cc69ec3c7d938b2c81aa9d97437a430c71b1f7fcd6b65e3"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.89",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.64.89.pcap",
+      "compressed": 12525557,
+      "uncompressed": 19660455,
+      "crc32": 58752066,
+      "status": "extracted",
+      "sha256": "5511964c5f398c0d2d8ef6b2befa9911800ccf631957223372df4660a4b06809"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.114",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.65.114.pcap",
+      "compressed": 13556752,
+      "uncompressed": 20520089,
+      "crc32": 1139392500,
+      "status": "extracted",
+      "sha256": "9d67f8303cf96a41b6d14331106b3b43179ffbdb65ff515e5c4e66b953fe6942"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.105",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.65.105.pcap",
+      "compressed": 13631740,
+      "uncompressed": 19627797,
+      "crc32": 599131789,
+      "status": "extracted",
+      "sha256": "522d442349136650694e47aa0e5ea8eff297e18b42052d3696db4f0f1e09a61d"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.22",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.67.22.pcap",
+      "compressed": 13640248,
+      "uncompressed": 24284372,
+      "crc32": 3889818467,
+      "status": "extracted",
+      "sha256": "d0d041055414f2ef97271f7d4a829aa48fcce4cdeca66e8c8226a2ab92c0a83d"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/UCAP172.31.69.28",
+      "file": "data/pcap_hosts/Friday-23-02-2018/UCAP172.31.69.28.pcap",
+      "compressed": 14043064,
+      "uncompressed": 33644544,
+      "crc32": 3254371120,
+      "status": "extracted",
+      "sha256": "b74427ade8b7dfed5683b42f84781075ca1d1740c28b65418ce656972f4b58fc"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.39",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.64.39.pcap",
+      "compressed": 15138517,
+      "uncompressed": 26365380,
+      "crc32": 2199583366,
+      "status": "extracted",
+      "sha256": "217d388ebcd100990e67f76cc42aa54f0baf0da7e1b056d987a13d1c5dd6bfb2"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.112",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.64.112.pcap",
+      "compressed": 16225404,
+      "uncompressed": 26456530,
+      "crc32": 2774925239,
+      "status": "extracted",
+      "sha256": "ebcdf7aa0de5e5027e7511f105874d2c560a00ba6986bf26ff32fda422887f57"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.9",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.65.9.pcap",
+      "compressed": 17111921,
+      "uncompressed": 23070209,
+      "crc32": 4236361382,
+      "status": "extracted",
+      "sha256": "e079ad9fa28dd84775cce535f76b4d864e0f414647a59369e5caf94851543dc8"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/UCAP172.31.69.27",
+      "file": "data/pcap_hosts/Friday-23-02-2018/UCAP172.31.69.27.pcap",
+      "compressed": 34758128,
+      "uncompressed": 38005416,
+      "crc32": 378457239,
+      "status": "extracted",
+      "sha256": "1d5b035a55e7aeb215fc570194aac2485dc8760b68de12fccbbf5596bffa3274"
+    },
+    {
+      "day": "Friday-23-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.30",
+      "file": "data/pcap_hosts/Friday-23-02-2018/capWIN-J6GMIG1DQE5-172.31.67.30.pcap",
+      "compressed": 40289721,
+      "uncompressed": 53483776,
+      "crc32": 1731596259,
+      "status": "extracted",
+      "sha256": "419d69425b70b0d7f307fc0ab0a217bc05dde038f45a630dae749512a4969434"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/UCAP172.31.69.25",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/UCAP172.31.69.25.pcap",
+      "compressed": 351554,
+      "uncompressed": 995328,
+      "crc32": 2556224626,
+      "status": "extracted",
+      "sha256": "3adf16e46482894da9e3b3091d0e2406bfe8b1f7c99fc19bdae39e0c92986d20"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/UCAP172.31.69.27",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/UCAP172.31.69.27.pcap",
+      "compressed": 434497,
+      "uncompressed": 1839104,
+      "crc32": 3526614658,
+      "status": "extracted",
+      "sha256": "792520f78a14b51a0b5e25c08e36e0ab1ca6c70aac5ddb24074852f4df01b479"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/UCAP172.31.69.22",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/UCAP172.31.69.22.pcap",
+      "compressed": 473101,
+      "uncompressed": 1536000,
+      "crc32": 324305111,
+      "status": "extracted",
+      "sha256": "3e5e6040c760a04201e670951965da128dafe0e1c4ee4f7b391794a1157ab41f"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/UCAP172.31.69.7",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/UCAP172.31.69.7.pcap",
+      "compressed": 550640,
+      "uncompressed": 1785856,
+      "crc32": 786994958,
+      "status": "extracted",
+      "sha256": "a1dd6b64d42e1ffb885a5779a09b228757e8d02f78791164aea0ae0be6208ef8"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/UCAP172.31.69.28",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/UCAP172.31.69.28.pcap",
+      "compressed": 632735,
+      "uncompressed": 5341184,
+      "crc32": 2008013835,
+      "status": "extracted",
+      "sha256": "45b2ee7a1ff7018f52c85a6ab012d8e3dd981b290b58d7c7df550f52a62d61be"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/UCAP172.31.69.18",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/UCAP172.31.69.18.pcap",
+      "compressed": 650521,
+      "uncompressed": 1863680,
+      "crc32": 3197401077,
+      "status": "extracted",
+      "sha256": "6c171d8dd8736e14d0dfacccca52391d83159e2d6b6ee4d2fcbf29554d7eb976"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.12",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.64.12.pcap",
+      "compressed": 3076203,
+      "uncompressed": 6633144,
+      "crc32": 4208784347,
+      "status": "extracted",
+      "sha256": "17386ee7ae4eb5ed9b09d314972cdb638dd1525f20c53c639e9489440cf6e2f8"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/UCAP172.31.69.15",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/UCAP172.31.69.15.pcap",
+      "compressed": 3498673,
+      "uncompressed": 4898816,
+      "crc32": 2229590847,
+      "status": "extracted",
+      "sha256": "1622086fd7f5e8c713a683e49e8523f8090f7344fa294b2786e15b85a535e65d"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/UCAP172.31.69.21",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/UCAP172.31.69.21.pcap",
+      "compressed": 3675255,
+      "uncompressed": 5414912,
+      "crc32": 4090717596,
+      "status": "extracted",
+      "sha256": "005edb5312b365f74d164b41150772e5bc849e01598385d2ebd5354b570cdd60"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.30",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.67.30.pcap",
+      "compressed": 7181255,
+      "uncompressed": 11668780,
+      "crc32": 2305970001,
+      "status": "extracted",
+      "sha256": "7b674c2de6677707fed5adaf87eb8a42b01ba907568d4be7d96304aaeb4c9c48"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.105",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.65.105.pcap",
+      "compressed": 8762044,
+      "uncompressed": 15197751,
+      "crc32": 2413468393,
+      "status": "extracted",
+      "sha256": "171926fb2ae078cafac8d98951b9ecf7f970c22ee7d96f03d78ddbe24cd1eeed"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.9",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.65.9.pcap",
+      "compressed": 9094395,
+      "uncompressed": 16339255,
+      "crc32": 3468162579,
+      "status": "extracted",
+      "sha256": "cdacbff0bfe2d615511cbabb933e8bd56e36ecaf429c11a9eb3e4b636cc8fd52"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.95",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.67.95.pcap",
+      "compressed": 12157632,
+      "uncompressed": 18485677,
+      "crc32": 869374921,
+      "status": "extracted",
+      "sha256": "c079d3cdfdebb84c404ed6fbebc37ff5d886ff0785490c5c999a1e8a65c3c57d"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.112",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.64.112.pcap",
+      "compressed": 13501135,
+      "uncompressed": 22034032,
+      "crc32": 1357776120,
+      "status": "extracted",
+      "sha256": "11d82eb2dcb18dd56edca8d4b4dfed1ade7849b919a418c3443e7ab28e2b4acc"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.26",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.67.26.pcap",
+      "compressed": 14734078,
+      "uncompressed": 26224130,
+      "crc32": 2366945601,
+      "status": "extracted",
+      "sha256": "5895740ac58d4273eed865cb500733eb9bf8c1ccef9f140f1bd38b241d587213"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.114",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.65.114.pcap",
+      "compressed": 14828423,
+      "uncompressed": 23795323,
+      "crc32": 1531949301,
+      "status": "extracted",
+      "sha256": "f124b89ca0e7634d5660a71f93dd72711718a27036ec0c0ec5992775815e2380"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.42",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.65.42.pcap",
+      "compressed": 16891001,
+      "uncompressed": 25341735,
+      "crc32": 478630271,
+      "status": "extracted",
+      "sha256": "fce5857d17297f90177ce527a3c7e47304a3b5e9ac16e3a8ef8d01c0be38c03a"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.22",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.67.22.pcap",
+      "compressed": 16993707,
+      "uncompressed": 30549233,
+      "crc32": 3348732334,
+      "status": "extracted",
+      "sha256": "2bd7f2bb50dee888143955f00b7ef3b667515e1a7ca9497ee1e77ae7f11938a7"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.39",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.64.39.pcap",
+      "compressed": 18503660,
+      "uncompressed": 26345706,
+      "crc32": 1296279064,
+      "status": "extracted",
+      "sha256": "0eccacdf7be7a2d2a2c349a20ab8227973f3bb286e510643c1b87db90150fd0d"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.71",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.67.71.pcap",
+      "compressed": 18596392,
+      "uncompressed": 26497209,
+      "crc32": 4113213985,
+      "status": "extracted",
+      "sha256": "ec92d03b2a9961966a3da0c637d207761ce078ca419cf46e05366b0f251b353b"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.103",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.65.103.pcap",
+      "compressed": 25897581,
+      "uncompressed": 35095994,
+      "crc32": 3968933078,
+      "status": "extracted",
+      "sha256": "ce0dfcb830cf3484089c59d3a0cf8a5e03616236a1bcd83df6f0e7c02e653e30"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.89",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.64.89.pcap",
+      "compressed": 27597183,
+      "uncompressed": 42679589,
+      "crc32": 864084465,
+      "status": "extracted",
+      "sha256": "d226e686fc26332ae5d6e082dc29fdeb9a060d56dcffbbefd09cc9fd3dfe4999"
+    },
+    {
+      "day": "Wednesday-28-02-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.86",
+      "file": "data/pcap_hosts/Wednesday-28-02-2018/capWIN-J6GMIG1DQE5-172.31.64.86.pcap",
+      "compressed": 30815826,
+      "uncompressed": 42606142,
+      "crc32": 1313592707,
+      "status": "extracted",
+      "sha256": "4c924fc83ce36c781e03cc34e829dd327a60cee5051a76349e6c21bc44dfec61"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/UCAP172.31.69.25",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/UCAP172.31.69.25.pcap",
+      "compressed": 471140,
+      "uncompressed": 1331200,
+      "crc32": 2278125329,
+      "status": "extracted",
+      "sha256": "c0dcdff36a34ec6a58f3ca06fbdbebcb7b428b5456dce82a1adbf38c99c684db"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/UCAP172.31.69.15",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/UCAP172.31.69.15.pcap",
+      "compressed": 488700,
+      "uncompressed": 1548288,
+      "crc32": 2630074050,
+      "status": "extracted",
+      "sha256": "0e99c64acc5b5f1b45974ded072fac62b40dd4acbd3dd1666033ee372e903c91"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/UCAP172.31.69.21",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/UCAP172.31.69.21.pcap",
+      "compressed": 533113,
+      "uncompressed": 1630208,
+      "crc32": 2939471012,
+      "status": "extracted",
+      "sha256": "cf6b48a2ad64d113ff03c3301e4bbfb3a869b988112726d505c0694e8aa78e36"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/UCAP172.31.69.22",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/UCAP172.31.69.22.pcap",
+      "compressed": 545845,
+      "uncompressed": 1679360,
+      "crc32": 412330766,
+      "status": "extracted",
+      "sha256": "a463e67c23a358d5a364f74c1cb4b77ebc4840193fd02c56a9747f9177fb88fb"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/UCAP172.31.69.7",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/UCAP172.31.69.7.pcap",
+      "compressed": 661565,
+      "uncompressed": 2027520,
+      "crc32": 563162810,
+      "status": "extracted",
+      "sha256": "a6b545d9bd53507c8bcc47f7dd314b7eb1c0f16bed10d979a436be83daca78b0"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/UCAP172.31.69.28",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/UCAP172.31.69.28.pcap",
+      "compressed": 3014926,
+      "uncompressed": 7852032,
+      "crc32": 3347847759,
+      "status": "extracted",
+      "sha256": "d1ac6b0bc434843d5d96ca3b7ad3792cc966ca65e327dedb11b64ee4c941fc77"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/UCAP172.31.69.27",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/UCAP172.31.69.27.pcap",
+      "compressed": 3148355,
+      "uncompressed": 4222976,
+      "crc32": 115036992,
+      "status": "extracted",
+      "sha256": "9bad5c9627ec8bd22092b1b844bd120980d31662ca31ddea2d3d8d939c67359f"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/UCAP172.31.69.18",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/UCAP172.31.69.18.pcap",
+      "compressed": 3256094,
+      "uncompressed": 4657152,
+      "crc32": 2442135524,
+      "status": "extracted",
+      "sha256": "c4adc26a10f02e05c4823e7212f84a762554828cfc7dd603fa6da247217dbf76"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.71",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.67.71.pcap",
+      "compressed": 9875830,
+      "uncompressed": 16893500,
+      "crc32": 2437320048,
+      "status": "extracted",
+      "sha256": "b3ccfaecfd5846c43526d86e8bf2f60f431571e072b7d998fc430cb5335c5507"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.26",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.67.26.pcap",
+      "compressed": 11271944,
+      "uncompressed": 19722134,
+      "crc32": 2262185015,
+      "status": "extracted",
+      "sha256": "c176913676f2998b8f15db7414a88c033c71a2c160815423d8ec82bbf1c72091"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.86",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.64.86.pcap",
+      "compressed": 13216238,
+      "uncompressed": 23425415,
+      "crc32": 202912572,
+      "status": "extracted",
+      "sha256": "40603acf4e937b2c342de7306f52eda45b7fb748f2f378752d76c10126dd7677"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.89",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.64.89.pcap",
+      "compressed": 13776041,
+      "uncompressed": 22353526,
+      "crc32": 2276266038,
+      "status": "extracted",
+      "sha256": "2c6e5dc69e654b5a8bc2cff734e83a2f14330b7f342ce5fe24b0aabbff065e50"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.30",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.67.30.pcap",
+      "compressed": 14177402,
+      "uncompressed": 22963283,
+      "crc32": 954987812,
+      "status": "extracted",
+      "sha256": "1aa01cca6f88dded28edc3d391798d11bb382088f752c1eb88b8a93bde96d855"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.42",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.65.42.pcap",
+      "compressed": 15059656,
+      "uncompressed": 22799718,
+      "crc32": 1895327013,
+      "status": "extracted",
+      "sha256": "d5dce8f6ebc584b9a44ab41ce642eb5d46bf3eb9a25670f455c0583580af5913"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.105",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.65.105.pcap",
+      "compressed": 15826954,
+      "uncompressed": 26110946,
+      "crc32": 2903325557,
+      "status": "extracted",
+      "sha256": "be381ffcecb1df42643a6b885696cdef0f988086d84878b97465a26ff1894688"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.22",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.67.22.pcap",
+      "compressed": 16313938,
+      "uncompressed": 23743578,
+      "crc32": 3014743646,
+      "status": "extracted",
+      "sha256": "912aa3a1d792884c15b3d9a7ee98e435239635d7f0b853ecae7a99c4eba423ef"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.9",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.65.9.pcap",
+      "compressed": 16766253,
+      "uncompressed": 28154189,
+      "crc32": 141131760,
+      "status": "extracted",
+      "sha256": "cf1521caec4c202599a3c6ac166cf98bf5294fb3cd509704bbe58c0650683f35"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.112",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.64.112.pcap",
+      "compressed": 16872387,
+      "uncompressed": 27921125,
+      "crc32": 60163627,
+      "status": "extracted",
+      "sha256": "c7724245fe6c31878a70605fc2a13fd1e8e8a82bf110118a0a072c05438588d7"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.114",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.65.114.pcap",
+      "compressed": 21099501,
+      "uncompressed": 36076543,
+      "crc32": 3778658230,
+      "status": "extracted",
+      "sha256": "2e1accfce0ed137be2c372f6063bf7e7bb7d9f39cc79068eb76ea82d27159fbd"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.39",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.64.39.pcap",
+      "compressed": 21900986,
+      "uncompressed": 37307732,
+      "crc32": 1755467725,
+      "status": "extracted",
+      "sha256": "ae70822cf4121e4a24a60d19509f77b881b9cceb5d4435261ad9d83770faf2c1"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.103",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.65.103.pcap",
+      "compressed": 22287229,
+      "uncompressed": 38383557,
+      "crc32": 1930061779,
+      "status": "extracted",
+      "sha256": "828ba91f4810c09a4e6eac175d205490eb8c4f63960be937d1900a4c6d045cea"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.12",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.64.12.pcap",
+      "compressed": 26419764,
+      "uncompressed": 41952994,
+      "crc32": 2385156135,
+      "status": "extracted",
+      "sha256": "1b762e9e356a0e1bde37a9836ce57d83e446144a1b04c96f696321231e631f53"
+    },
+    {
+      "day": "Thursday-01-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.95",
+      "file": "data/pcap_hosts/Thursday-01-03-2018/capWIN-J6GMIG1DQE5-172.31.67.95.pcap",
+      "compressed": 27106329,
+      "uncompressed": 43103994,
+      "crc32": 2721717191,
+      "status": "extracted",
+      "sha256": "c3681f117fda0832a30f612f0fc7349ca56bdfc8cb0679f433ab1a164d8da982"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/UCAP172.31.69.21",
+      "file": "data/pcap_hosts/Friday-02-03-2018/UCAP172.31.69.21.pcap",
+      "compressed": 256372,
+      "uncompressed": 683294,
+      "crc32": 3530343389,
+      "status": "extracted",
+      "sha256": "bb9479fb5e88a13000c6893a09d7a664cba396d9db22c2bec53fd306afeca6f1"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/UCAP172.31.69.27",
+      "file": "data/pcap_hosts/Friday-02-03-2018/UCAP172.31.69.27.pcap",
+      "compressed": 303119,
+      "uncompressed": 774144,
+      "crc32": 879228280,
+      "status": "extracted",
+      "sha256": "2f820aa4b89fe2a4a996b5584711e1ac3fd2c88bc9bba82b7cc0992f5c070aa7"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/UCAP172.31.69.22",
+      "file": "data/pcap_hosts/Friday-02-03-2018/UCAP172.31.69.22.pcap",
+      "compressed": 357124,
+      "uncompressed": 1007616,
+      "crc32": 1236465792,
+      "status": "extracted",
+      "sha256": "4de5df26f4e0db20e5216b366983083b1cb1aa47ce435900e36f131992c09e66"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.95",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.67.95.pcap",
+      "compressed": 394677,
+      "uncompressed": 509853,
+      "crc32": 2707286866,
+      "status": "extracted",
+      "sha256": "ec78c0adf63abaac2d9f3556583b30975795e1175f8e3bfa62b19e10cc47a197"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/UCAP172.31.69.18",
+      "file": "data/pcap_hosts/Friday-02-03-2018/UCAP172.31.69.18.pcap",
+      "compressed": 407293,
+      "uncompressed": 1101824,
+      "crc32": 1537554073,
+      "status": "extracted",
+      "sha256": "5eefe0b26d37ab10a7134274bb6eca21754c8f5a428fefb136bf56f447a6a357"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/UCAP172.31.69.28",
+      "file": "data/pcap_hosts/Friday-02-03-2018/UCAP172.31.69.28.pcap",
+      "compressed": 568666,
+      "uncompressed": 5062656,
+      "crc32": 1628840916,
+      "status": "extracted",
+      "sha256": "8a09e5d476fa81571e49a632df8b3a78666dcdce19803fa7d714f7167835fe43"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/UCAP172.31.69.7",
+      "file": "data/pcap_hosts/Friday-02-03-2018/UCAP172.31.69.7.pcap",
+      "compressed": 4251370,
+      "uncompressed": 4890624,
+      "crc32": 3138333482,
+      "status": "extracted",
+      "sha256": "83d8d04dea73e3a0c621f32aecc0b651ceab88e7f4ce30cd81b153324fcbc80a"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/UCAP172.31.69.15",
+      "file": "data/pcap_hosts/Friday-02-03-2018/UCAP172.31.69.15.pcap",
+      "compressed": 4276506,
+      "uncompressed": 4886528,
+      "crc32": 1009490351,
+      "status": "extracted",
+      "sha256": "e08b441c2a4c0cad757b85564f39ed16244c4569458489e60346ef145b9aab84"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/UCAP172.31.69.25",
+      "file": "data/pcap_hosts/Friday-02-03-2018/UCAP172.31.69.25.pcap",
+      "compressed": 4351783,
+      "uncompressed": 5173248,
+      "crc32": 1254916518,
+      "status": "extracted",
+      "sha256": "16b26ae2036c7183288d71c8660c3c0d68c5c93d2c07c9db854d8e1f74220c83"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.103",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.65.103.pcap",
+      "compressed": 11125726,
+      "uncompressed": 20538551,
+      "crc32": 1465372018,
+      "status": "extracted",
+      "sha256": "d99ef94d59702cf06ef4d4df6e4398d7c208cf4d57a51cae8336a5ff128b066e"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.9",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.65.9.pcap",
+      "compressed": 11962370,
+      "uncompressed": 20180143,
+      "crc32": 1532360852,
+      "status": "extracted",
+      "sha256": "22dc7ba9174373d44e3bec1c03d3be9d4017acd943e4c5758cbd3d31a7340da9"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.42",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.65.42.pcap",
+      "compressed": 14078690,
+      "uncompressed": 23391544,
+      "crc32": 565455145,
+      "status": "extracted",
+      "sha256": "65d6ad279e53585e914ab16615986097d20b15e3621c0740bdf72a8db48e33fb"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.12",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.64.12.pcap",
+      "compressed": 18774371,
+      "uncompressed": 27951938,
+      "crc32": 1785137854,
+      "status": "extracted",
+      "sha256": "852100110f71dd83d0233135806896737a9bba3a98388e4cd1731dcc7f2fd3bb"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.86",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.64.86.pcap",
+      "compressed": 18951768,
+      "uncompressed": 28950084,
+      "crc32": 3908539523,
+      "status": "extracted",
+      "sha256": "bf2f4fa136e3c8c5f8a5fa5ce2559ee5bceb6c42d81a42cf8bbb1e8619f28cd3"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.89",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.64.89.pcap",
+      "compressed": 19633175,
+      "uncompressed": 30219866,
+      "crc32": 3308540112,
+      "status": "extracted",
+      "sha256": "685be3d195e8d5cfa1ac10f29def44dd57af7ec5947ef254ee207af4f1aa2cb8"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.22",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.67.22.pcap",
+      "compressed": 19954815,
+      "uncompressed": 35162523,
+      "crc32": 2418662953,
+      "status": "extracted",
+      "sha256": "52405f4da35fd718ab0a808982d8171573e8bc42b526c7249ea2e3ad9afe12f2"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.71",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.67.71.pcap",
+      "compressed": 20284101,
+      "uncompressed": 33553451,
+      "crc32": 3117267613,
+      "status": "extracted",
+      "sha256": "487419b88be0ac7f9461cd34245f8266a2f7b86e2449ae928bae8735a5ced41d"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.105",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.65.105.pcap",
+      "compressed": 20790075,
+      "uncompressed": 33066215,
+      "crc32": 3440218053,
+      "status": "extracted",
+      "sha256": "c9ba9d096865795a3746d4cc773ac100e90671689607106c57c6d285eeab8cb6"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.39",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.64.39.pcap",
+      "compressed": 21417436,
+      "uncompressed": 33887425,
+      "crc32": 3786915300,
+      "status": "extracted",
+      "sha256": "afaf9c8aba1eeeff509a6a13d79acaabbd3f32a9f0716c08a6ea80cde44d1052"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.26",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.67.26.pcap",
+      "compressed": 23020048,
+      "uncompressed": 37566916,
+      "crc32": 2634018273,
+      "status": "extracted",
+      "sha256": "a17411c9e527689c27c3854e5a4b84657c5c68c644764cc01ae3d55b6e04dd39"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.64.112",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.64.112.pcap",
+      "compressed": 23892390,
+      "uncompressed": 38690057,
+      "crc32": 819163935,
+      "status": "extracted",
+      "sha256": "47bfe1b1abb5c04dbd86c9574518e6ec770c56f4235046427cca6591aa2a566e"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.67.30",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.67.30.pcap",
+      "compressed": 24116158,
+      "uncompressed": 42119495,
+      "crc32": 4272636050,
+      "status": "extracted",
+      "sha256": "bb7408f7c13ba630d47439de80b719f96e56a2980badd9483b1b9bd6f9735b11"
+    },
+    {
+      "day": "Friday-02-03-2018",
+      "entry": "pcap/capWIN-J6GMIG1DQE5-172.31.65.114",
+      "file": "data/pcap_hosts/Friday-02-03-2018/capWIN-J6GMIG1DQE5-172.31.65.114.pcap",
+      "compressed": 26606868,
+      "uncompressed": 47048058,
+      "crc32": 659121013,
+      "status": "extracted",
+      "sha256": "42a203601fbacf8cb4beb02e96d6fe13012211aee87b9580ea1ad2dbfa84f57e"
+    }
+  ]
+}
