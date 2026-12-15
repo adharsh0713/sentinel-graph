@@ -1,0 +1,251 @@
+{
+  "families": [
+    "benign",
+    "brute_force",
+    "dos",
+    "ddos",
+    "web",
+    "infiltration",
+    "botnet"
+  ],
+  "mitre_map": {
+    "brute_force": {
+      "tactic": "Credential Access",
+      "technique_id": "T1110",
+      "technique": "Brute Force",
+      "rationale": "FTP/SSH password-guessing tools in the dataset map directly to T1110."
+    },
+    "dos": {
+      "tactic": "Impact",
+      "technique_id": "T1499",
+      "technique": "Endpoint Denial of Service",
+      "rationale": "Single-source application-layer DoS tools (Hulk, GoldenEye, Slowloris, SlowHTTPTest) target service availability from one origin: T1499 rather than distributed T1498."
+    },
+    "ddos": {
+      "tactic": "Impact",
+      "technique_id": "T1498",
+      "technique": "Network Denial of Service",
+      "rationale": "LOIC/HOIC volumetric floods are the canonical T1498 pattern."
+    },
+    "web": {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique": "Exploit Public-Facing Application",
+      "rationale": "Web brute force, XSS and SQL injection against a public web app map to T1190; credential guessing against the web login would also fit T1110, noted as ambiguity."
+    },
+    "infiltration": {
+      "tactic": "Initial Access / Lateral Movement",
+      "technique_id": "T1078/T1021",
+      "technique": "Valid Accounts / Remote Services",
+      "rationale": "Dataset infiltration is an insider-style compromise spreading via remote services; exact entry vector is not in flow labels, so this mapping is approximate and confidence-gated hardest."
+    },
+    "botnet": {
+      "tactic": "Command and Control",
+      "technique_id": "T1071",
+      "technique": "Application Layer Protocol",
+      "rationale": "Bot flows are C2 beaconing over application protocols (T1071); payload staging would be T1105 but is not observable in aggregate flows."
+    }
+  },
+  "abstention_threshold_from_validation": 0.95,
+  "validation_macro_f1_covered": 0.1345332684719745,
+  "test": {
+    "n": 4263,
+    "coverage": 0.9068730940652123,
+    "coverage_true_attack": 0.693795326349718,
+    "accuracy_covered": 0.7772891877909984,
+    "per_family": {
+      "benign": {
+        "precision": 0.7715891670924885,
+        "recall": 0.99933818663137,
+        "f1-score": 0.8708189158016147,
+        "support": 3022.0
+      },
+      "brute_force": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "dos": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "ddos": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "web": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "infiltration": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 576.0
+      },
+      "botnet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 665.0
+      },
+      "accuracy": 0.7084212995543044,
+      "macro avg": {
+        "precision": 0.1102270238703555,
+        "recall": 0.1427625980901957,
+        "f1-score": 0.12440270225737353,
+        "support": 4263.0
+      },
+      "weighted avg": {
+        "precision": 0.5469721939839316,
+        "recall": 0.7084212995543044,
+        "f1-score": 0.6173152154709077,
+        "support": 4263.0
+      }
+    },
+    "per_family_covered_only": {
+      "benign": {
+        "precision": 0.8091007000538503,
+        "recall": 1.0,
+        "f1-score": 0.8944783449918142,
+        "support": 3005.0
+      },
+      "brute_force": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "dos": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "ddos": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "web": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "infiltration": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 571.0
+      },
+      "botnet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 290.0
+      },
+      "accuracy": 0.7772891877909984,
+      "macro avg": {
+        "precision": 0.11558581429340718,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.12778262071311633,
+        "support": 3866.0
+      },
+      "weighted avg": {
+        "precision": 0.6289052259859855,
+        "recall": 0.7772891877909984,
+        "f1-score": 0.6952683462753237,
+        "support": 3866.0
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        3020,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        575,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        319,
+        0,
+        0,
+        346,
+        0,
+        0,
+        0
+      ]
+    ],
+    "per_day_accuracy_covered": {
+      "Wednesday-28-02-2018": 0.8128113879003559,
+      "Thursday-01-03-2018": 0.7829457364341085,
+      "Friday-02-03-2018": 0.7216890595009597
+    }
+  },
+  "train_family_counts": {
+    "benign": 5922,
+    "brute_force": 380,
+    "dos": 219,
+    "ddos": 196,
+    "web": 0,
+    "infiltration": 0,
+    "botnet": 0
+  },
+  "caveat": "Family = dominant attack family in +30s bin; families absent from train/val cannot be recognised. Mapping is family-level, not tactic ground truth."
+}

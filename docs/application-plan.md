@@ -106,3 +106,13 @@ before build.
 Every number in the product and in sales material traces to a metrics file
 and a split. Persistence and onset results are shown next to headline
 metrics. If a capability is research-stage, the UI labels it as such.
+
+## Best-model programme (owner goal, 2026-12-15)
+
+Find the best of LSTM / GRU / GNN under the locked protocol, then try an
+own formulation/model to beat it; if it does not beat the best, ship the
+best. Sequence-length ablation (5/10/20/30 steps) is part of the search.
+Own-formulation ideas logged: onset-weighted loss, delta/change features,
+attention pooling over states, multi-scale horizons. GNN benchmark waits
+for the host-identity data pipeline (R3); prototype/design only until then.
+No champion promotion without owner approval.

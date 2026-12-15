@@ -26,7 +26,9 @@ interface ForecastResponse {
   predicted_intensity: number;
   intensity_by_horizon: Record<string, number>;
   early_warning: { status: string; threshold: number; validation_fpr_target: number };
-  mitre_attack: { tactic: string; technique_id: string; description: string };
+  mitre_attack: { tactic: string; technique_id: string; description: string;
+    status?: string; family_candidate?: string | null; confidence?: number | null;
+    evidence?: string[]; candidate_mapping?: { tactic: string; technique_id: string; technique: string; rationale: string } };
   top_attributions: Attribution[];
   attributions_by_horizon: { horizon_seconds: number; features: Attribution[] }[];
   current_state_summary: { total_packets: number; total_bytes: number; packet_rate: number };
@@ -352,10 +354,25 @@ function ForecastView(props: {
                   {result.mitre_attack.tactic} · {result.mitre_attack.technique_id}
                 </p>
                 <p className="text-earth-muted mt-1">{result.mitre_attack.description}</p>
+                {result.mitre_attack.family_candidate && (
+                  <p className="mt-2 text-[12px]">
+                    Family candidate: <b>{result.mitre_attack.family_candidate}</b>
+                    {result.mitre_attack.confidence != null &&
+                      <> · confidence <span className="num">{pct(result.mitre_attack.confidence)}</span></>}
+                    {result.mitre_attack.candidate_mapping &&
+                      <> · would map to {result.mitre_attack.candidate_mapping.technique_id}{' '}
+                        {result.mitre_attack.candidate_mapping.technique}</>}
+                  </p>
+                )}
+                {result.mitre_attack.evidence && result.mitre_attack.evidence.length > 0 && (
+                  <p className="text-earth-muted mt-1 text-[12px]">
+                    Evidence features: {result.mitre_attack.evidence.join(', ')}
+                  </p>
+                )}
                 <p className="text-earth-muted mt-2 text-[12px]">
-                  Evidence-based mapping (attack-family classifier + behaviour rules, with
-                  abstention) is research phase R2 — until it is evaluated, this panel
-                  reports the API's honest abstention, never a canned label.
+                  R2 evaluated 2026-12-15: chronological splits are family-disjoint, so
+                  per-family precision on unseen families is 0 (ADR-0014). Assignment
+                  stays off; candidate + abstention is the honest output.
                 </p>
               </div>
               <div className="panel p-4">

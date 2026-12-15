@@ -96,3 +96,5 @@ data/splits*/
 !artifacts/pipeline_manifest.json
 !reports/m2_multi_horizon_metrics.json
 *.tsbuildinfo
+
+data/family_labels/
