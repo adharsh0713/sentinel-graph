@@ -1,0 +1,143 @@
+{
+  "horizons": {
+    "30s": {
+      "temperature_fitted_on_validation": 0.6252310811901841,
+      "validation": {
+        "brier": 0.10364256054162979,
+        "log_loss": 0.3546663224697113,
+        "ece_10bin": 0.08618763595410503,
+        "prevalence": 0.11259676284306826,
+        "mean_predicted": 0.19878441095352173
+      },
+      "test_raw": {
+        "brier": 0.1231890618801117,
+        "log_loss": 0.388801246881485,
+        "ece_10bin": 0.039411425474290974,
+        "prevalence": 0.29110954726718274,
+        "mean_predicted": 0.2825205326080322
+      },
+      "test_temperature_scaled": {
+        "brier": 0.1291370838880539,
+        "log_loss": 0.3978368639945984,
+        "ece_10bin": 0.08586947384145993,
+        "prevalence": 0.29110954726718274,
+        "mean_predicted": 0.21310387551784515
+      }
+    },
+    "60s": {
+      "temperature_fitted_on_validation": 0.6047987083499742,
+      "validation": {
+        "brier": 0.10470855236053467,
+        "log_loss": 0.35785970091819763,
+        "ece_10bin": 0.09244089812580376,
+        "prevalence": 0.11259676284306826,
+        "mean_predicted": 0.2047613263130188
+      },
+      "test_raw": {
+        "brier": 0.12277312576770782,
+        "log_loss": 0.38761958479881287,
+        "ece_10bin": 0.03338931607698126,
+        "prevalence": 0.29110954726718274,
+        "mean_predicted": 0.29072093963623047
+      },
+      "test_temperature_scaled": {
+        "brier": 0.12879163026809692,
+        "log_loss": 0.3975484371185303,
+        "ece_10bin": 0.08324285691117711,
+        "prevalence": 0.29110954726718274,
+        "mean_predicted": 0.21566803753376007
+      }
+    },
+    "120s": {
+      "temperature_fitted_on_validation": 0.5886735522989057,
+      "validation": {
+        "brier": 0.10546345263719559,
+        "log_loss": 0.36060166358947754,
+        "ece_10bin": 0.09764490428889912,
+        "prevalence": 0.11224489795918367,
+        "mean_predicted": 0.2096237987279892
+      },
+      "test_raw": {
+        "brier": 0.12417373806238174,
+        "log_loss": 0.39208388328552246,
+        "ece_10bin": 0.03890754928436186,
+        "prevalence": 0.29110954726718274,
+        "mean_predicted": 0.2925170660018921
+      },
+      "test_temperature_scaled": {
+        "brier": 0.1305469125509262,
+        "log_loss": 0.40323296189308167,
+        "ece_10bin": 0.08842291116518732,
+        "prevalence": 0.29110954726718274,
+        "mean_predicted": 0.2130223661661148
+      }
+    },
+    "300s": {
+      "temperature_fitted_on_validation": 0.4319357426382678,
+      "validation": {
+        "brier": 0.1182328313589096,
+        "log_loss": 0.39387398958206177,
+        "ece_10bin": 0.1474557983243994,
+        "prevalence": 0.11118930330752991,
+        "mean_predicted": 0.25864508748054504
+      },
+      "test_raw": {
+        "brier": 0.12704423069953918,
+        "log_loss": 0.4035448133945465,
+        "ece_10bin": 0.06910974504227316,
+        "prevalence": 0.29110954726718274,
+        "mean_predicted": 0.33433738350868225
+      },
+      "test_temperature_scaled": {
+        "brier": 0.12927967309951782,
+        "log_loss": 0.40701520442962646,
+        "ece_10bin": 0.08336346100866378,
+        "prevalence": 0.29110954726718274,
+        "mean_predicted": 0.21794016659259796
+      }
+    }
+  },
+  "lead_time": {
+    "threshold_h1": 0.24810107052326202,
+    "test_onsets": 5,
+    "onsets_with_alert_at_or_before": 0,
+    "lead_steps_30s_each": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "median_lead_seconds_caught": null,
+    "alert_episodes_test": 55,
+    "false_alert_episodes_no_attack_within_5min": 20,
+    "onset_detail": [
+      {
+        "day": "Wednesday-28-02-2018",
+        "sequence_index": 74,
+        "lead_steps_30s": null
+      },
+      {
+        "day": "Wednesday-28-02-2018",
+        "sequence_index": 1170,
+        "lead_steps_30s": null
+      },
+      {
+        "day": "Thursday-01-03-2018",
+        "sequence_index": 110,
+        "lead_steps_30s": null
+      },
+      {
+        "day": "Thursday-01-03-2018",
+        "sequence_index": 1064,
+        "lead_steps_30s": null
+      },
+      {
+        "day": "Friday-02-03-2018",
+        "sequence_index": 1096,
+        "lead_steps_30s": null
+      }
+    ],
+    "caveat": "Only 5 onsets in the test split; lead-time distribution is indicative, not statistical."
+  }
+}
