@@ -32,6 +32,7 @@ Rules:
 | [0012](0012-backend-security-baseline.md) | Backend security baseline | Accepted |
 | [0013](0013-calibration-leadtime-findings.md) | Calibration and lead-time findings (R1) | Accepted |
 | [0014](0014-r2-family-mitre-negative-result.md) | R2 family classifier — negative result, MITRE assignment off | Accepted |
+| [0015](0015-gru-and-sequence-length-ablation.md) | GRU challenger and sequence-length ablation | Accepted |
 
 ## Template
 
