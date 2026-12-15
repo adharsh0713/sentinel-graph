@@ -55,3 +55,5 @@ What else was on the table, and why it lost.
 ## Consequences
 What this makes easier, what it makes harder, what we now owe.
 ```
+
+| [0017](0017-host-graph-dataset-subset.md) | Host-graph dataset from range-extracted PCAP subset (R3) | Accepted |
