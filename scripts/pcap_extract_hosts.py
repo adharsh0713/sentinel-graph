@@ -69,22 +69,33 @@ def main() -> None:
             nlen, elen = struct.unpack_from("<HH", header, 26)
             data_start = off + 30 + nlen + elen
             total = f["compressed"]
-            if total > 8 * 1024**2:  # parallel range chunks for large entries
-                n_chunks = 8
-                bounds = [(data_start + total * i // n_chunks,
-                           data_start + total * (i + 1) // n_chunks - 1)
-                          for i in range(n_chunks)]
-                with ThreadPoolExecutor(max_workers=n_chunks) as pool:
-                    blob = b"".join(pool.map(lambda b: fetch_range(url, b[0], b[1]), bounds))
-            else:
-                blob = fetch_range(url, data_start, data_start + total - 1)
-            downloaded += len(blob)
-            raw = zlib.decompress(blob, -15) if f["method"] == 8 else blob
-            assert len(raw) == f["uncompressed"], (day, name, len(raw))
-            assert zlib.crc32(raw) & 0xFFFFFFFF == f["crc32"], (day, name, "crc")
-            out.write_bytes(raw)
+            # stream: range response -> zlib -> file (bounded memory; the
+            # largest entry decompresses to 4.1 GiB and OOMs if buffered)
+            req = urllib.request.Request(
+                url, headers={"Range": f"bytes={data_start}-{data_start + total - 1}"})
+            decomp = zlib.decompressobj(-15) if f["method"] == 8 else None
+            crc, written, sha = 0, 0, hashlib.sha256()
+            with urllib.request.urlopen(req, timeout=300) as resp, open(out, "wb") as fh:
+                while True:
+                    chunk = resp.read(1 << 20)
+                    if not chunk:
+                        break
+                    downloaded += len(chunk)
+                    raw_chunk = decomp.decompress(chunk) if decomp else chunk
+                    if raw_chunk:
+                        fh.write(raw_chunk)
+                        crc = zlib.crc32(raw_chunk, crc)
+                        sha.update(raw_chunk)
+                        written += len(raw_chunk)
+                if decomp:
+                    tail = decomp.flush()
+                    if tail:
+                        fh.write(tail); crc = zlib.crc32(tail, crc)
+                        sha.update(tail); written += len(tail)
+            assert written == f["uncompressed"], (day, name, written)
+            assert crc & 0xFFFFFFFF == f["crc32"], (day, name, "crc")
             entry["status"] = "extracted"
-            entry["sha256"] = hashlib.sha256(raw).hexdigest()
+            entry["sha256"] = sha.hexdigest()
             manifest.append(entry)
             print(day, name, round(f["compressed"] / 1024**2, 2), "MiB ok")
     report = {"selection": "UCAP172.31.69.* + 15 cheapest common hosts",
