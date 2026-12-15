@@ -28,6 +28,9 @@ Rules:
 | [0008](0008-frontend-redo.md) | Redo the frontend from scratch | Proposed |
 | [0009](0009-live-data-ingestion.md) | Live-data ingestion path | Proposed (open) |
 | [0010](0010-single-surface-no-modes.md) | One surface, no modes — sources feed one pipeline | Accepted |
+| [0011](0011-champion-model-explainability-mitre.md) | Champion model; explainability and MITRE with evidence | Accepted |
+| [0012](0012-backend-security-baseline.md) | Backend security baseline | Accepted |
+| [0013](0013-calibration-leadtime-findings.md) | Calibration and lead-time findings (R1) | Accepted |
 
 ## Template
 
