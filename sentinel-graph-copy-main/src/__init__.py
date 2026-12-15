@@ -1,1 +1,0 @@
-"""SentinelGraph source package."""
