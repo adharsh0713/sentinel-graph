@@ -1,0 +1,839 @@
+{
+  "Wednesday-14-02-2018": {
+    "day": "Wednesday-14-02-2018",
+    "zip_bytes": 39913353098,
+    "entries": 450,
+    "total_compressed": 39913267144,
+    "total_uncompressed": 48558053078,
+    "smallest": [
+      {
+        "name": "pcap/",
+        "method": 0,
+        "crc32": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "local_header_offset": 0
+      },
+      {
+        "name": "pcap/UCAP172.31.69.22",
+        "method": 8,
+        "crc32": 2751719647,
+        "compressed": 551024,
+        "uncompressed": 1282048,
+        "local_header_offset": 39485257643
+      },
+      {
+        "name": "pcap/UCAP172.31.69.18",
+        "method": 8,
+        "crc32": 3526896191,
+        "compressed": 635141,
+        "uncompressed": 1376256,
+        "local_header_offset": 39476542696
+      },
+      {
+        "name": "pcap/UCAP172.31.69.7",
+        "method": 8,
+        "crc32": 3525852980,
+        "compressed": 3970784,
+        "uncompressed": 5136384,
+        "local_header_offset": 39909325042
+      },
+      {
+        "name": "pcap/UCAP172.31.69.27",
+        "method": 8,
+        "crc32": 965817894,
+        "compressed": 4167826,
+        "uncompressed": 5570560,
+        "local_header_offset": 39905157165
+      }
+    ],
+    "largest": [
+      {
+        "name": "pcap/capPC1-172.31.67.27",
+        "method": 8,
+        "crc32": 2129804849,
+        "compressed": 452621066,
+        "uncompressed": 532585820,
+        "local_header_offset": 35793772918
+      },
+      {
+        "name": "pcap/capPC1-172.31.64.37",
+        "method": 8,
+        "crc32": 3580812483,
+        "compressed": 474939328,
+        "uncompressed": 522038638,
+        "local_header_offset": 26423970391
+      },
+      {
+        "name": "pcap/capDESKTOP-AN3U28N-172.31.67.119",
+        "method": 8,
+        "crc32": 2767559456,
+        "compressed": 489119983,
+        "uncompressed": 529443467,
+        "local_header_offset": 8367181837
+      },
+      {
+        "name": "pcap/capWIN-J6GMIG1DQE5-172.31.67.109",
+        "method": 8,
+        "crc32": 289178513,
+        "compressed": 513664634,
+        "uncompressed": 579549548,
+        "local_header_offset": 38664461347
+      },
+      {
+        "name": "pcap/capDESKTOP-AN3U28N-172.31.67.15",
+        "method": 8,
+        "crc32": 1616270401,
+        "compressed": 789164881,
+        "uncompressed": 838852601,
+        "local_header_offset": 9066764200
+      }
+    ],
+    "under_10mb": 26,
+    "under_50mb_bytes": 5286972522
+  },
+  "Thursday-15-02-2018": {
+    "day": "Thursday-15-02-2018",
+    "zip_bytes": 41283382768,
+    "entries": 451,
+    "total_compressed": 41283296744,
+    "total_uncompressed": 49125452393,
+    "smallest": [
+      {
+        "name": "pcap/",
+        "method": 0,
+        "crc32": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "local_header_offset": 0
+      },
+      {
+        "name": "pcap/UCAP172.31.69.22",
+        "method": 8,
+        "crc32": 790719935,
+        "compressed": 182224,
+        "uncompressed": 536576,
+        "local_header_offset": 41161716517
+      },
+      {
+        "name": "pcap/UCAP172.31.69.18",
+        "method": 8,
+        "crc32": 3578859651,
+        "compressed": 231821,
+        "uncompressed": 663552,
+        "local_header_offset": 41158791593
+      },
+      {
+        "name": "pcap/UCAP172.31.69.15",
+        "method": 8,
+        "crc32": 2509699602,
+        "compressed": 285404,
+        "uncompressed": 806912,
+        "local_header_offset": 41158506138
+      },
+      {
+        "name": "pcap/UCAP172.31.69.27",
+        "method": 8,
+        "crc32": 1255380423,
+        "compressed": 350150,
+        "uncompressed": 1077248,
+        "local_header_offset": 41282559921
+      }
+    ],
+    "largest": [
+      {
+        "name": "pcap/capPC1-172.31.64.33",
+        "method": 8,
+        "crc32": 3382714526,
+        "compressed": 620866682,
+        "uncompressed": 713148953,
+        "local_header_offset": 21906187199
+      },
+      {
+        "name": "pcap/capPC1-172.31.67.9",
+        "method": 8,
+        "crc32": 3489095616,
+        "compressed": 646977755,
+        "uncompressed": 726110889,
+        "local_header_offset": 39117207799
+      },
+      {
+        "name": "pcap/capPC1-172.31.66.79",
+        "method": 8,
+        "crc32": 1853232563,
+        "compressed": 671290562,
+        "uncompressed": 729464548,
+        "local_header_offset": 32373569490
+      },
+      {
+        "name": "pcap/capPC1-172.31.66.99",
+        "method": 8,
+        "crc32": 1904687550,
+        "compressed": 671901455,
+        "uncompressed": 722727221,
+        "local_header_offset": 33963526785
+      },
+      {
+        "name": "pcap/capPC1-172.31.66.111",
+        "method": 8,
+        "crc32": 928003600,
+        "compressed": 703690555,
+        "uncompressed": 742858412,
+        "local_header_offset": 30231770392
+      }
+    ],
+    "under_10mb": 21,
+    "under_50mb_bytes": 6256371656
+  },
+  "Wednesday-21-02-2018": {
+    "day": "Wednesday-21-02-2018",
+    "zip_bytes": 53462820707,
+    "entries": 448,
+    "total_compressed": 53462734995,
+    "total_uncompressed": 80597196854,
+    "smallest": [
+      {
+        "name": "pcap/",
+        "method": 0,
+        "crc32": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "local_header_offset": 0
+      },
+      {
+        "name": "pcap/UCAP172.31.69.7",
+        "method": 8,
+        "crc32": 338972249,
+        "compressed": 307962,
+        "uncompressed": 921600,
+        "local_header_offset": 53462455586
+      },
+      {
+        "name": "pcap/UCAP172.31.69.15",
+        "method": 8,
+        "crc32": 2074246965,
+        "compressed": 340394,
+        "uncompressed": 839680,
+        "local_header_offset": 51127773950
+      },
+      {
+        "name": "pcap/UCAP172.31.69.22",
+        "method": 8,
+        "crc32": 113722207,
+        "compressed": 597994,
+        "uncompressed": 1798144,
+        "local_header_offset": 51141077771
+      },
+      {
+        "name": "pcap/UCAP172.31.69.18",
+        "method": 8,
+        "crc32": 835058961,
+        "compressed": 608966,
+        "uncompressed": 1822720,
+        "local_header_offset": 51128114395
+      }
+    ],
+    "largest": [
+      {
+        "name": "pcap/capPC1-172.31.65.49",
+        "method": 8,
+        "crc32": 1862648864,
+        "compressed": 525561699,
+        "uncompressed": 559638998,
+        "local_header_offset": 36595218743
+      },
+      {
+        "name": "pcap/capDESKTOP-AN3U28N-172.31.64.118",
+        "method": 8,
+        "crc32": 439199899,
+        "compressed": 535761214,
+        "uncompressed": 573378575,
+        "local_header_offset": 335355339
+      },
+      {
+        "name": "pcap/capPC1-172.31.67.35",
+        "method": 8,
+        "crc32": 1309603076,
+        "compressed": 552451811,
+        "uncompressed": 608518033,
+        "local_header_offset": 45945310208
+      },
+      {
+        "name": "pcap/capWIN-J6GMIG1DQE5-172.31.65.104",
+        "method": 8,
+        "crc32": 2692605557,
+        "compressed": 556261503,
+        "uncompressed": 614219294,
+        "local_header_offset": 48946072645
+      },
+      {
+        "name": "pcap/UCAP172.31.69.28 part 1",
+        "method": 8,
+        "crc32": 2754085659,
+        "compressed": 2051148639,
+        "uncompressed": 18275068082,
+        "local_header_offset": 51146169886
+      }
+    ],
+    "under_10mb": 15,
+    "under_50mb_bytes": 2555464429
+  },
+  "Thursday-22-02-2018": {
+    "day": "Thursday-22-02-2018",
+    "zip_bytes": 50240938251,
+    "entries": 448,
+    "total_compressed": 50240852661,
+    "total_uncompressed": 59922885603,
+    "smallest": [
+      {
+        "name": "pcap/",
+        "method": 0,
+        "crc32": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "local_header_offset": 0
+      },
+      {
+        "name": "pcap/UCAP172.31.69.18",
+        "method": 8,
+        "crc32": 6456979,
+        "compressed": 559908,
+        "uncompressed": 1449984,
+        "local_header_offset": 50094921554
+      },
+      {
+        "name": "pcap/UCAP172.31.69.15",
+        "method": 8,
+        "crc32": 2659605392,
+        "compressed": 597213,
+        "uncompressed": 1536000,
+        "local_header_offset": 50094324290
+      },
+      {
+        "name": "pcap/capWIN-J6GMIG1DQE5-172.31.64.86",
+        "method": 8,
+        "crc32": 731009845,
+        "compressed": 6777286,
+        "uncompressed": 12162974,
+        "local_header_offset": 48898789467
+      },
+      {
+        "name": "pcap/capWIN-J6GMIG1DQE5-172.31.67.30",
+        "method": 8,
+        "crc32": 737052175,
+        "compressed": 8361584,
+        "uncompressed": 14354131,
+        "local_header_offset": 49798314445
+      }
+    ],
+    "largest": [
+      {
+        "name": "pcap/capPC1-172.31.64.52",
+        "method": 8,
+        "crc32": 2496142257,
+        "compressed": 512591153,
+        "uncompressed": 566611000,
+        "local_header_offset": 35333440725
+      },
+      {
+        "name": "pcap/capPC1-172.31.67.124",
+        "method": 8,
+        "crc32": 3017117132,
+        "compressed": 551033226,
+        "uncompressed": 608373171,
+        "local_header_offset": 46330852916
+      },
+      {
+        "name": "pcap/capPC1-172.31.66.79",
+        "method": 8,
+        "crc32": 553099967,
+        "compressed": 556969102,
+        "uncompressed": 611052452,
+        "local_header_offset": 42386563650
+      },
+      {
+        "name": "pcap/capPC1-172.31.64.121",
+        "method": 8,
+        "crc32": 1204574677,
+        "compressed": 563086337,
+        "uncompressed": 625942444,
+        "local_header_offset": 32615335561
+      },
+      {
+        "name": "pcap/capPC1-172.31.64.116",
+        "method": 8,
+        "crc32": 951382835,
+        "compressed": 648708122,
+        "uncompressed": 714616248,
+        "local_header_offset": 31966627384
+      }
+    ],
+    "under_10mb": 8,
+    "under_50mb_bytes": 2196090376
+  },
+  "Friday-16-02-2018": {
+    "day": "Friday-16-02-2018",
+    "zip_bytes": 38535667707,
+    "entries": 445,
+    "total_compressed": 38535582681,
+    "total_uncompressed": 50233883106,
+    "smallest": [
+      {
+        "name": "pcap/",
+        "method": 0,
+        "crc32": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "local_header_offset": 0
+      },
+      {
+        "name": "pcap/UCAP172.31.69.27",
+        "method": 8,
+        "crc32": 4115022046,
+        "compressed": 197794,
+        "uncompressed": 655360,
+        "local_header_offset": 38535154965
+      },
+      {
+        "name": "pcap/UCAP172.31.69.7",
+        "method": 8,
+        "crc32": 1856973922,
+        "compressed": 258231,
+        "uncompressed": 765952,
+        "local_header_offset": 38535352810
+      },
+      {
+        "name": "pcap/UCAP172.31.69.15",
+        "method": 8,
+        "crc32": 2154485486,
+        "compressed": 259920,
+        "uncompressed": 749568,
+        "local_header_offset": 37888643572
+      },
+      {
+        "name": "pcap/UCAP172.31.69.25-part2.pcap",
+        "method": 8,
+        "crc32": 1983433685,
+        "compressed": 268558,
+        "uncompressed": 815212,
+        "local_header_offset": 38534886345
+      }
+    ],
+    "largest": [
+      {
+        "name": "pcap/capPC1-172.31.64.32",
+        "method": 8,
+        "crc32": 3057948476,
+        "compressed": 360123195,
+        "uncompressed": 391956550,
+        "local_header_offset": 22920783425
+      },
+      {
+        "name": "pcap/capPC1-172.31.67.59",
+        "method": 8,
+        "crc32": 3271912655,
+        "compressed": 376051578,
+        "uncompressed": 422727069,
+        "local_header_offset": 35525676616
+      },
+      {
+        "name": "pcap/capPC1-172.31.67.124",
+        "method": 8,
+        "crc32": 4157638063,
+        "compressed": 395181705,
+        "uncompressed": 431214833,
+        "local_header_offset": 33906977474
+      },
+      {
+        "name": "pcap/capPC1-172.31.64.31",
+        "method": 8,
+        "crc32": 579981853,
+        "compressed": 573429870,
+        "uncompressed": 617293774,
+        "local_header_offset": 22347353501
+      },
+      {
+        "name": "pcap/UCAP172.31.69.25-part1.pcap",
+        "method": 8,
+        "crc32": 3027323594,
+        "compressed": 640028043,
+        "uncompressed": 4312494308,
+        "local_header_offset": 37894858220
+      }
+    ],
+    "under_10mb": 17,
+    "under_50mb_bytes": 8496694418
+  },
+  "Friday-23-02-2018": {
+    "day": "Friday-23-02-2018",
+    "zip_bytes": 59093922810,
+    "entries": 447,
+    "total_compressed": 59093837338,
+    "total_uncompressed": 68888426108,
+    "smallest": [
+      {
+        "name": "pcap/",
+        "method": 0,
+        "crc32": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "local_header_offset": 0
+      },
+      {
+        "name": "pcap/UCAP172.31.69.7",
+        "method": 8,
+        "crc32": 3582240486,
+        "compressed": 272007,
+        "uncompressed": 806912,
+        "local_header_offset": 59093593804
+      },
+      {
+        "name": "pcap/UCAP172.31.69.15",
+        "method": 8,
+        "crc32": 532346135,
+        "compressed": 293922,
+        "uncompressed": 901120,
+        "local_header_offset": 59038968087
+      },
+      {
+        "name": "pcap/UCAP172.31.69.21",
+        "method": 8,
+        "crc32": 3507202833,
+        "compressed": 325154,
+        "uncompressed": 905216,
+        "local_header_offset": 59039647733
+      },
+      {
+        "name": "pcap/UCAP172.31.69.18",
+        "method": 8,
+        "crc32": 1658690624,
+        "compressed": 385622,
+        "uncompressed": 1110016,
+        "local_header_offset": 59039262060
+      }
+    ],
+    "largest": [
+      {
+        "name": "pcap/capPC1-172.31.64.23",
+        "method": 8,
+        "crc32": 3895284379,
+        "compressed": 708552358,
+        "uncompressed": 802189008,
+        "local_header_offset": 35897228872
+      },
+      {
+        "name": "pcap/capPC1-172.31.64.21",
+        "method": 8,
+        "crc32": 1813164275,
+        "compressed": 730931364,
+        "uncompressed": 800662795,
+        "local_header_offset": 35166297454
+      },
+      {
+        "name": "pcap/capPC1-172.31.66.103",
+        "method": 8,
+        "crc32": 2940426650,
+        "compressed": 987301086,
+        "uncompressed": 1108450000,
+        "local_header_offset": 44845961363
+      },
+      {
+        "name": "pcap/capPC1-172.31.65.117",
+        "method": 8,
+        "crc32": 1374391453,
+        "compressed": 993687462,
+        "uncompressed": 1109561954,
+        "local_header_offset": 40546015098
+      },
+      {
+        "name": "pcap/capWIN-J6GMIG1DQE5-172.31.67.62",
+        "method": 8,
+        "crc32": 4223123231,
+        "compressed": 3693162596,
+        "uncompressed": 3878260527,
+        "local_header_offset": 55201846661
+      }
+    ],
+    "under_10mb": 18,
+    "under_50mb_bytes": 1633182548
+  },
+  "Friday-02-03-2018": {
+    "day": "Friday-02-03-2018",
+    "zip_bytes": 44789835888,
+    "entries": 444,
+    "total_compressed": 44789750990,
+    "total_uncompressed": 54805867342,
+    "smallest": [
+      {
+        "name": "pcap/",
+        "method": 0,
+        "crc32": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "local_header_offset": 0
+      },
+      {
+        "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.24 - Shortcut.lnk",
+        "method": 8,
+        "crc32": 2655219608,
+        "compressed": 443,
+        "uncompressed": 697,
+        "local_header_offset": 23782577081
+      },
+      {
+        "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.69 - Copy.24",
+        "method": 8,
+        "crc32": 2300344242,
+        "compressed": 5919,
+        "uncompressed": 61469,
+        "local_header_offset": 23290610935
+      },
+      {
+        "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.20",
+        "method": 8,
+        "crc32": 4101841161,
+        "compressed": 32548,
+        "uncompressed": 381661,
+        "local_header_offset": 23707190529
+      },
+      {
+        "name": "pcap/UCAP172.31.69.21",
+        "method": 8,
+        "crc32": 3530343389,
+        "compressed": 256372,
+        "uncompressed": 683294,
+        "local_header_offset": 44779690581
+      }
+    ],
+    "largest": [
+      {
+        "name": "pcap/capPC1-172.31.66.19",
+        "method": 8,
+        "crc32": 2828322118,
+        "compressed": 463852596,
+        "uncompressed": 518373606,
+        "local_header_offset": 34892146461
+      },
+      {
+        "name": "pcap/capPC1-172.31.65.79",
+        "method": 8,
+        "crc32": 393157087,
+        "compressed": 515845035,
+        "uncompressed": 548065841,
+        "local_header_offset": 31908879750
+      },
+      {
+        "name": "pcap/capPC1-172.31.64.116",
+        "method": 8,
+        "crc32": 2592262987,
+        "compressed": 613780829,
+        "uncompressed": 693453207,
+        "local_header_offset": 24787183582
+      },
+      {
+        "name": "pcap/capWIN-J6GMIG1DQE5-172.31.67.62",
+        "method": 8,
+        "crc32": 11065616,
+        "compressed": 931004082,
+        "uncompressed": 1017487010,
+        "local_header_offset": 43671921836
+      },
+      {
+        "name": "pcap/capPC1-172.31.65.77",
+        "method": 8,
+        "crc32": 2494307269,
+        "compressed": 1810784404,
+        "uncompressed": 1929841828,
+        "local_header_offset": 30098095292
+      }
+    ],
+    "under_10mb": 14,
+    "under_50mb_bytes": 6545318072
+  },
+  "Wednesday-28-02-2018": {
+    "day": "Wednesday-28-02-2018",
+    "zip_bytes": 53251694487,
+    "entries": 438,
+    "total_compressed": 53251610825,
+    "total_uncompressed": 63669689649,
+    "smallest": [
+      {
+        "name": "pcap/",
+        "method": 0,
+        "crc32": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "local_header_offset": 0
+      },
+      {
+        "name": "pcap/UCAP172.31.69.25",
+        "method": 8,
+        "crc32": 2556224626,
+        "compressed": 351554,
+        "uncompressed": 995328,
+        "local_header_offset": 53249669118
+      },
+      {
+        "name": "pcap/UCAP172.31.69.27",
+        "method": 8,
+        "crc32": 3526614658,
+        "compressed": 434497,
+        "uncompressed": 1839104,
+        "local_header_offset": 53250020723
+      },
+      {
+        "name": "pcap/UCAP172.31.69.22",
+        "method": 8,
+        "crc32": 324305111,
+        "compressed": 473101,
+        "uncompressed": 1536000,
+        "local_header_offset": 53249195966
+      },
+      {
+        "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.68.11",
+        "method": 8,
+        "crc32": 3896338821,
+        "compressed": 539600,
+        "uncompressed": 758523,
+        "local_header_offset": 29457934416
+      }
+    ],
+    "largest": [
+      {
+        "name": "pcap/capPC1-172.31.64.113",
+        "method": 8,
+        "crc32": 3159761062,
+        "compressed": 494200333,
+        "uncompressed": 578099987,
+        "local_header_offset": 32737644312
+      },
+      {
+        "name": "pcap/capPC1-172.31.67.111",
+        "method": 8,
+        "crc32": 3712734098,
+        "compressed": 494202206,
+        "uncompressed": 574947892,
+        "local_header_offset": 45784238957
+      },
+      {
+        "name": "pcap/capPC1-172.31.64.97",
+        "method": 8,
+        "crc32": 370682917,
+        "compressed": 503594254,
+        "uncompressed": 546964105,
+        "local_header_offset": 36454237256
+      },
+      {
+        "name": "pcap/capWIN-J6GMIG1DQE5-172.31.65.115",
+        "method": 8,
+        "crc32": 4227433358,
+        "compressed": 598161614,
+        "uncompressed": 665328984,
+        "local_header_offset": 50095105639
+      },
+      {
+        "name": "pcap/capPC1-172.31.66.90",
+        "method": 8,
+        "crc32": 1187479765,
+        "compressed": 661141782,
+        "uncompressed": 715922304,
+        "local_header_offset": 43730722722
+      }
+    ],
+    "under_10mb": 18,
+    "under_50mb_bytes": 1377177497
+  },
+  "Thursday-01-03-2018": {
+    "day": "Thursday-01-03-2018",
+    "zip_bytes": 52358069106,
+    "entries": 444,
+    "total_compressed": 52357984194,
+    "total_uncompressed": 63280173042,
+    "smallest": [
+      {
+        "name": "pcap/",
+        "method": 0,
+        "crc32": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "local_header_offset": 0
+      },
+      {
+        "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.24",
+        "method": 8,
+        "crc32": 770743356,
+        "compressed": 35098,
+        "uncompressed": 406269,
+        "local_header_offset": 33412751556
+      },
+      {
+        "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.20",
+        "method": 8,
+        "crc32": 2646226301,
+        "compressed": 40024,
+        "uncompressed": 443186,
+        "local_header_offset": 33335207620
+      },
+      {
+        "name": "pcap/UCAP172.31.69.25",
+        "method": 8,
+        "crc32": 2278125329,
+        "compressed": 471140,
+        "uncompressed": 1331200,
+        "local_header_offset": 52350716350
+      },
+      {
+        "name": "pcap/UCAP172.31.69.15",
+        "method": 8,
+        "crc32": 2630074050,
+        "compressed": 488700,
+        "uncompressed": 1548288,
+        "local_header_offset": 52345892394
+      }
+    ],
+    "largest": [
+      {
+        "name": "pcap/capDESKTOP-AN3U28N-172.31.66.49",
+        "method": 8,
+        "crc32": 3465441729,
+        "compressed": 422608324,
+        "uncompressed": 485913007,
+        "local_header_offset": 9398796292
+      },
+      {
+        "name": "pcap/capPC1-172.31.66.69",
+        "method": 8,
+        "crc32": 2406664182,
+        "compressed": 435792670,
+        "uncompressed": 485550059,
+        "local_header_offset": 44887177414
+      },
+      {
+        "name": "pcap/capPC1-172.31.64.40",
+        "method": 8,
+        "crc32": 1427699636,
+        "compressed": 558656916,
+        "uncompressed": 632022928,
+        "local_header_offset": 36066373815
+      },
+      {
+        "name": "pcap/capWIN-J6GMIG1DQE5-172.31.67.62",
+        "method": 8,
+        "crc32": 197557971,
+        "compressed": 574649761,
+        "uncompressed": 620150166,
+        "local_header_offset": 51578958738
+      },
+      {
+        "name": "pcap/capPC1-172.31.65.77",
+        "method": 8,
+        "crc32": 64907149,
+        "compressed": 3277625462,
+        "uncompressed": 3492721326,
+        "local_header_offset": 38902531478
+      }
+    ],
+    "under_10mb": 14,
+    "under_50mb_bytes": 1746497495
+  }
+}

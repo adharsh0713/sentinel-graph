@@ -80,15 +80,19 @@ def inventory(day: str) -> dict:
 
 def main() -> None:
     days = sys.argv[1:] or DAYS
-    out = json.loads((ROOT / "reports/pcap_inventory.json").read_text()) if (ROOT / "reports/pcap_inventory.json").exists() else {}
+    full_path = ROOT / "data/pcap_inventory_full.json"
+    out = json.loads(full_path.read_text()) if full_path.exists() else {}
     for day in days:
         inv = inventory(day)
         out[day] = inv
         print(day, "zip GiB", round(inv["zip_bytes"] / 1024**3, 2),
               "entries", inv.get("entries"), "under10MB", inv.get("under_10mb"),
               "under50MB total MiB", round(inv.get("under_50mb_bytes", 0) / 1024**2))
-    (ROOT / "reports/pcap_inventory.json").write_text(json.dumps(out, indent=2))
-    print("wrote reports/pcap_inventory.json")
+    full_path.parent.mkdir(exist_ok=True)
+    full_path.write_text(json.dumps(out, indent=2))
+    summary = {d: {k: v for k, v in inv.items() if k != "files"} for d, inv in out.items()}
+    (ROOT / "reports/pcap_inventory.json").write_text(json.dumps(summary, indent=2))
+    print("wrote reports/pcap_inventory.json (summary) + data/pcap_inventory_full.json")
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ Output: data/pcap_hosts/<day>/ (gitignored) + reports/pcap_extraction_manifest.j
 from __future__ import annotations
 import hashlib, json, struct, urllib.parse, urllib.request, zlib
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +28,7 @@ def fetch_range(url: str, start: int, end: int) -> bytes:
 
 
 def main() -> None:
-    inv = json.loads((ROOT / "reports/pcap_inventory.json").read_text())
+    inv = json.loads((ROOT / "data/pcap_inventory_full.json").read_text())
     # cheapest common non-UCAP hosts
     totals: dict[str, dict[str, int]] = defaultdict(dict)
     for day in DAYS:
@@ -67,7 +68,16 @@ def main() -> None:
             assert header[:4] == b"PK\x03\x04", (day, name)
             nlen, elen = struct.unpack_from("<HH", header, 26)
             data_start = off + 30 + nlen + elen
-            blob = fetch_range(url, data_start, data_start + f["compressed"] - 1)
+            total = f["compressed"]
+            if total > 8 * 1024**2:  # parallel range chunks for large entries
+                n_chunks = 8
+                bounds = [(data_start + total * i // n_chunks,
+                           data_start + total * (i + 1) // n_chunks - 1)
+                          for i in range(n_chunks)]
+                with ThreadPoolExecutor(max_workers=n_chunks) as pool:
+                    blob = b"".join(pool.map(lambda b: fetch_range(url, b[0], b[1]), bounds))
+            else:
+                blob = fetch_range(url, data_start, data_start + total - 1)
             downloaded += len(blob)
             raw = zlib.decompress(blob, -15) if f["method"] == 8 else blob
             assert len(raw) == f["uncompressed"], (day, name, len(raw))
