@@ -25,9 +25,16 @@ recorded there (cap 10 GiB; actual well under).
   hosts are not.
 - Labels are the existing global state labels; there is no per-host
   ground truth.
-- PCAP epoch timestamps and processed-CSV state timestamps use different
-  clock bases; the builder estimates the offset per day by profile
-  correlation and records it. Alignment is therefore estimated, not exact.
+- Timestamp alignment (verified 2026-12-15): processed-CSV timestamps are
+  AST (UTC-4) on a 12-hour clock — afternoon flows are recorded as
+  01:00-05:00, so the state grid orders afternoon before morning. PCAP
+  epoch -> AST -> 12-hour wrap mapping gives packet-profile correlation
+  0.93-0.94 with the state grid on 14/15 Feb. The builder uses this fixed
+  mapping and records correlation per day.
+- Implication beyond R3: champion sequences inherit the scrambled
+  afternoon-before-morning ordering (consistent across splits, but
+  adjacency at the wrap boundaries is false). Fixing the state ordering
+  and retraining is a separate owner decision; not done in this run.
 - Any GNN result is a subset-coverage challenger result, compared with the
   champion on the same covered windows. It cannot promote the champion.
 

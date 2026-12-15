@@ -33,29 +33,71 @@ def is_internal(ip: str) -> bool:
 
 
 def iter_packets(path: Path):
+    """Fast manual pcap parser (Ethernet/IPv4/TCP/UDP); pcapng via dpkt fallback."""
+    import struct as _struct
     with open(path, "rb") as fh:
-        try:
-            reader = dpkt.pcap.Reader(fh)
-        except Exception:
+        magic = fh.read(4)
+        if magic not in (b"\xd4\xc3\xb2\xa1", b"\xa1\xb2\xc3\xd4",
+                         b"\x4d\x3c\xb2\xa1", b"\xa1\xb2\x3c\x4d"):
             fh.seek(0)
-            reader = dpkt.pcapng.Reader(fh)
-        for ts, buf in reader:
-            try:
-                eth = dpkt.ethernet.Ethernet(buf)
-                ip = eth.data
-                if not isinstance(ip, dpkt.ip.IP):
-                    continue
-            except Exception:
+            yield from _iter_packets_dpkt(fh)
+            return
+        endian = "<" if magic in (b"\xd4\xc3\xb2\xa1", b"\x4d\x3c\xb2\xa1") else ">"
+        nano = magic in (b"\x4d\x3c\xb2\xa1", b"\xa1\xb2\x3c\x4d")
+        fh.read(20)  # rest of global header
+        hdr = _struct.Struct(endian + "IIII")
+        while True:
+            raw = fh.read(16)
+            if len(raw) < 16:
+                return
+            sec, frac, incl, _orig = hdr.unpack(raw)
+            buf = fh.read(incl)
+            if len(buf) < incl:
+                return
+            if len(buf) < 34 or buf[12:14] != b"\x08\x00":
                 continue
-            sport = dport = 0
-            flags = 0
-            seq = 0
-            if isinstance(ip.data, (dpkt.tcp.TCP, dpkt.udp.UDP)):
-                sport, dport = ip.data.sport, ip.data.dport
-            if isinstance(ip.data, dpkt.tcp.TCP):
-                flags, seq = ip.data.flags, ip.data.seq
-            yield (ts, socket.inet_ntoa(ip.src), socket.inet_ntoa(ip.dst),
-                   sport, dport, ip.p, len(buf), flags, seq)
+            ip = buf[14:]
+            ihl = (ip[0] & 0x0F) * 4
+            if len(ip) < ihl + 4:
+                continue
+            proto = ip[9]
+            src = socket.inet_ntoa(ip[12:16]); dst = socket.inet_ntoa(ip[16:20])
+            sport = dport = flags = seq = 0
+            seg = ip[ihl:]
+            if proto in (6, 17) and len(seg) >= 4:
+                sport, dport = _struct.unpack_from("!HH", seg)
+            if proto == 6 and len(seg) >= 14:
+                seq = _struct.unpack_from("!I", seg, 4)[0]
+                flags = seg[13]
+            ts = sec + frac / (1e9 if nano else 1e6)
+            yield (ts, src, dst, sport, dport, proto, incl, flags, seq)
+
+
+def _iter_packets_dpkt(fh):
+    try:
+        reader = dpkt.pcap.Reader(fh)
+    except Exception:
+        fh.seek(0)
+        reader = dpkt.pcapng.Reader(fh)
+    while True:
+        try:
+            ts, buf = next(reader)
+        except Exception:
+            return
+        try:
+            eth = dpkt.ethernet.Ethernet(buf)
+            ip = eth.data
+            if not isinstance(ip, dpkt.ip.IP):
+                continue
+        except Exception:
+            continue
+        sport = dport = flags = seq = 0
+        if isinstance(ip.data, (dpkt.tcp.TCP, dpkt.udp.UDP)):
+            sport, dport = ip.data.sport, ip.data.dport
+        if isinstance(ip.data, dpkt.tcp.TCP):
+            flags, seq = ip.data.flags, ip.data.seq
+        yield (ts, socket.inet_ntoa(ip.src), socket.inet_ntoa(ip.dst),
+               sport, dport, ip.p, len(buf), flags, seq)
 
 
 def collect_day(day_dir: Path) -> list[tuple]:
@@ -64,9 +106,7 @@ def collect_day(day_dir: Path) -> list[tuple]:
     for path in sorted(day_dir.glob("*.pcap")):
         for pkt in iter_packets(path):
             ts, src, dst, sport, dport, proto, length, flags, seq = pkt
-            key = hashlib.blake2b(
-                f"{round(ts * 1000)}|{src}|{dst}|{sport}|{dport}|{proto}|{length}|{seq}".encode(),
-                digest_size=12).digest()
+            key = hash((round(ts * 1000), src, dst, sport, dport, proto, length, seq))
             if key in seen:
                 continue
             seen.add(key)
@@ -75,29 +115,37 @@ def collect_day(day_dir: Path) -> list[tuple]:
     return packets
 
 
-def estimate_offset(packets: list[tuple], states: pd.DataFrame) -> tuple[float, float]:
-    """Shift (seconds) to add to PCAP ts to align with state grid (naive=UTC)."""
-    grid_start = states["timestamp"].iloc[0].timestamp()
+def state_index(ts: float, grid_start_tod: float) -> int:
+    """Map PCAP epoch ts to state-grid index.
+
+    Processed-CSV timestamps are AST (UTC-4) on a 12-hour clock: afternoon
+    flows are recorded as 01:00-05:00. Verified by profile correlation
+    0.93-0.94 on 14/15 Feb (ADR-0017).
+    """
+    ast_tod = (ts - 4 * 3600) % 86400
+    naive_tod = ((ast_tod - 3600) % 43200) + 3600
+    return int((naive_tod - grid_start_tod) // 30)
+
+
+def alignment_correlation(packets, states) -> float:
+    grid_tod = (states["timestamp"].iloc[0].hour * 3600
+                + states["timestamp"].iloc[0].minute * 60
+                + states["timestamp"].iloc[0].second)
     n = len(states)
+    idx = np.array([state_index(p[0], grid_tod) for p in packets])
+    valid = (idx >= 0) & (idx < n)
+    counts = np.bincount(idx[valid], minlength=n)
     profile = np.log1p(states["total_packets_sum"].to_numpy(dtype=float))
-    ts = np.array([p[0] for p in packets])
-    best_shift, best_corr = 0.0, -2.0
-    for shift in range(-14 * 3600, 14 * 3600 + 1, 30):
-        idx = ((ts + shift - grid_start) // 30).astype(int)
-        valid = (idx >= 0) & (idx < n)
-        if valid.sum() < len(ts) * 0.5:
-            continue
-        counts = np.bincount(idx[valid], minlength=n)
-        corr = np.corrcoef(np.log1p(counts), profile)[0, 1]
-        if corr > best_corr:
-            best_shift, best_corr = float(shift), float(corr)
-    return best_shift, best_corr
+    return float(np.corrcoef(np.log1p(counts), profile)[0, 1])
 
 
 def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | None = None):
     packets = collect_day(day_dir)
-    shift, corr = estimate_offset(packets, states)
-    grid_start = states["timestamp"].iloc[0].timestamp()
+    corr = alignment_correlation(packets, states)
+    shift = -4 * 3600.0
+    grid_start_tod = (states["timestamp"].iloc[0].hour * 3600
+                      + states["timestamp"].iloc[0].minute * 60
+                      + states["timestamp"].iloc[0].second)
     n_states = len(states)
 
     if node_index is None:
@@ -123,7 +171,7 @@ def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | 
         return node_index.get(ip, ext) if is_internal(ip) else ext
 
     for ts, src, dst, sport, dport, proto, length, flags, seq in packets:
-        s = int((ts + shift - grid_start) // 30)
+        s = state_index(ts, grid_start_tod)
         if s < 0 or s >= n_states:
             continue
         u, v = node_of(src), node_of(dst)
