@@ -1,0 +1,51 @@
+# Architecture Decision Records (ADRs)
+
+Every important decision in SentinelGraph gets a short record here: what we
+decided, why, what we rejected, and what it costs us. Research decisions
+(evaluation protocol, splits, thresholds) count as architecture here — they
+are what make the numbers defensible.
+
+Rules:
+- One decision per file, numbered, never renumbered.
+- Status is one of: Proposed / Accepted / Superseded by ADR-XXXX / Deprecated.
+- A decision that changes gets a new ADR that supersedes the old one; the old
+  file stays, with its status updated. History is not rewritten.
+- Record the decision when it is made, including "we decided not to decide
+  yet" for open questions that affect the build.
+- Evidence over opinion: link the report, metric, or experiment behind it.
+
+## Index
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-forecasting-not-detection.md) | Forecast future attack risk, do not just detect current attacks | Accepted |
+| [0002](0002-day-level-splits-and-ten-days.md) | Day-level splits; 8 days first, then holdout + 10-day 5/2/3 | Accepted |
+| [0003](0003-state-representation-10x24.md) | 30-second states, 10x24 aggregate features, no IP/port/label | Accepted |
+| [0004](0004-multi-horizon-lstm-and-thresholds.md) | Multi-horizon LSTM, separate heads, validation FPR-capped thresholds | Accepted |
+| [0005](0005-scenario-mode-is-illustrative.md) | Scenario Mode is illustrative; Live Mode is real inference only | Superseded by 0010 |
+| [0006](0006-local-only-stdlib-api.md) | Local-only stdlib API server (current state, under review) | Accepted, under review |
+| [0007](0007-chunked-ingestion-and-reproducibility.md) | Chunked low-memory ingestion and reproducible setup | Accepted |
+| [0008](0008-frontend-redo.md) | Redo the frontend from scratch | Proposed |
+| [0009](0009-live-data-ingestion.md) | Live-data ingestion path | Proposed (open) |
+| [0010](0010-single-surface-no-modes.md) | One surface, no modes — sources feed one pipeline | Accepted |
+
+## Template
+
+```markdown
+# ADR-XXXX: Title
+
+Date: YYYY-MM-DD
+Status: Proposed | Accepted | Superseded by ADR-XXXX
+
+## Context
+What problem or question forced this decision? What constraints apply?
+
+## Decision
+What we chose, stated plainly.
+
+## Alternatives considered
+What else was on the table, and why it lost.
+
+## Consequences
+What this makes easier, what it makes harder, what we now owe.
+```
