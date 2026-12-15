@@ -35,7 +35,6 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY src/ /app/src/
 COPY models/ /app/models/
 COPY reports/ /app/reports/
-COPY dashboard/ /app/dashboard/
 
 # Copy compiled frontend from Stage 1
 COPY --from=frontend-builder /app/frontend/dist /app/frontend/dist

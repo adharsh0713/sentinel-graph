@@ -18,7 +18,7 @@ class ForecastEngine:
         self.path=Path(model_path) if model_path else ROOT/'models/multi_horizon/model.pt'
         if not self.path.exists(): raise FileNotFoundError(f"Multi-horizon model not found: {self.path}. Run python -m src.training.multi_horizon first.")
         self.device=device or ('cuda' if torch.cuda.is_available() else ('mps' if torch.backends.mps.is_available() else 'cpu'))
-        ckpt=torch.load(self.path,map_location=self.device,weights_only=False)
+        ckpt=torch.load(self.path,map_location=self.device,weights_only=True)
         if ckpt.get('horizons')!=list(HORIZONS) or ckpt.get('input_dim')!=24: raise ValueError('Incompatible checkpoint contract')
         self.mean=np.asarray(ckpt['feature_mean'],np.float32); self.std=np.asarray(ckpt['feature_std'],np.float32); self.thresholds={int(k):float(v) for k,v in ckpt['thresholds'].items()}
         self.model=MultiHorizonLSTM(24,int(ckpt['hidden_dim'])).to(self.device); self.model.load_state_dict(ckpt['state_dict']); self.model.eval()

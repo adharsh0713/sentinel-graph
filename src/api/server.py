@@ -4,11 +4,20 @@ Standard library microservice serving multi-horizon network attack forecasting,
 early-warning detection alerts, intensity prediction, and metrics.
 """
 
+import hashlib
+import hmac
 import json
-from http.server import HTTPServer, BaseHTTPRequestHandler
+import os
+import time
+from collections import defaultdict, deque
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 import sys
 import numpy as np
+
+MAX_BODY_BYTES = 256 * 1024
+RATE_LIMIT_PER_MINUTE = 120
+_rate_buckets: dict[str, deque] = defaultdict(deque)
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(BASE_DIR))
@@ -18,25 +27,52 @@ from src.pipeline.m2_inference import ForecastEngine
 PIPELINE = None
 
 
+def _audit_forecast(seq, forecast) -> None:
+    """Append-only forecast audit log: input hash + outcome, never raw traffic."""
+    try:
+        log_dir = BASE_DIR / "logs"
+        log_dir.mkdir(exist_ok=True)
+        entry = {
+            "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "input_sha256": hashlib.sha256(np.asarray(seq, dtype=np.float32).tobytes()).hexdigest(),
+            "risk_by_horizon": forecast.get("forecast_horizons"),
+            "alert": forecast.get("early_warning", {}).get("status"),
+        }
+        with open(log_dir / "forecast_audit.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry) + "\n")
+    except Exception:
+        pass  # audit failure must not break forecasting; surfaced via log absence
+
+
 class SentinelRequestHandler(BaseHTTPRequestHandler):
+    def _authorized(self) -> bool:
+        token = os.environ.get("SENTINEL_API_TOKEN", "")
+        if not token:
+            return True  # local demo mode; set SENTINEL_API_TOKEN to require auth
+        supplied = self.headers.get("Authorization", "")
+        return hmac.compare_digest(supplied, f"Bearer {token}")
+
+    def _rate_limited(self) -> bool:
+        now = time.monotonic()
+        bucket = _rate_buckets[self.client_address[0]]
+        while bucket and now - bucket[0] > 60:
+            bucket.popleft()
+        if len(bucket) >= RATE_LIMIT_PER_MINUTE:
+            return True
+        bucket.append(now)
+        return False
+
     def _send_json(self, status_code, data):
         self.send_response(status_code)
         self.send_header("Content-Type", "application/json")
-        self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(json.dumps(data, indent=2).encode("utf-8"))
 
     def do_GET(self):
         if self.path in ["/", "/dashboard"]:
-            dash_path = BASE_DIR / "dashboard/index.html"
-            if dash_path.exists():
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.end_headers()
-                with open(dash_path, "rb") as f:
-                    self.wfile.write(f.read())
-                return
-            self._send_json(404, {"error": "Dashboard HTML not found."})
+            self.send_response(302)
+            self.send_header("Location", "/app/")
+            self.end_headers()
             return
         elif self.path in ["/app", "/app/"]:
             spa_index = BASE_DIR / "frontend/dist/index.html"
@@ -51,8 +87,9 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
             return
         elif self.path.startswith("/assets/") or self.path.startswith("/app/assets/"):
             rel_path = self.path.replace("/app/assets/", "").replace("/assets/", "")
-            asset_path = BASE_DIR / "frontend/dist/assets" / rel_path
-            if asset_path.exists() and asset_path.is_file():
+            assets_root = (BASE_DIR / "frontend/dist/assets").resolve()
+            asset_path = (assets_root / rel_path).resolve()
+            if assets_root in asset_path.parents and asset_path.is_file():
                 content_type = "application/octet-stream"
                 if asset_path.suffix == ".js":
                     content_type = "application/javascript; charset=utf-8"
@@ -72,7 +109,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 with open(asset_path, "rb") as f:
                     self.wfile.write(f.read())
                 return
-            self._send_json(404, {"error": f"Asset {rel_path} not found."})
+            self._send_json(404, {"error": "Asset not found."})
             return
         elif self.path == "/health":
             self._send_json(200, {
@@ -85,19 +122,33 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 }
             })
         elif self.path == "/metrics":
-            report_file = BASE_DIR / "reports/unified_benchmark_results.md"
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized."})
+                return
+            report_file = BASE_DIR / "reports/m2_multi_horizon_metrics.json"
             if report_file.exists():
-                with open(report_file) as f:
-                    content = f.read()
-                self._send_json(200, {"report": content})
+                self._send_json(200, {"metrics": json.loads(report_file.read_text())})
             else:
-                self._send_json(404, {"error": "Benchmark report not found."})
+                self._send_json(404, {"error": "Metrics not found."})
         else:
             self._send_json(404, {"error": "Endpoint not found."})
 
     def do_POST(self):
         if self.path == "/forecast":
-            content_length = int(self.headers.get("Content-Length", 0))
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized."})
+                return
+            if self._rate_limited():
+                self._send_json(429, {"error": "Rate limit exceeded."})
+                return
+            try:
+                content_length = int(self.headers.get("Content-Length", 0))
+            except ValueError:
+                self._send_json(400, {"error": "Invalid Content-Length."})
+                return
+            if content_length <= 0 or content_length > MAX_BODY_BYTES:
+                self._send_json(413, {"error": "Request body too large."})
+                return
             body = self.rfile.read(content_length)
             try:
                 payload = json.loads(body.decode("utf-8"))
@@ -109,10 +160,16 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 if seq.shape != (10, 24):
                     self._send_json(400, {"error": f"Invalid sequence shape: expected (10, 24), got {seq.shape}"})
                     return
+                if not np.isfinite(seq).all():
+                    self._send_json(400, {"error": "Sequence contains non-finite values."})
+                    return
                 forecast = PIPELINE.predict(seq)
+                _audit_forecast(seq, forecast)
                 self._send_json(200, forecast)
-            except Exception as e:
-                self._send_json(500, {"error": str(e)})
+            except (ValueError, TypeError, json.JSONDecodeError):
+                self._send_json(400, {"error": "Invalid request body."})
+            except Exception:
+                self._send_json(500, {"error": "Internal error."})
         else:
             self._send_json(404, {"error": "Endpoint not found."})
 
@@ -128,11 +185,10 @@ def run_server(port=8080, host=""):
     print(f"Initializing SentinelGraph Inference Engine...")
     PIPELINE = ForecastEngine()
     server_address = (host, port)
-    HTTPServer.allow_reuse_address = True
-    httpd = HTTPServer(server_address, SentinelRequestHandler)
+    ThreadingHTTPServer.allow_reuse_address = True
+    httpd = ThreadingHTTPServer(server_address, SentinelRequestHandler)
     print(f"SentinelGraph REST API Server listening on port {port}...")
     print(f"  Intelligence Platform: http://localhost:{port}/app/")
-    print(f"  Legacy Dashboard:      http://localhost:{port}/dashboard")
     print(f"  Health Check:          http://localhost:{port}/health")
     print(f"  Forecast Endpoint:     POST http://localhost:{port}/forecast")
     print(f"  Metrics Endpoint:      http://localhost:{port}/metrics")

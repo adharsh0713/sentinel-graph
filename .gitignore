@@ -39,7 +39,6 @@ data/sequences/
 *.pcap
 *.pcapng
 *.csv
-*.json
 *.parquet
 *.npz
 
@@ -96,3 +95,4 @@ data/splits*/
 !reports/*.csv
 !artifacts/pipeline_manifest.json
 !reports/m2_multi_horizon_metrics.json
+*.tsbuildinfo
