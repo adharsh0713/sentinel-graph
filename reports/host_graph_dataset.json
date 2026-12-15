@@ -1,0 +1,77 @@
+{
+  "days": {
+    "Wednesday-14-02-2018": {
+      "packets_observed": 5773138,
+      "states": 1440,
+      "edges": 48653,
+      "attack_states": 380,
+      "offset_seconds": -14400.0,
+      "offset_correlation": 0.9435961284680657,
+      "active_node_states": 23572
+    },
+    "Thursday-15-02-2018": {
+      "packets_observed": 1482112,
+      "states": 1440,
+      "edges": 45259,
+      "attack_states": 118,
+      "offset_seconds": -14400.0,
+      "offset_correlation": 0.9304629593335332,
+      "active_node_states": 23102
+    },
+    "Friday-16-02-2018": {
+      "packets_observed": 20055221,
+      "states": 1436,
+      "edges": 44967,
+      "attack_states": 101,
+      "offset_seconds": -14400.0,
+      "offset_correlation": 0.3008354927936272,
+      "active_node_states": 22897
+    },
+    "Thursday-22-02-2018": {
+      "packets_observed": 1764138,
+      "states": 1440,
+      "edges": 46611,
+      "attack_states": 129,
+      "offset_seconds": -14400.0,
+      "offset_correlation": 0.9688476026329657,
+      "active_node_states": 23048
+    },
+    "Friday-23-02-2018": {
+      "packets_observed": 1386933,
+      "states": 1440,
+      "edges": 48660,
+      "attack_states": 196,
+      "offset_seconds": -14400.0,
+      "offset_correlation": 0.9312721888654942,
+      "active_node_states": 24539
+    },
+    "Wednesday-28-02-2018": {
+      "packets_observed": 1444898,
+      "states": 1440,
+      "edges": 44834,
+      "attack_states": 266,
+      "offset_seconds": -14400.0,
+      "offset_correlation": 0.9523339052077902,
+      "active_node_states": 22143
+    },
+    "Thursday-01-03-2018": {
+      "packets_observed": 1803717,
+      "states": 1440,
+      "edges": 47646,
+      "attack_states": 310,
+      "offset_seconds": -14400.0,
+      "offset_correlation": 0.9702986445873937,
+      "active_node_states": 23553
+    },
+    "Friday-02-03-2018": {
+      "packets_observed": 1875586,
+      "states": 1440,
+      "edges": 43515,
+      "attack_states": 684,
+      "offset_seconds": -14400.0,
+      "offset_correlation": 0.9700307115676912,
+      "active_node_states": 21397
+    }
+  },
+  "nodes": 32
+}

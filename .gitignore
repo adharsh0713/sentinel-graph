@@ -101,3 +101,5 @@ data/family_labels/
 
 data/pcap_sample/
 data/pcap_inventory_full.json
+data/pcap_hosts/
+data/host_graph/

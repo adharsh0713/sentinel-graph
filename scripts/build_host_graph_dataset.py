@@ -42,7 +42,7 @@ def main() -> None:
             edge_index=result["edge_index"], edge_features=result["edge_features"],
             labels=result["labels"], intensity=result["intensity"])
         meta["days"][day] = {
-            "packets_deduped": result["packets"],
+            "packets_observed": result["packets"],
             "states": int(len(states)), "edges": int(len(result["edge_state"])),
             "attack_states": int(result["labels"].sum()),
             "offset_seconds": result["offset_seconds"],
