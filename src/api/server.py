@@ -8,6 +8,7 @@ import hashlib
 import hmac
 import json
 import os
+from urllib.parse import urlparse, parse_qs
 import time
 from collections import defaultdict, deque
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -127,9 +128,47 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 return
             report_file = BASE_DIR / "reports/m2_multi_horizon_metrics.json"
             if report_file.exists():
-                self._send_json(200, {"metrics": json.loads(report_file.read_text())})
+                payload = {"metrics": json.loads(report_file.read_text())}
+                for key, name in (("calibration_leadtime", "calibration_leadtime.json"),
+                                  ("challenger_benchmark", "challenger_benchmark.json"),
+                                  ("family_mitre", "family_mitre_metrics.json")):
+                    extra = BASE_DIR / "reports" / name
+                    if extra.exists():
+                        payload[key] = json.loads(extra.read_text())
+                self._send_json(200, payload)
             else:
                 self._send_json(404, {"error": "Metrics not found."})
+        elif urlparse(self.path).path == "/replay":
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized."})
+                return
+            qs = parse_qs(urlparse(self.path).query)
+            day = qs.get("day", [""])[0]
+            allowed = {"Wednesday-28-02-2018", "Thursday-01-03-2018", "Friday-02-03-2018",
+                       "Thursday-22-02-2018", "Friday-23-02-2018"}
+            if day not in allowed:
+                self._send_json(400, {"error": "Unknown replay day.", "days": sorted(allowed)})
+                return
+            try:
+                start = max(0, int(qs.get("start", ["0"])[0]))
+                count = min(200, max(1, int(qs.get("count", ["60"])[0])))
+            except ValueError:
+                self._send_json(400, {"error": "Invalid start/count."})
+                return
+            path = BASE_DIR / "data/sequences_unified" / f"{day}_TrafficForML_CICFlowMeter.npz"
+            if not path.exists():
+                self._send_json(404, {"error": "Replay data not built on this server."})
+                return
+            with np.load(path) as d:
+                X = np.asarray(d["X"])[start:start + count]
+                y = np.asarray(d["y_attack_h1"])[start:start + count]
+                ts = np.asarray(d["timestamps"])[start:start + count]
+            self._send_json(200, {
+                "day": day, "start": start, "count": int(len(X)),
+                "sequences": np.nan_to_num(X).tolist(),
+                "truth_attack_30s": [int(v) for v in y],
+                "timestamps": [str(v) for v in ts],
+            })
         else:
             self._send_json(404, {"error": "Endpoint not found."})
 

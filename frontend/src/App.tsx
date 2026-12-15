@@ -100,9 +100,12 @@ export default function App() {
   const [error, setError] = useState('');
   const [attrHorizon, setAttrHorizon] = useState(30);
   const [metrics, setMetrics] = useState<Metrics | null>(null);
+  const [extras, setExtras] = useState<Record<string, unknown> | null>(null);
   const [metricsError, setMetricsError] = useState('');
   const [metricsLoading, setMetricsLoading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [replay, setReplay] = useState<{ day: string; seqs: number[][][]; truth: number[]; idx: number; playing: boolean; speed: number } | null>(null);
+  const replayRef = useRef(replay); replayRef.current = replay;
   const idRef = useRef(0);
 
   useEffect(() => {
@@ -119,7 +122,7 @@ export default function App() {
   const loadMetrics = useCallback(() => {
     setMetricsLoading(true); setMetricsError('');
     apiJson('/metrics')
-      .then((b) => setMetrics((b as { metrics: Metrics }).metrics))
+      .then((b) => { setMetrics((b as { metrics: Metrics }).metrics); setExtras(b as Record<string, unknown>); })
       .catch((e: Error) => setMetricsError(e.message))
       .finally(() => setMetricsLoading(false));
   }, []);
@@ -149,6 +152,27 @@ export default function App() {
     }
   };
 
+  const startReplay = useCallback(async (day: string) => {
+    setError('');
+    try {
+      const start = day.startsWith('Friday-02') ? 1050 : day.startsWith('Thursday-01') ? 1000 : 1000;
+      const b = await apiJson(`/replay?day=${encodeURIComponent(day)}&start=${start}&count=120`) as
+        { sequences: number[][][]; truth_attack_30s: number[] };
+      setReplay({ day, seqs: b.sequences, truth: b.truth_attack_30s, idx: 0, playing: true, speed: 1 });
+    } catch (e) { setError(e instanceof Error ? e.message : 'Replay failed to load.'); }
+  }, []);
+  useEffect(() => {
+    if (!replay?.playing) return;
+    const t = setInterval(async () => {
+      const r = replayRef.current;
+      if (!r || !r.playing) return;
+      if (r.idx >= r.seqs.length) { setReplay({ ...r, playing: false }); return; }
+      await runForecast(r.seqs[r.idx], `Replay · ${r.day} #${r.idx} · truth30s=${r.truth[r.idx]}`);
+      const cur = replayRef.current;
+      if (cur) setReplay({ ...cur, idx: cur.idx + 1 });
+    }, 900 / (replay?.speed ?? 1));
+    return () => clearInterval(t);
+  }, [replay?.playing, replay?.speed, runForecast]);
   const alerts = session.filter((s) => s.result.early_warning.status !== 'NORMAL').length;
   const nav: { id: View; label: string; icon: typeof Activity; badge?: string }[] = [
     { id: 'forecast', label: 'Forecast', icon: Activity },
@@ -213,7 +237,7 @@ export default function App() {
               sequence={sequence} seqLabel={seqLabel} session={session}
               attrHorizon={attrHorizon} setAttrHorizon={setAttrHorizon}
               fileRef={fileRef} onFile={onFile}
-              onExample={(seq, label) => runForecast(seq, label)} />
+              onExample={(seq, label) => runForecast(seq, label)} replay={replay} setReplay={setReplay} startReplay={startReplay} />
           )}
           {view === 'hosts' && <HostsView />}
           {view === 'incidents' && (
@@ -221,7 +245,7 @@ export default function App() {
               setVerdict={(id, v) => setSession((s) => s.map((x) => x.id === id ? { ...x, verdict: v } : x))} />
           )}
           {view === 'evaluation' && (
-            <EvaluationView metrics={metrics} error={metricsError} loading={metricsLoading} retry={loadMetrics} />
+            <EvaluationView metrics={metrics} extras={extras} error={metricsError} loading={metricsLoading} retry={loadMetrics} />
           )}
           {view === 'models' && <ModelsView metrics={metrics} result={result} error={metricsError} />}
           {view === 'sources' && <SourcesView health={health} goForecast={(s) => { setSource(s); setView('forecast'); }} />}
@@ -243,6 +267,9 @@ function ForecastView(props: {
   attrHorizon: number; setAttrHorizon: (h: number) => void;
   fileRef: React.RefObject<HTMLInputElement>; onFile: (f: File) => void;
   onExample: (seq: number[][], label: string) => void;
+  replay: { day: string; seqs: number[][][]; truth: number[]; idx: number; playing: boolean; speed: number } | null;
+  setReplay: (r: { day: string; seqs: number[][][]; truth: number[]; idx: number; playing: boolean; speed: number } | null) => void;
+  startReplay: (day: string) => void;
 }) {
   const { result, sequence, session } = props;
   const attrs = result?.attributions_by_horizon.find((a) => a.horizon_seconds === props.attrHorizon)?.features
@@ -259,6 +286,7 @@ function ForecastView(props: {
           <span className="num"> POST /forecast</span> at runtime; nothing is precomputed in this page.
         </p>
         {props.source === 'recorded' ? (
+          <>
           <div className="flex flex-wrap gap-2">
             {EXAMPLES.map((ex) => (
               <button key={ex.id} className="btn" disabled={props.busy}
@@ -271,6 +299,28 @@ function ForecastView(props: {
               Real held-out test sequences from <span className="num">samples/</span>; labels are ground truth, risks are computed live.
             </span>
           </div>
+          <div className="flex flex-wrap items-center gap-2 mt-3">
+            <span className="font-bold text-[12px]">Replay recorded day:</span>
+            {['Wednesday-28-02-2018', 'Thursday-01-03-2018', 'Friday-02-03-2018'].map((d) => (
+              <button key={d} className="btn" onClick={() => props.startReplay(d)}>{d.slice(0, 13)}</button>
+            ))}
+            {props.replay && (
+              <>
+                <button className="btn" onClick={() => props.setReplay({ ...props.replay!, playing: !props.replay!.playing })}>
+                  {props.replay.playing ? 'Pause' : 'Play'}
+                </button>
+                {[1, 2, 4].map((sp) => (
+                  <button key={sp} className="btn" style={props.replay!.speed === sp ? { borderColor: 'var(--risk)' } : undefined}
+                    onClick={() => props.setReplay({ ...props.replay!, speed: sp })}>{sp}×</button>
+                ))}
+                <span className="num text-[12px] text-earth-muted">
+                  {props.replay.day} · step {props.replay.idx}/{props.replay.seqs.length}
+                  {props.replay.idx > 0 && <> · truth30s={props.replay.truth[props.replay.idx - 1]}</>}
+                </span>
+              </>
+            )}
+          </div>
+          </>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
             <input ref={props.fileRef} type="file" accept=".csv,text/csv" className="hidden"
@@ -531,9 +581,18 @@ const PER_DAY_F1: { day: string; note: string; f1: [number, number, number, numb
   { day: '2 Mar 2018', note: 'test · botnet', f1: [0.956, 0.952, 0.951, 0.945] },
 ];
 
-function EvaluationView({ metrics, error, loading, retry }: {
-  metrics: Metrics | null; error: string; loading: boolean; retry: () => void;
+function EvaluationView({ metrics, extras, error, loading, retry }: {
+  metrics: Metrics | null; extras: Record<string, unknown> | null;
+  error: string; loading: boolean; retry: () => void;
 }) {
+  const calib = extras?.calibration_leadtime as {
+    horizons: Record<string, { test_raw: { ece_10bin: number; brier: number } }>;
+    lead_time: { test_onsets: number; onsets_with_alert_at_or_before: number;
+                 alert_episodes_test: number; false_alert_episodes_no_attack_within_5min: number; caveat: string };
+  } | undefined;
+  const bench = extras?.challenger_benchmark as {
+    results: { model: string; sequence_length: number; mean_test_f1: number }[];
+  } | undefined;
   return (
     <div className="flex flex-col gap-4 max-w-[1080px]">
       <section className="panel p-4">
@@ -603,6 +662,50 @@ function EvaluationView({ metrics, error, loading, retry }: {
         </table>
       </section>
 
+      {calib && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">Calibration &amp; lead time (R1)</h3>
+          <p className="text-earth-muted mb-3">
+            Raw test calibration by horizon; temperature scaling from validation made it
+            worse and is not shipped (ADR-0013). Lead time:{' '}
+            <b>{calib.lead_time.onsets_with_alert_at_or_before}/{calib.lead_time.test_onsets} onsets</b>{' '}
+            alerted at or before onset; {calib.lead_time.alert_episodes_test} alert episodes,{' '}
+            {calib.lead_time.false_alert_episodes_no_attack_within_5min} false. {calib.lead_time.caveat}
+          </p>
+          <table>
+            <thead><tr><th>Horizon</th><th>ECE (10-bin)</th><th>Brier</th></tr></thead>
+            <tbody>
+              {Object.entries(calib.horizons).map(([h, v]) => (
+                <tr key={h}><td className="font-bold">{h}</td>
+                  <td className="num">{num(v.test_raw.ece_10bin)}</td>
+                  <td className="num">{num(v.test_raw.brier)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      {bench && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">Challengers &amp; sequence-length ablation</h3>
+          <p className="text-earth-muted mb-3">
+            Mean test F1 across horizons, locked protocol. Champion LSTM at 10 steps remains
+            best; GRU trails at every length (ADR-0015). No promotion without owner approval.
+          </p>
+          <table>
+            <thead><tr><th>Model</th><th>5 steps</th><th>10 steps</th><th>20 steps</th><th>30 steps</th></tr></thead>
+            <tbody>
+              {['lstm', 'gru'].map((m) => (
+                <tr key={m}><td className="font-bold">{m.toUpperCase()}</td>
+                  {[5, 10, 20, 30].map((len) => {
+                    const r = bench.results.find((x) => x.model === m && x.sequence_length === len);
+                    return <td key={len} className="num">{r ? num(r.mean_test_f1) : '—'}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
       <section className="panel p-4">
         <h3 className="font-extrabold mb-2">Persistence baseline &amp; holdout — read before quoting F1</h3>
         <ul className="list-disc pl-5 leading-relaxed text-earth-muted">
