@@ -2,44 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  body {
-    background-color: #050811;
-    color: #f1f5f9;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
+/* Earth palette (docs/frontend-spec.md). Same colour semantics both modes:
+   ochre = risk, terracotta = critical, sage/moss = healthy. No gradients. */
+:root, :root[data-theme="light"] {
+  --bg: #F6F1E5; --panel: #FBF8F0; --panel2: #F1E9D7; --border: #E4DAC4;
+  --text: #2E2A20; --muted: #6D7A52; --risk: #B97E1E; --critical: #B5502E; --healthy: #5D7D3A;
+}
+:root[data-theme="dark"] {
+  --bg: #141712; --panel: #1B1F18; --panel2: #22271E; --border: #2B2F24;
+  --text: #ECE7DA; --muted: #A8B394; --risk: #D9A441; --critical: #E07856; --healthy: #9DBB7A;
 }
 
-/* Custom Cyber Scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+html { font-size: 13px; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-
-::-webkit-scrollbar-track {
-  background: #050811;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
-
-/* Cybernetic scanline overlay */
-.cyber-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-.glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(30, 41, 59, 0.8);
-}
+.num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+.btn { border: 1px solid var(--border); background: var(--panel); color: var(--text);
+  border-radius: 8px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+.btn:hover:not(:disabled) { background: var(--panel2); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--risk); border-color: var(--risk); color: #FFF8EA; }
+.btn-primary:hover:not(:disabled) { background: var(--risk); filter: brightness(1.07); }
+.chip { border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; }

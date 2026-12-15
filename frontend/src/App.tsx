@@ -1,404 +1,710 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import Header from './components/header/Header';
-import NetworkTopology3D from './components/canvas/NetworkTopology3D';
-import MultiHorizonForecasting from './components/forecasting/MultiHorizonForecasting';
-import ProgressionTimeline from './components/timeline/ProgressionTimeline';
-import ThreatIntelligencePanel from './components/intelligence/ThreatIntelligencePanel';
-import ExplainabilityPanel from './components/explainability/ExplainabilityPanel';
-import ModelBenchmarkDrawer from './components/benchmarks/ModelBenchmarkDrawer';
-import { OperatingMode, AlertLevel, PortNodeDefinition, ForecastResponse, HealthResponse } from './types';
-import { SCENARIOS } from './constants/scenarios';
-import { PORT_MAP, CANONICAL_PORTS } from './constants/nodes';
-import { checkBackendHealth, requestForecast } from './services/api';
-import { AlertTriangle, Server, Shield, Activity, Info } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Activity, AlertTriangle, BarChart3, Boxes, Database, FileUp, Moon,
+  Network, Shield, ShieldAlert, Sun, Upload,
+} from 'lucide-react';
+import { EXAMPLES } from './examples';
+
+/* SentinelGraph Console — one surface, no modes (ADR-0010).
+   Every number on screen comes from the API (/health, /metrics, /forecast),
+   the operator's own uploaded input, or a labelled evaluation record.
+   Research-stage capability is labelled research. Nothing is invented. */
+
+const FEATURES = [
+  'total_packets_mean','total_packets_sum','total_packets_max','total_bytes_mean',
+  'total_bytes_sum','total_bytes_max','avg_packet_size_mean','avg_packet_size_max',
+  'fwd_ratio_mean','fwd_ratio_max','bwd_ratio_mean','bwd_ratio_max','byte_rate_mean',
+  'byte_rate_max','packet_rate_mean','packet_rate_max','syn_rate_mean','syn_rate_max',
+  'ack_rate_mean','ack_rate_max','rst_rate_mean','rst_rate_max','flow_duration_mean','flow_duration_max',
+];
+const HORIZONS = [30, 60, 120, 300] as const;
+
+interface Attribution { feature: string; attribution: number; delta: number; current_value: number }
+interface ForecastResponse {
+  forecast_horizons: Record<string, number>;
+  thresholds_by_horizon: Record<string, number>;
+  predicted_intensity: number;
+  intensity_by_horizon: Record<string, number>;
+  early_warning: { status: string; threshold: number; validation_fpr_target: number };
+  mitre_attack: { tactic: string; technique_id: string; description: string };
+  top_attributions: Attribution[];
+  attributions_by_horizon: { horizon_seconds: number; features: Attribution[] }[];
+  current_state_summary: { total_packets: number; total_bytes: number; packet_rate: number };
+}
+interface HorizonMetrics {
+  validation_threshold_fpr: number; intensity_mae: number;
+  test: { threshold: number; precision: number; recall: number; f1: number; fpr: number;
+          roc_auc: number; pr_auc: number; tn: number; fp: number; fn: number; tp: number };
+}
+type Metrics = Record<string, HorizonMetrics>;
+interface SessionForecast { id: number; at: Date; source: string; result: ForecastResponse; verdict: string }
+type View = 'forecast' | 'hosts' | 'incidents' | 'evaluation' | 'models' | 'sources';
+type Source = 'recorded' | 'upload';
+
+const pct = (v: number, d = 1) => `${(v * 100).toFixed(d)}%`;
+const num = (v: number, d = 3) => v.toFixed(d);
+const fmtInt = (v: number) => Math.round(v).toLocaleString('en-IN');
+
+function parseCsv(text: string): number[][] {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) throw new Error('File is empty.');
+  let rows = lines.map((l) => l.split(',').map((c) => c.trim()));
+  const firstNumeric = rows[0].every((c) => c !== '' && Number.isFinite(Number(c)));
+  if (!firstNumeric) {
+    const header = rows[0];
+    if (header.length !== 24) throw new Error(`Header has ${header.length} columns; expected 24 canonical features.`);
+    const mismatch = header.findIndex((h, i) => h !== FEATURES[i]);
+    if (mismatch >= 0) throw new Error(`Header column ${mismatch + 1} is "${header[mismatch]}"; expected "${FEATURES[mismatch]}" (canonical feature order).`);
+    rows = rows.slice(1);
+  }
+  if (rows.length !== 10) throw new Error(`Expected exactly 10 state rows (10 × 30s), got ${rows.length}.`);
+  return rows.map((r, i) => {
+    if (r.length !== 24) throw new Error(`Row ${i + 1} has ${r.length} columns; expected 24.`);
+    return r.map((c, j) => {
+      const v = Number(c);
+      if (!Number.isFinite(v)) throw new Error(`Row ${i + 1}, column ${j + 1} ("${FEATURES[j]}") is not a finite number: "${c}".`);
+      return v;
+    });
+  });
+}
+
+async function apiJson(path: string, init?: RequestInit): Promise<unknown> {
+  const res = await fetch(path, init);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const msg = (body as { error?: string }).error;
+    throw new Error(msg ? `${res.status}: ${msg}` : `Request failed (${res.status}).`);
+  }
+  return body;
+}
+
+function Sparkline({ values, stroke }: { values: number[]; stroke: string }) {
+  const w = 72, h = 20, min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
+  const pts = values.map((v, i) => `${(i / (values.length - 1)) * w},${h - 2 - ((v - min) / span) * (h - 4)}`).join(' ');
+  return (<svg width={w} height={h} aria-hidden="true"><polyline points={pts} fill="none" stroke={stroke} strokeWidth="1.5" /></svg>);
+}
 
 export default function App() {
-  // Operating Mode: Scenario Simulation vs Live Backend Intelligence
-  const [mode, setMode] = useState<OperatingMode>('SCENARIO_SIMULATION');
+  const [view, setView] = useState<View>('forecast');
+  const [source, setSource] = useState<Source>('recorded');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    (document.documentElement.dataset.theme as 'light' | 'dark') || 'light');
+  const [health, setHealth] = useState<{ ok: boolean; device?: string } | null>(null);
+  const [sequence, setSequence] = useState<number[][] | null>(null);
+  const [seqLabel, setSeqLabel] = useState('');
+  const [result, setResult] = useState<ForecastResponse | null>(null);
+  const [session, setSession] = useState<SessionForecast[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [attrHorizon, setAttrHorizon] = useState(30);
+  const [metrics, setMetrics] = useState<Metrics | null>(null);
+  const [metricsError, setMetricsError] = useState('');
+  const [metricsLoading, setMetricsLoading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const idRef = useRef(0);
 
-  // Scenario Simulation State
-  const [selectedScenarioKey, setSelectedScenarioKey] = useState<string>('botnet');
-  const [currentStepIndex, setCurrentStepIndex] = useState<number>(3); // Default to WATCH step
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('sentinel-theme', theme); } catch { /* private mode */ }
+  }, [theme]);
 
-  // Live Backend State
-  const [backendOnline, setBackendOnline] = useState<boolean>(false);
-  const [liveHealth, setLiveHealth] = useState<HealthResponse | null>(null);
-  const [liveForecast, setLiveForecast] = useState<ForecastResponse | null>(null);
-  const [liveError, setLiveError] = useState<string | null>(null);
-  const [isTriggeringInference, setIsTriggeringInference] = useState<boolean>(false);
-  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
-  const [recentRuns, setRecentRuns] = useState<Array<{ fileName: string; forecast: ForecastResponse; completedAt: string }>>([]);
-
-  // Topology Interaction State
-  const [selectedPortNode, setSelectedPortNode] = useState<PortNodeDefinition | null>(null);
-  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
-  const [isBenchmarksOpen, setIsBenchmarksOpen] = useState<boolean>(false);
-
-  // Active scenario data
-  const scenario = SCENARIOS[selectedScenarioKey] || SCENARIOS.botnet;
-  const currentStep = scenario.steps[currentStepIndex] || scenario.steps[0];
-
-  // Poll backend health on mount and periodically
-  const verifyHealth = useCallback(async () => {
-    try {
-      const h = await checkBackendHealth();
-      setBackendOnline(true);
-      setLiveHealth(h);
-      setLiveError(null);
-    } catch {
-      setBackendOnline(false);
-      setLiveHealth(null);
-    }
+  useEffect(() => {
+    apiJson('/health')
+      .then((b) => setHealth({ ok: true, device: (b as { device?: string }).device }))
+      .catch(() => setHealth({ ok: false }));
   }, []);
 
-  useEffect(() => {
-    verifyHealth();
-    const interval = setInterval(verifyHealth, 10000);
-    return () => clearInterval(interval);
-  }, [verifyHealth]);
+  const loadMetrics = useCallback(() => {
+    setMetricsLoading(true); setMetricsError('');
+    apiJson('/metrics')
+      .then((b) => setMetrics((b as { metrics: Metrics }).metrics))
+      .catch((e: Error) => setMetricsError(e.message))
+      .finally(() => setMetricsLoading(false));
+  }, []);
+  useEffect(() => { if (view === 'evaluation' || view === 'models') loadMetrics(); }, [view, loadMetrics]);
 
-  // Handle Mode Change (Clear stale data per requirement)
-  const handleModeChange = (newMode: OperatingMode) => {
-    setMode(newMode);
-    setSelectedPortNode(null);
-    setIsPlaying(false);
-    if (newMode === 'LIVE_INTELLIGENCE' && !liveForecast && backendOnline) {
-      triggerLiveInference();
-    }
-  };
-
-  // Live inference requires an actual prepared 10x24 state CSV; never synthesize traffic.
-  const triggerLiveInference = async () => {
-    setLiveError('Upload a prepared 10-row network-state CSV to run real inference. Synthetic live traffic has been disabled.');
-  };
-
-  const handleStateCsv = async (file: File) => {
-    const expectedFeatures = [
-      'total_packets_mean','total_packets_sum','total_packets_max','total_bytes_mean','total_bytes_sum','total_bytes_max',
-      'avg_packet_size_mean','avg_packet_size_max','fwd_ratio_mean','fwd_ratio_max','bwd_ratio_mean','bwd_ratio_max',
-      'byte_rate_mean','byte_rate_max','packet_rate_mean','packet_rate_max','syn_rate_mean','syn_rate_max',
-      'ack_rate_mean','ack_rate_max','rst_rate_mean','rst_rate_max','flow_duration_mean','flow_duration_max',
-    ];
-    setIsTriggeringInference(true);
-    setLiveError(null);
-    setLiveForecast(null);
-    setUploadedFileName(null);
+  const runForecast = useCallback(async (seq: number[][], label: string) => {
+    setBusy(true); setError('');
     try {
-      const raw = (await file.text()).replace(/^\uFEFF/, '').trim();
-      if (!raw) throw new Error('The selected CSV is empty.');
-      const lines = raw.split(/\r?\n/).filter(line => line.trim().length > 0);
-      let dataLines = lines;
-      const firstCells = lines[0].split(',').map(cell => cell.trim());
-      const firstRowIsHeader = firstCells.some(cell => cell.length > 0 && !Number.isFinite(Number(cell)));
-      if (firstRowIsHeader) {
-        if (firstCells.length !== 24 || firstCells.some((name, i) => name !== expectedFeatures[i])) {
-          throw new Error('CSV feature header does not match the required 24-column order. Regenerate the sample using config/pipeline.yaml.');
-        }
-        dataLines = lines.slice(1);
-      }
-      if (dataLines.length !== 10) {
-        throw new Error(`Expected 10 data rows (one 5-minute history window); found ${dataLines.length}.`);
-      }
-      const sequence = dataLines.map((line, rowIndex) => {
-        const cells = line.split(',').map(cell => cell.trim());
-        if (cells.length !== 24) throw new Error(`Row ${rowIndex + 1} has ${cells.length} columns; expected 24.`);
-        const values = cells.map(Number);
-        if (values.some(value => !Number.isFinite(value))) throw new Error(`Row ${rowIndex + 1} contains a non-numeric or non-finite value.`);
-        return values;
-      });
-      const forecast = await requestForecast(sequence);
-      const completedAt = new Date().toLocaleString();
-      setLiveForecast(forecast);
-      setUploadedFileName(file.name);
-      setRecentRuns(previous => [{ fileName: file.name, forecast, completedAt }, ...previous].slice(0, 2));
-      setMode('LIVE_INTELLIGENCE');
-    } catch (err: unknown) {
-      setLiveError(err instanceof Error ? err.message : 'CSV inference failed.');
-    } finally {
-      setIsTriggeringInference(false);
+      const body = await apiJson('/forecast', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sequence: seq }),
+      }) as ForecastResponse;
+      setResult(body); setSequence(seq); setSeqLabel(label);
+      setSession((s) => [...s, { id: ++idRef.current, at: new Date(), source: label, result: body, verdict: 'unreviewed' }]);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Forecast request failed.');
+    } finally { setBusy(false); }
+  }, []);
+
+  const onFile = async (f: File) => {
+    setError('');
+    try {
+      const seq = parseCsv(await f.text());
+      await runForecast(seq, `Upload · ${f.name}`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not parse file.');
     }
   };
 
-  // Playback timer for scenario simulation
-  useEffect(() => {
-    if (mode !== 'SCENARIO_SIMULATION' || !isPlaying) return;
-
-    const intervalTime = 1800 / playbackSpeed;
-    const timer = setInterval(() => {
-      setCurrentStepIndex((prev) => {
-        if (prev >= scenario.steps.length - 1) {
-          setIsPlaying(false);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, intervalTime);
-
-    return () => clearInterval(timer);
-  }, [mode, isPlaying, playbackSpeed, scenario.steps.length]);
-
-  // Compute unified display telemetry based on active mode
-  const displayTelemetry = React.useMemo(() => {
-    if (mode === 'LIVE_INTELLIGENCE' && liveForecast) {
-      return {
-        horizons: liveForecast.forecast_horizons,
-        thresholds: liveForecast.thresholds_by_horizon,
-        intensity: liveForecast.predicted_intensity,
-        alertLevel: liveForecast.early_warning.status,
-        mitre: liveForecast.mitre_attack,
-        attributions: liveForecast.top_attributions,
-        activePort: selectedPortNode?.port ?? 'N/A',
-        targetPortNode: selectedPortNode,
-        isOnset: false,
-        isSimulated: false,
-      };
-    }
-
-    // Default to Scenario Simulation
-    const targetNode = PORT_MAP[currentStep.targetPort] || PORT_MAP[80];
-    const isOnset = currentStep.status !== 'NORMAL' && currentStepIndex > 0 && scenario.steps[currentStepIndex - 1].status === 'NORMAL';
-
-    return {
-      horizons: {
-        '30s_ahead': currentStep.h1,
-        '60s_ahead': currentStep.h2,
-        '120s_ahead': currentStep.h4,
-        '300s_ahead': currentStep.h10,
-      },
-      intensity: currentStep.int,
-      alertLevel: currentStep.status,
-      mitre: {
-        tactic: currentStep.mitre,
-        technique_id: currentStep.technique_id,
-        description: currentStep.description,
-      },
-      attributions: [
-        { feature: currentStep.topAttr, delta: currentStep.delta, current_value: currentStep.delta * 1.5 },
-        { feature: 'flow_duration_mean', delta: currentStep.delta * 0.45, current_value: 125000 },
-        { feature: 'rst_rate_mean', delta: currentStep.delta * 0.2, current_value: 0.12 },
-      ],
-      activePort: selectedPortNode?.port ?? currentStep.targetPort,
-      targetPortNode: selectedPortNode ?? targetNode,
-      isOnset,
-      isSimulated: true,
-    };
-  }, [mode, liveForecast, currentStep, currentStepIndex, scenario.steps, selectedPortNode]);
+  const alerts = session.filter((s) => s.result.early_warning.status !== 'NORMAL').length;
+  const nav: { id: View; label: string; icon: typeof Activity; badge?: string }[] = [
+    { id: 'forecast', label: 'Forecast', icon: Activity },
+    { id: 'hosts', label: 'Hosts', icon: Network, badge: 'research' },
+    { id: 'incidents', label: 'Incidents', icon: ShieldAlert, badge: alerts ? String(alerts) : undefined },
+    { id: 'evaluation', label: 'Evaluation', icon: BarChart3 },
+    { id: 'models', label: 'Models', icon: Boxes },
+    { id: 'sources', label: 'Sources', icon: Database },
+  ];
 
   return (
-    <div className="min-h-screen bg-cyber-bg text-slate-100 flex flex-col font-sans cyber-grid selection:bg-cyber-cyan/20 selection:text-cyber-cyan">
-      {/* Header */}
-      <Header
-        mode={mode}
-        onChangeMode={handleModeChange}
-        selectedScenarioKey={selectedScenarioKey}
-        onChangeScenario={(key) => {
-          setSelectedScenarioKey(key);
-          setCurrentStepIndex(0);
-          setIsPlaying(false);
-        }}
-        backendOnline={backendOnline}
-        onOpenBenchmarks={() => setIsBenchmarksOpen(true)}
-        onTriggerLiveInference={triggerLiveInference}
-        isTriggeringInference={isTriggeringInference}
-        reducedMotion={reducedMotion}
-        onToggleReducedMotion={() => setReducedMotion((prev) => !prev)}
-      />
-
-      {/* Main Container */}
-      <main className="flex-1 p-3 sm:p-5 lg:p-6 max-w-7xl mx-auto w-full flex flex-col gap-5">
-        {mode === 'LIVE_INTELLIGENCE' && (
-          <section className="rounded-xl border border-cyan-500/30 bg-slate-900/70 p-4 flex flex-wrap items-center gap-3">
-            <div className="flex-1 min-w-60"><div className="text-sm font-bold text-cyan-300">Run inference on prepared traffic states</div><p className="text-xs text-slate-400 mt-1">Upload 10 consecutive 30-second states with 24 features in the canonical feature order. This is a prepared-state CSV, not a raw CIC-IDS2018 flow CSV.</p></div>
-            <label className="cursor-pointer rounded-lg border border-cyan-400/50 px-4 py-2 text-xs font-bold text-cyan-200 hover:bg-cyan-400/10">{isTriggeringInference ? 'PROCESSING…' : 'UPLOAD STATE CSV'}<input type="file" accept=".csv,text/csv" className="hidden" disabled={isTriggeringInference} onChange={e => { const f=e.target.files?.[0]; if(f) void handleStateCsv(f); e.currentTarget.value=''; }} /></label>
-          </section>
-        )}
-
-        {mode === 'LIVE_INTELLIGENCE' && liveForecast && uploadedFileName && (
-          <section className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="text-sm font-bold text-emerald-300">INFERENCE COMPLETED — REAL MODEL OUTPUT</div>
-                <div className="text-xs text-slate-300 mt-1">Input: <span className="font-mono text-white">{uploadedFileName}</span> · {liveHealth?.device || 'PyTorch'} · {recentRuns[0]?.completedAt}</div>
-              </div>
-              <div className="rounded-lg bg-slate-950/50 border border-emerald-500/30 px-3 py-2 text-xs text-emerald-200">{liveForecast.early_warning.status} at 30-second horizon</div>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-              {([
-                ['30 seconds', '30s_ahead'], ['60 seconds', '60s_ahead'], ['120 seconds', '120s_ahead'], ['300 seconds', '300s_ahead'],
-              ] as const).map(([label, key]) => (
-                <div key={key} className="rounded-lg bg-slate-950/50 border border-slate-700 p-3">
-                  <div className="text-[10px] text-slate-400">ATTACK RISK · {label}</div>
-                  <div className="text-2xl font-bold text-white mt-1">{(liveForecast.forecast_horizons[key] * 100).toFixed(1)}%</div>
-                  <div className="text-[10px] text-slate-400 mt-1">Threshold {(liveForecast.thresholds_by_horizon[key] * 100).toFixed(1)}%</div>
-                </div>
-              ))}
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
-              <div className="rounded-lg bg-slate-950/40 p-3"><div className="text-slate-400">Predicted attack intensity · next 30s</div><div className="text-lg font-semibold text-violet-300">{(liveForecast.predicted_intensity * 100).toFixed(1)}%</div></div>
-              <div className="rounded-lg bg-slate-950/40 p-3"><div className="text-slate-400">Packets in latest input state</div><div className="text-lg font-semibold text-white">{liveForecast.current_state_summary?.total_packets?.toLocaleString(undefined, { maximumFractionDigits: 1 }) ?? 'N/A'}</div></div>
-              <div className="rounded-lg bg-slate-950/40 p-3"><div className="text-slate-400">Bytes in latest input state</div><div className="text-lg font-semibold text-white">{liveForecast.current_state_summary?.total_bytes?.toLocaleString(undefined, { maximumFractionDigits: 1 }) ?? 'N/A'}</div></div>
-            </div>
-            <p className="text-[11px] text-slate-300">Interpretation: each risk percentage estimates whether the corresponding future 30-second state will contain attack-labelled traffic. The intensity percentage estimates the malicious-flow fraction. These are predictions, not confirmed incidents.</p>
-            {recentRuns.length === 2 && (
-              <div className="overflow-x-auto">
-                <div className="text-xs font-bold text-emerald-200 mb-2">LAST TWO UPLOADS — SIDE-BY-SIDE COMPARISON</div>
-                <table className="w-full text-xs text-left"><thead className="text-slate-400"><tr><th className="p-2">Uploaded file</th><th className="p-2">30s risk</th><th className="p-2">60s risk</th><th className="p-2">120s risk</th><th className="p-2">300s risk</th><th className="p-2">Intensity</th></tr></thead><tbody>{recentRuns.slice().reverse().map(run => <tr key={`${run.fileName}-${run.completedAt}`} className="border-t border-slate-700"><td className="p-2 font-mono text-slate-200">{run.fileName}</td><td className="p-2">{(run.forecast.forecast_horizons['30s_ahead']*100).toFixed(1)}%</td><td className="p-2">{(run.forecast.forecast_horizons['60s_ahead']*100).toFixed(1)}%</td><td className="p-2">{(run.forecast.forecast_horizons['120s_ahead']*100).toFixed(1)}%</td><td className="p-2">{(run.forecast.forecast_horizons['300s_ahead']*100).toFixed(1)}%</td><td className="p-2">{(run.forecast.predicted_intensity*100).toFixed(1)}%</td></tr>)}</tbody></table>
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* Live Mode Error / Warning Banner */}
-        {mode === 'LIVE_INTELLIGENCE' && !backendOnline && (
-          <div className="p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 flex items-center justify-between gap-4 font-mono text-xs">
-            <div className="flex items-center gap-3">
-              <AlertTriangle className="w-5 h-5 text-red-400 shrink-0" />
-              <div>
-                <span className="font-bold">LIVE BACKEND OFFLINE:</span> Unable to connect to Python REST microservice at{' '}
-                <code className="text-white">http://localhost:8080/forecast</code>.
-                <p className="text-[11px] text-red-400/80 mt-0.5">
-                  Start the server with <code className="text-white">.venv/bin/python src/api/server.py 8080</code> or switch to Scenario Mode.
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={verifyHealth}
-              className="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 hover:bg-red-500/30 text-white font-bold transition-colors"
-            >
-              RETRY CONNECTION
-            </button>
-          </div>
-        )}
-
-        {/* Live Mode Inference Error */}
-        {mode === 'LIVE_INTELLIGENCE' && liveError && (
-          <div className="p-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-300 font-mono text-xs flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
-            <span>Inference Error: {liveError}</span>
-          </div>
-        )}
-
-        {/* Primary View: 3D Topology + Side Intelligence Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Left Column (7 cols): Spatial 3D Topology + Timeline Scrubber */}
-          <div className="lg:col-span-7 flex flex-col gap-5">
-            {mode === 'SCENARIO_SIMULATION' ? (
-              <NetworkTopology3D
-                activePort={displayTelemetry.activePort}
-                onSelectPort={(node) => setSelectedPortNode(node)}
-                alertLevel={displayTelemetry.alertLevel}
-                threatIntensity={displayTelemetry.intensity}
-                isSimulated={displayTelemetry.isSimulated}
-                reducedMotion={reducedMotion}
-              />
-            ) : (
-              <section className="min-h-[280px] rounded-xl border border-cyan-500/30 bg-slate-900/70 p-6 flex flex-col justify-center gap-4">
-                <div className="text-xs font-mono font-bold text-cyan-300">UPLOADED NETWORK-STATE WINDOW</div>
-                <div className="text-3xl font-bold text-white">10 × 24</div>
-                <div className="text-sm text-slate-300">Ten consecutive 30-second observations, each containing 24 flow-derived features. The model uses this five-minute history to estimate future attack-labelled states.</div>
-                <div className="grid grid-cols-3 gap-2 text-xs"><div className="rounded-lg bg-slate-800 p-3"><div className="text-slate-400">Packets</div><div className="font-semibold text-white">{liveForecast?.current_state_summary?.total_packets?.toLocaleString(undefined, { maximumFractionDigits: 1 }) ?? '—'}</div></div><div className="rounded-lg bg-slate-800 p-3"><div className="text-slate-400">Bytes</div><div className="font-semibold text-white">{liveForecast?.current_state_summary?.total_bytes?.toLocaleString(undefined, { maximumFractionDigits: 1 }) ?? '—'}</div></div><div className="rounded-lg bg-slate-800 p-3"><div className="text-slate-400">Packets/sec</div><div className="font-semibold text-white">{liveForecast?.current_state_summary?.packet_rate?.toFixed(2) ?? '—'}</div></div></div>
-              </section>
-            )}
-
-            {/* Progression Timeline underneath 3D canvas */}
-            {mode === 'SCENARIO_SIMULATION' ? (
-              <ProgressionTimeline
-                steps={scenario.steps}
-                currentStepIndex={currentStepIndex}
-                onSelectStep={(idx) => {
-                  setCurrentStepIndex(idx);
-                  setIsPlaying(false);
-                }}
-                isPlaying={isPlaying}
-                onTogglePlay={() => setIsPlaying((p) => !p)}
-                playbackSpeed={playbackSpeed}
-                onChangeSpeed={setPlaybackSpeed}
-                isOnsetDetected={displayTelemetry.isOnset}
-              />
-            ) : (
-              <div className="p-4 rounded-xl border border-cyber-border bg-cyber-card/70 font-mono text-xs flex items-center justify-between text-cyber-muted">
-                <span className="flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-cyber-cyan" />
-                  <span>FORECAST FROM UPLOADED FILE — STATIC FIVE-MINUTE HISTORY</span>
-                </span>
-                <span className="text-cyber-cyan font-bold">DEVICE: {liveHealth?.device || 'PyTorch MPS'}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Right Column (5 cols): Threat Intelligence Banner & Multi-Horizon Rollout */}
-          <div className="lg:col-span-5 flex flex-col gap-5">
-            <ThreatIntelligencePanel
-              alertLevel={displayTelemetry.alertLevel}
-              mitre={displayTelemetry.mitre}
-              activePortNode={displayTelemetry.targetPortNode}
-              expectedFpr="<= 5%"
-              isSimulated={displayTelemetry.isSimulated}
-            />
-
-            <MultiHorizonForecasting
-              horizons={displayTelemetry.horizons}
-              thresholds={mode === 'LIVE_INTELLIGENCE' ? liveForecast?.thresholds_by_horizon : undefined}
-              intensity={displayTelemetry.intensity}
-              alertLevel={displayTelemetry.alertLevel}
-              isSimulated={displayTelemetry.isSimulated}
-            />
-          </div>
+    <div className="min-h-screen flex flex-col">
+      <header className="flex flex-wrap items-center gap-3 px-4 py-2.5 border-b border-earth-border bg-earth-panel">
+        <div className="flex items-center gap-2 font-extrabold text-[15px]">
+          <Shield size={18} className="text-earth-risk" /> SentinelGraph
+          <span className="font-semibold text-earth-muted text-[12px]">attack forecasting console</span>
         </div>
+        <div className="flex items-center gap-1 ml-2" role="group" aria-label="Data source">
+          {(['recorded', 'upload'] as Source[]).map((s) => (
+            <button key={s} onClick={() => { setSource(s); setView('forecast'); }}
+              className="btn" style={source === s ? { background: 'var(--panel2)', borderColor: 'var(--risk)' } : undefined}>
+              {s === 'recorded' ? 'Recorded' : 'Upload'}
+            </button>
+          ))}
+          <button className="btn" disabled title="Live PCAP/flow ingestion is in progress; feature parity with training must be proven first (ADR-0009).">
+            Live · in progress
+          </button>
+        </div>
+        <div className="ml-auto flex items-center gap-3 text-[12px]">
+          <span className="chip" title="Production runs one champion model; challengers stay in shadow until they beat it on the locked protocol (ADR-0011).">
+            Champion: LSTM · 5/2/3
+          </span>
+          <span title={health === null ? 'Checking API…' : health.ok ? `API healthy${health.device ? ` · ${health.device}` : ''}` : 'API unreachable'}>
+            <span style={{ color: health?.ok ? 'var(--healthy)' : 'var(--critical)' }}>●</span>{' '}
+            {health === null ? 'checking…' : health.ok ? 'API healthy' : 'API unreachable'}
+          </span>
+          <button className="btn" aria-label="Toggle light/dark theme"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+        </div>
+      </header>
 
-        {/* Lower Row: Explainability Panel & Node Telemetry Summary */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7">
-            <ExplainabilityPanel attributions={displayTelemetry.attributions} />
+      <div className="flex flex-1 min-h-0">
+        <nav className="w-[168px] shrink-0 border-r border-earth-border bg-earth-panel p-2 flex flex-col gap-1" aria-label="Views">
+          {nav.map(({ id, label, icon: Icon, badge }) => (
+            <button key={id} onClick={() => setView(id)}
+              className="flex items-center gap-2 text-left rounded-lg px-2.5 py-2 font-semibold"
+              style={view === id ? { background: 'var(--panel2)', color: 'var(--text)' } : { color: 'var(--muted)' }}>
+              <Icon size={16} /> {label}
+              {badge && <span className="chip ml-auto" style={{ color: 'var(--risk)' }}>{badge}</span>}
+            </button>
+          ))}
+          <p className="mt-auto px-2 text-[11px] leading-relaxed text-earth-muted">
+            One surface, one pipeline. Sources change; the screen does not (ADR-0010).
+          </p>
+        </nav>
+
+        <main className="flex-1 min-w-0 p-4 overflow-auto">
+          {view === 'forecast' && (
+            <ForecastView source={source} busy={busy} error={error} result={result}
+              sequence={sequence} seqLabel={seqLabel} session={session}
+              attrHorizon={attrHorizon} setAttrHorizon={setAttrHorizon}
+              fileRef={fileRef} onFile={onFile}
+              onExample={(seq, label) => runForecast(seq, label)} />
+          )}
+          {view === 'hosts' && <HostsView />}
+          {view === 'incidents' && (
+            <IncidentsView session={session}
+              setVerdict={(id, v) => setSession((s) => s.map((x) => x.id === id ? { ...x, verdict: v } : x))} />
+          )}
+          {view === 'evaluation' && (
+            <EvaluationView metrics={metrics} error={metricsError} loading={metricsLoading} retry={loadMetrics} />
+          )}
+          {view === 'models' && <ModelsView metrics={metrics} result={result} error={metricsError} />}
+          {view === 'sources' && <SourcesView health={health} goForecast={(s) => { setSource(s); setView('forecast'); }} />}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+function statusColor(status: string) {
+  if (status === 'CRITICAL') return 'var(--critical)';
+  if (status === 'ELEVATED' || status === 'WATCH') return 'var(--risk)';
+  return 'var(--healthy)';
+}
+
+function ForecastView(props: {
+  source: Source; busy: boolean; error: string; result: ForecastResponse | null;
+  sequence: number[][] | null; seqLabel: string; session: SessionForecast[];
+  attrHorizon: number; setAttrHorizon: (h: number) => void;
+  fileRef: React.RefObject<HTMLInputElement>; onFile: (f: File) => void;
+  onExample: (seq: number[][], label: string) => void;
+}) {
+  const { result, sequence, session } = props;
+  const attrs = result?.attributions_by_horizon.find((a) => a.horizon_seconds === props.attrHorizon)?.features
+    ?? result?.top_attributions ?? [];
+  const maxAttr = Math.max(...attrs.map((a) => a.attribution), 1e-12);
+
+  return (
+    <div className="flex flex-col gap-4 max-w-[1180px]">
+      <section className="panel p-4">
+        <h2 className="font-extrabold text-[15px] mb-1">Forecast from a 10 × 24 state window</h2>
+        <p className="text-earth-muted mb-3">
+          Ten consecutive 30-second network states, 24 aggregate features each — the same
+          contract the champion LSTM was trained on. Risk values below come from
+          <span className="num"> POST /forecast</span> at runtime; nothing is precomputed in this page.
+        </p>
+        {props.source === 'recorded' ? (
+          <div className="flex flex-wrap gap-2">
+            {EXAMPLES.map((ex) => (
+              <button key={ex.id} className="btn" disabled={props.busy}
+                title={`${ex.file} — ${ex.provenance}`}
+                onClick={() => props.onExample(ex.sequence, `Recorded · ${ex.label} (${ex.provenance})`)}>
+                Load {ex.label.toLowerCase()}
+              </button>
+            ))}
+            <span className="text-earth-muted self-center text-[12px]">
+              Real held-out test sequences from <span className="num">samples/</span>; labels are ground truth, risks are computed live.
+            </span>
           </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
+            <input ref={props.fileRef} type="file" accept=".csv,text/csv" className="hidden"
+              onChange={(e) => { const f = e.target.files?.[0]; if (f) props.onFile(f); e.target.value = ''; }} />
+            <button className="btn btn-primary" disabled={props.busy} onClick={() => props.fileRef.current?.click()}>
+              <span className="inline-flex items-center gap-1.5"><FileUp size={15} /> Upload prepared-state CSV</span>
+            </button>
+            <span className="text-earth-muted text-[12px]">
+              Exactly 10 rows × 24 numeric columns, canonical feature order, optional header row. Validated in-browser before sending.
+            </span>
+          </div>
+        )}
+        {props.busy && <p className="mt-3 text-earth-muted">Running forecast…</p>}
+        {props.error && (
+          <p className="mt-3 flex items-center gap-2 font-semibold" style={{ color: 'var(--critical)' }}>
+            <AlertTriangle size={15} /> {props.error}
+          </p>
+        )}
+        {props.seqLabel && !props.busy && (
+          <p className="mt-3 text-[12px] text-earth-muted">Input: <span className="num">{props.seqLabel}</span></p>
+        )}
+      </section>
 
-          {/* Node Inspector is meaningful only for the illustrative scenario topology. */}
-          {mode === 'SCENARIO_SIMULATION' && <div className="lg:col-span-5 p-4 sm:p-5 rounded-xl border border-cyber-border bg-cyber-card/70 backdrop-blur-md flex flex-col justify-between gap-4 font-mono">
-            <div>
-              <div className="flex items-center justify-between border-b border-cyber-border pb-2.5 mb-3">
-                <span className="text-xs font-bold text-cyber-cyan flex items-center gap-2">
-                  <Shield className="w-4 h-4" />
-                  <span>TOPOLOGY SERVICE INSPECTOR</span>
+      {!result && !props.busy && (
+        <section className="panel p-6 text-earth-muted">
+          No forecast yet this session. Load a recorded example or upload a prepared-state CSV —
+          the same pipeline serves both.
+        </section>
+      )}
+
+      {result && (
+        <>
+          <section className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
+            <div className="panel p-4">
+              <div className="flex flex-wrap items-baseline gap-3 mb-3">
+                <h3 className="font-extrabold">Risk by horizon</h3>
+                <span className="chip" style={{ color: statusColor(result.early_warning.status), borderColor: statusColor(result.early_warning.status) }}>
+                  {result.early_warning.status}
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-cyber-surface border border-cyber-border text-slate-300">
-                  {displayTelemetry.targetPortNode?.protocol || 'TCP'}
+                <span className="text-earth-muted text-[12px]">
+                  thresholds chosen on validation under a {pct(result.early_warning.validation_fpr_target, 0)} FPR cap
                 </span>
               </div>
-
-              <div className="text-base font-bold text-slate-100">
-                PORT {displayTelemetry.targetPortNode?.port}: {displayTelemetry.targetPortNode?.name}
+              <div className="flex flex-col gap-3">
+                {HORIZONS.map((h) => {
+                  const risk = result.forecast_horizons[`${h}s_ahead`];
+                  const thr = result.thresholds_by_horizon[`${h}s_ahead`];
+                  const inten = result.intensity_by_horizon[`${h}s_ahead`];
+                  const over = risk >= thr;
+                  return (
+                    <div key={h} title={`Champion LSTM · horizon ${h}s · threshold ${num(thr)} · source: ${props.seqLabel}`}>
+                      <div className="flex justify-between text-[12px] mb-1">
+                        <span className="font-bold">{h}s ahead</span>
+                        <span className="num">
+                          risk <b style={{ color: over ? 'var(--critical)' : 'var(--healthy)' }}>{pct(risk)}</b>
+                          {' · '}threshold {pct(thr)}{' · '}intensity {num(inten)}
+                        </span>
+                      </div>
+                      <div className="relative h-3 rounded" style={{ background: 'var(--panel2)' }}>
+                        <div className="absolute inset-y-0 left-0 rounded"
+                          style={{ width: `${Math.min(100, risk * 100)}%`, background: over ? 'var(--critical)' : 'var(--healthy)' }} />
+                        <div className="absolute inset-y-[-3px] w-[2px]" style={{ left: `${thr * 100}%`, background: 'var(--risk)' }}
+                          title={`Alert threshold ${pct(thr)}`} />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-              <div className="text-xs text-cyber-muted mb-2">{displayTelemetry.targetPortNode?.service}</div>
-              <p className="text-xs text-slate-400 font-sans leading-relaxed">
-                {displayTelemetry.targetPortNode?.description}
+              <p className="mt-3 text-[12px] text-earth-muted">
+                Current state (last window, from your input):{' '}
+                <span className="num">{fmtInt(result.current_state_summary.total_packets)}</span> packets,{' '}
+                <span className="num">{fmtInt(result.current_state_summary.total_bytes)}</span> bytes, packet rate{' '}
+                <span className="num">{num(result.current_state_summary.packet_rate, 1)}</span>.
               </p>
             </div>
 
-            <div className="p-3 rounded-lg border border-cyber-border/80 bg-cyber-surface/60 flex items-center justify-between text-xs">
-              <span className="text-cyber-muted">THREAT DISPERSAL:</span>
-              <span className={`font-bold ${
-                displayTelemetry.alertLevel === 'CRITICAL' ? 'text-red-400' : 'text-cyber-cyan'
-              }`}>
-                {displayTelemetry.alertLevel === 'CRITICAL' ? 'PORT SATURATION / BURST' : 'NOMINAL RESOLUTION'}
-              </span>
+            <div className="flex flex-col gap-4">
+              <div className="panel p-4">
+                <h3 className="font-extrabold mb-2">MITRE ATT&amp;CK</h3>
+                <p className="font-bold" style={{ color: 'var(--risk)' }}>
+                  {result.mitre_attack.tactic} · {result.mitre_attack.technique_id}
+                </p>
+                <p className="text-earth-muted mt-1">{result.mitre_attack.description}</p>
+                <p className="text-earth-muted mt-2 text-[12px]">
+                  Evidence-based mapping (attack-family classifier + behaviour rules, with
+                  abstention) is research phase R2 — until it is evaluated, this panel
+                  reports the API's honest abstention, never a canned label.
+                </p>
+              </div>
+              <div className="panel p-4">
+                <h3 className="font-extrabold mb-2">Session risk timeline</h3>
+                <Timeline session={session} />
+                <p className="text-earth-muted text-[12px] mt-1">
+                  30s risk per forecast run this session; dashed line = latest 30s threshold.
+                </p>
+              </div>
             </div>
-          </div>}
-        </div>
-      </main>
+          </section>
 
-      {/* Footer */}
-      <footer className="border-t border-cyber-border bg-cyber-surface/70 px-4 py-3 sm:px-6 text-center text-xs font-mono text-cyber-muted flex flex-wrap items-center justify-between gap-2">
-        <span>SENTINELGRAPH // TEMPORAL NETWORK ATTACK PROGRESSION FORECASTING SYSTEM</span>
-        <span>CIC-IDS2018 RESEARCH PROTOCOL // APPLE SILICON MPS</span>
-      </footer>
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="panel p-4">
+              <div className="flex items-center gap-2 mb-3">
+                <h3 className="font-extrabold">Why — top contributing features</h3>
+                <div className="ml-auto flex gap-1">
+                  {HORIZONS.map((h) => (
+                    <button key={h} className="btn" style={{ padding: '2px 8px', ...(props.attrHorizon === h ? { background: 'var(--panel2)', borderColor: 'var(--risk)' } : {}) }}
+                      aria-pressed={props.attrHorizon === h}
+                      onClick={() => props.setAttrHorizon(h)}>{h}s</button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-col gap-2">
+                {attrs.map((a) => (
+                  <div key={a.feature}>
+                    <div className="flex justify-between text-[12px]">
+                      <span className="num">{a.feature}</span>
+                      <span className="num text-earth-muted">
+                        attribution {a.attribution.toExponential(2)} · current {num(a.current_value, 2)}
+                      </span>
+                    </div>
+                    <div className="h-2 rounded" style={{ background: 'var(--panel2)' }}>
+                      <div className="h-full rounded" style={{ width: `${(a.attribution / maxAttr) * 100}%`, background: 'var(--risk)' }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-earth-muted text-[12px] mt-3">
+                Gradient-times-input attribution magnitude from the API (mean absolute
+                contribution across the 10 states). Direction and calibrated confidence
+                arrive with research phase R1; they are not faked here.
+              </p>
+            </div>
 
-      {/* Model Benchmark Matrix Modal Drawer */}
-      <ModelBenchmarkDrawer
-        isOpen={isBenchmarksOpen}
-        onClose={() => setIsBenchmarksOpen(false)}
-      />
+            <div className="panel p-4">
+              <h3 className="font-extrabold mb-3">Current-state inspector (your input, 24 features)</h3>
+              {sequence ? (
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+                  {FEATURES.map((f, j) => (
+                    <div key={f} className="flex items-center justify-between gap-2 text-[11.5px]">
+                      <span className="num truncate" title={f}>{f}</span>
+                      <Sparkline values={sequence.map((r) => r[j])} stroke="var(--muted)" />
+                      <span className="num w-[76px] text-right">{num(sequence[9][j], 2)}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : <p className="text-earth-muted">No input sequence loaded.</p>}
+            </div>
+          </section>
+        </>
+      )}
     </div>
+  );
+}
+
+function Timeline({ session }: { session: SessionForecast[] }) {
+  if (!session.length) return <p className="text-earth-muted">No forecasts yet.</p>;
+  const w = 260, h = 72, pad = 6;
+  const risks = session.map((s) => s.result.forecast_horizons['30s_ahead']);
+  const thr = session[session.length - 1].result.thresholds_by_horizon['30s_ahead'];
+  const x = (i: number) => pad + (session.length === 1 ? w / 2 : (i / (session.length - 1)) * (w - 2 * pad));
+  const y = (v: number) => h - pad - v * (h - 2 * pad);
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full" role="img" aria-label="Session 30 second risk timeline">
+      <line x1={pad} x2={w - pad} y1={y(thr)} y2={y(thr)} stroke="var(--risk)" strokeDasharray="4 3" />
+      {session.length > 1 && (
+        <polyline points={risks.map((r, i) => `${x(i)},${y(r)}`).join(' ')} fill="none" stroke="var(--critical)" strokeWidth="2" />
+      )}
+      {risks.map((r, i) => (
+        <circle key={i} cx={x(i)} cy={y(r)} r="3.5"
+          fill={r >= thr ? 'var(--critical)' : 'var(--healthy)'}>
+          <title>{session[i].at.toLocaleTimeString()} · {session[i].source} · 30s risk {pct(r)}</title>
+        </circle>
+      ))}
+    </svg>
+  );
+}
+
+function HostsView() {
+  return (
+    <section className="panel p-5 max-w-[820px]">
+      <h2 className="font-extrabold text-[15px] flex items-center gap-2">
+        Hosts <span className="chip" style={{ color: 'var(--risk)' }}>research</span>
+      </h2>
+      <p className="mt-3 leading-relaxed">
+        The host/IP graph with attack progression ships only if the temporal GNN beats the
+        champion LSTM on the locked evaluation protocol, or earns a defined complementary
+        role such as per-host risk (ADR-0011). The current aggregate state representation
+        deliberately carries no IP or host identity, so there is no honest graph to draw yet.
+      </p>
+      <p className="mt-3 leading-relaxed text-earth-muted">
+        Path to this view: PCAP ingestion with identity-preserving telemetry → host
+        interaction graph → temporal GNN benchmarked against the champion (persistence
+        baseline, onset subset, per-day, FPR-capped thresholds). If it does not earn its
+        place, this stays a research view — we do not ship theatre.
+      </p>
+    </section>
+  );
+}
+
+function IncidentsView({ session, setVerdict }: {
+  session: SessionForecast[]; setVerdict: (id: number, v: string) => void;
+}) {
+  return (
+    <section className="panel p-4 max-w-[980px]">
+      <h2 className="font-extrabold text-[15px] mb-1">Incidents — this session's forecasts</h2>
+      <p className="text-earth-muted mb-3">
+        Every forecast run in this browser session, newest last. The server also keeps an
+        append-only audit log (input hash + outcome, never raw traffic). Analyst verdicts
+        here are session-local until the incident store lands.
+      </p>
+      {!session.length ? <p className="text-earth-muted">No forecasts yet. Run one from the Forecast view.</p> : (
+        <table>
+          <thead><tr><th>Time</th><th>Source</th><th>Alert</th><th>30s</th><th>60s</th><th>120s</th><th>300s</th><th>Verdict</th></tr></thead>
+          <tbody>
+            {session.map((s) => (
+              <tr key={s.id}>
+                <td className="num">{s.at.toLocaleTimeString()}</td>
+                <td style={{ textAlign: 'left' }}>{s.source}</td>
+                <td><span className="chip" style={{ color: statusColor(s.result.early_warning.status) }}>{s.result.early_warning.status}</span></td>
+                {HORIZONS.map((h) => <td key={h} className="num">{pct(s.result.forecast_horizons[`${h}s_ahead`])}</td>)}
+                <td>
+                  <select value={s.verdict} onChange={(e) => setVerdict(s.id, e.target.value)} aria-label="Analyst verdict">
+                    <option value="unreviewed">unreviewed</option>
+                    <option value="true">true alert</option>
+                    <option value="false">false alarm</option>
+                    <option value="unknown">unknown</option>
+                  </select>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}
+
+/* Per-day F1 from the 2026-12-15 5/2/3 retrain per-day evaluation
+   (aggregate metrics above come live from GET /metrics). */
+const PER_DAY_F1: { day: string; note: string; f1: [number, number, number, number] }[] = [
+  { day: '28 Feb 2018', note: 'test', f1: [0.282, 0.333, 0.326, 0.276] },
+  { day: '1 Mar 2018', note: 'test · infiltration', f1: [0.183, 0.211, 0.197, 0.176] },
+  { day: '2 Mar 2018', note: 'test · botnet', f1: [0.956, 0.952, 0.951, 0.945] },
+];
+
+function EvaluationView({ metrics, error, loading, retry }: {
+  metrics: Metrics | null; error: string; loading: boolean; retry: () => void;
+}) {
+  return (
+    <div className="flex flex-col gap-4 max-w-[1080px]">
+      <section className="panel p-4">
+        <h2 className="font-extrabold text-[15px] mb-1">Evaluation — champion LSTM, locked protocol</h2>
+        <p className="text-earth-muted mb-3">
+          CSE-CIC-IDS2018, all 10 days, chronological 5/2/3 split (train 14/15/16/20/21 Feb,
+          validation 22/23 Feb, test 28 Feb + 1/2 Mar). Thresholds chosen on validation under
+          a 5% FPR cap. Aggregate table is served live from <span className="num">GET /metrics</span>.
+        </p>
+        {loading && <p className="text-earth-muted">Loading metrics…</p>}
+        {error && (
+          <div>
+            <p className="flex items-center gap-2 font-semibold" style={{ color: 'var(--critical)' }}>
+              <AlertTriangle size={15} /> Metrics unavailable: {error}
+            </p>
+            <p className="text-earth-muted mt-1">
+              If the server requires an API token, this console cannot read metrics until
+              authenticated access is wired up. No numbers are shown rather than stale ones.
+            </p>
+            <button className="btn mt-3" onClick={retry}>Retry</button>
+          </div>
+        )}
+        {metrics && !error && (
+          <table>
+            <thead><tr>
+              <th>Horizon</th><th>F1</th><th>Precision</th><th>Recall</th><th>FPR</th>
+              <th>ROC-AUC</th><th>PR-AUC</th><th>Intensity MAE</th><th>Threshold</th><th>TP / FP / FN / TN</th>
+            </tr></thead>
+            <tbody>
+              {[1, 2, 4, 10].map((steps) => {
+                const m = metrics[`${steps}_steps`];
+                if (!m) return null;
+                const t = m.test;
+                return (
+                  <tr key={steps}>
+                    <td className="font-bold">{steps * 30}s</td>
+                    <td className="num">{num(t.f1)}</td><td className="num">{num(t.precision)}</td>
+                    <td className="num">{num(t.recall)}</td><td className="num">{pct(t.fpr)}</td>
+                    <td className="num">{num(t.roc_auc)}</td><td className="num">{num(t.pr_auc)}</td>
+                    <td className="num">{num(m.intensity_mae)}</td><td className="num">{num(t.threshold)}</td>
+                    <td className="num">{t.tp} / {t.fp} / {t.fn} / {t.tn}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <section className="panel p-4">
+        <h3 className="font-extrabold mb-1">Per-day F1 (test split)</h3>
+        <p className="text-earth-muted mb-3">
+          Source: 2026-12-15 retrain per-day evaluation (README). The aggregate is driven by
+          the loud botnet day; quiet infiltration remains the hard case. Only 5 attack onsets
+          exist in the test split, so early-warning evidence is still thin.
+        </p>
+        <table>
+          <thead><tr><th>Day</th><th>30s</th><th>60s</th><th>120s</th><th>300s</th></tr></thead>
+          <tbody>
+            {PER_DAY_F1.map((d) => (
+              <tr key={d.day}>
+                <td><b>{d.day}</b> <span className="text-earth-muted">· {d.note}</span></td>
+                {d.f1.map((v, i) => <td key={i} className="num">{num(v)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="panel p-4">
+        <h3 className="font-extrabold mb-2">Persistence baseline &amp; holdout — read before quoting F1</h3>
+        <ul className="list-disc pl-5 leading-relaxed text-earth-muted">
+          <li>Copying the last window scores F1 ≈ 0.99 on sustained attacks. Headline F1
+            without the persistence comparison proves little; onset performance is reported
+            separately (ADR-0001).</li>
+          <li>Holdout (previous 8-day checkpoint, untouched, on days it had never seen):
+            1 Mar infiltration F1 0.20–0.33 at &lt;1% FPR — too conservative; 20 Feb DDoS
+            recall 1.00 at 73–76% FPR — volume-regime shift. Thresholds do not generalise
+            across volume regimes; calibration is research phase R1.</li>
+          <li>Empty 30s bins are treated as zero-traffic states — an explicit assumption,
+            stated wherever results are reported.</li>
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function ModelsView({ metrics, result, error }: {
+  metrics: Metrics | null; result: ForecastResponse | null; error: string;
+}) {
+  const thresholds = result
+    ? HORIZONS.map((h) => ({ h, v: result.thresholds_by_horizon[`${h}s_ahead`] }))
+    : metrics
+      ? [1, 2, 4, 10].map((s) => ({ h: s * 30, v: metrics[`${s}_steps`]?.test.threshold }))
+      : [];
+  return (
+    <div className="flex flex-col gap-4 max-w-[980px]">
+      <section className="panel p-4">
+        <h2 className="font-extrabold text-[15px] flex items-center gap-2">
+          Champion — multi-horizon LSTM
+          <span className="chip" style={{ color: 'var(--healthy)' }}>production</span>
+        </h2>
+        <p className="text-earth-muted mt-2 leading-relaxed">
+          2-layer LSTM (hidden 64) over 10 × 24 aggregate states; separate risk and intensity
+          heads for 30/60/120/300s. Trained on the chronological 5/2/3 split of all 10
+          CSE-CIC-IDS2018 days; thresholds selected on validation under a 5% FPR cap;
+          gradient-times-input attributions.
+        </p>
+        {thresholds.length ? (
+          <p className="mt-3 text-[12px]">
+            Alert thresholds ({result ? 'from latest forecast response' : 'from GET /metrics'}):{' '}
+            {thresholds.map(({ h, v }) => (
+              <span key={h} className="num mr-3">{h}s = {v !== undefined ? num(v) : '—'}</span>
+            ))}
+          </p>
+        ) : (
+          <p className="mt-3 text-earth-muted">
+            Thresholds load from the metrics endpoint or your first forecast.
+            {error ? ` Metrics error: ${error}` : ''}
+          </p>
+        )}
+      </section>
+      <section className="panel p-4">
+        <h3 className="font-extrabold mb-2">Challengers — research / shadow</h3>
+        <table>
+          <thead><tr><th>Model</th><th>Status</th><th>Promotion gate</th></tr></thead>
+          <tbody>
+            {[
+              ['GRU / RNN variants', 'research'],
+              ['Host-graph temporal GNN', 'research · needs PCAP identity telemetry'],
+              ['Latent world model', 'research'],
+              ['Classical baselines (logistic regression etc.)', 'benchmarked in research layer'],
+            ].map(([name, status]) => (
+              <tr key={name}>
+                <td><b>{name}</b></td>
+                <td style={{ textAlign: 'left' }}><span className="chip" style={{ color: 'var(--risk)' }}>{status}</span></td>
+                <td style={{ textAlign: 'left' }} className="text-earth-muted">
+                  Beat the champion on the locked protocol (persistence, onset, per-day, FPR cap)
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="text-earth-muted mt-3 text-[12px]">
+          Production runs exactly one champion (ADR-0011). No challenger forecast is shown
+          in this console until it is promoted with a recorded evaluation.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+function SourcesView({ health, goForecast }: {
+  health: { ok: boolean; device?: string } | null; goForecast: (s: Source) => void;
+}) {
+  const rows: { name: string; status: string; color: string; detail: string; action?: Source }[] = [
+    { name: 'Recorded examples', status: 'available', color: 'var(--healthy)', action: 'recorded',
+      detail: 'Real held-out 10 × 24 sequences from samples/ (benign + attack), scored live by the champion.' },
+    { name: 'Upload prepared-state CSV', status: 'available', color: 'var(--healthy)', action: 'upload',
+      detail: 'Operator-supplied 10 × 24 sequence, validated in-browser (shape, finite values, feature order).' },
+    { name: 'Recorded PCAP / flow replay', status: 'in progress', color: 'var(--risk)',
+      detail: 'Streaming replay through the same state builder; must prove feature parity with training before use.' },
+    { name: 'Live capture / flow exporter', status: 'in progress', color: 'var(--risk)',
+      detail: 'PCAP/flow ingestion aggregated to 30s states (ADR-0009). Disabled in the source switcher until parity is proven — a source that cannot match training features is flagged, never silently used.' },
+  ];
+  return (
+    <section className="panel p-4 max-w-[980px]">
+      <h2 className="font-extrabold text-[15px] mb-1">Sources — one pipeline, several realities</h2>
+      <p className="text-earth-muted mb-3">
+        API: {health === null ? 'checking…' : health.ok ? `healthy${health.device ? ` · inference device ${health.device}` : ''}` : 'unreachable'}.
+        All sources produce the same rolling 10-state window and the same forecast view.
+      </p>
+      <div className="flex flex-col gap-3">
+        {rows.map((r) => (
+          <div key={r.name} className="flex flex-wrap items-start gap-3 border-b border-earth-border pb-3">
+            <div className="min-w-[220px]">
+              <b>{r.name}</b>{' '}
+              <span className="chip" style={{ color: r.color }}>{r.status}</span>
+            </div>
+            <p className="flex-1 text-earth-muted leading-relaxed">{r.detail}</p>
+            {r.action && (
+              <button className="btn" onClick={() => goForecast(r.action!)}>
+                <span className="inline-flex items-center gap-1.5"><Upload size={14} /> Use in Forecast</span>
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
