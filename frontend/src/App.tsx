@@ -593,6 +593,12 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
   const bench = extras?.challenger_benchmark as {
     results: { model: string; sequence_length: number; mean_test_f1: number }[];
   } | undefined;
+  const gnn = extras?.gnn_challenger as {
+    coverage: string;
+    horizons: Record<string, { test: { f1: number; fpr: number; pr_auc: number } }>;
+    champion_same_test_days: { horizons: Record<string, { f1: number; pr_auc: number }> };
+    onset_subset_test: { onsets: number; caught_at_threshold: number };
+  } | undefined;
   return (
     <div className="flex flex-col gap-4 max-w-[1080px]">
       <section className="panel p-4">
@@ -706,6 +712,29 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
           </table>
         </section>
       )}
+      {gnn && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">Host-graph temporal GNN — subset challenger (R3)</h3>
+          <p className="text-earth-muted mb-3">
+            Real host graph from range-extracted PCAP ({gnn.coverage}). Gate verdict:
+            does not earn promotion; champion unchanged (ADR-0018). Onsets caught{' '}
+            {gnn.onset_subset_test.caught_at_threshold}/{gnn.onset_subset_test.onsets}.
+          </p>
+          <table>
+            <thead><tr><th>Horizon</th><th>GNN F1</th><th>GNN FPR</th><th>GNN PR-AUC</th><th>Champion F1 (same windows)</th><th>Champion PR-AUC</th></tr></thead>
+            <tbody>
+              {Object.entries(gnn.horizons).map(([h, v]) => (
+                <tr key={h}><td className="font-bold">{h}</td>
+                  <td className="num">{num(v.test.f1)}</td>
+                  <td className="num">{pct(v.test.fpr)}</td>
+                  <td className="num">{num(v.test.pr_auc)}</td>
+                  <td className="num">{num(gnn.champion_same_test_days.horizons[h].f1)}</td>
+                  <td className="num">{num(gnn.champion_same_test_days.horizons[h].pr_auc)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
       <section className="panel p-4">
         <h3 className="font-extrabold mb-2">Persistence baseline &amp; holdout — read before quoting F1</h3>
         <ul className="list-disc pl-5 leading-relaxed text-earth-muted">
@@ -766,7 +795,7 @@ function ModelsView({ metrics, result, error }: {
           <tbody>
             {[
               ['GRU / RNN variants', 'research'],
-              ['Host-graph temporal GNN', 'research · needs PCAP identity telemetry'],
+              ['Host-graph temporal GNN', 'research · subset benchmark done, gate not passed (ADR-0018)'],
               ['Latent world model', 'research'],
               ['Classical baselines (logistic regression etc.)', 'benchmarked in research layer'],
             ].map(([name, status]) => (

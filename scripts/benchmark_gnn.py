@@ -51,27 +51,29 @@ class TemporalGNN(nn.Module):
         self.gru = nn.GRU(hidden * 2, 64, batch_first=True)
         self.head = nn.Linear(64, len(HORIZONS))
 
-    def encode_state(self, x, edge_index):
-        # x [N,F], edge_index [E,2] directed u->v; aggregate into v and u
-        h = torch.relu(self.lin1(x))
-        if len(edge_index):
-            agg = torch.zeros_like(h)
-            agg.index_add_(0, edge_index[:, 1], h[edge_index[:, 0]])
-            agg.index_add_(0, edge_index[:, 0], h[edge_index[:, 1]])
-            deg = torch.zeros(h.size(0), 1, device=h.device)
-            deg.index_add_(0, edge_index[:, 1], torch.ones(len(edge_index), 1))
-            deg.index_add_(0, edge_index[:, 0], torch.ones(len(edge_index), 1))
-            h = torch.relu(self.lin2(h + agg / deg.clamp(min=1)))
-        return torch.cat([h.mean(0), h.max(0).values])
-
     def forward(self, state_feats, state_edges):
-        # state_feats [B,SEQ,N,F]; state_edges list[B][SEQ] of [E,2]
-        pooled = []
-        for b in range(state_feats.size(0)):
-            steps = [self.encode_state(state_feats[b, t], state_edges[b][t])
-                     for t in range(state_feats.size(1))]
-            pooled.append(torch.stack(steps))
-        out, _ = self.gru(torch.stack(pooled))
+        # state_feats [B,SEQ,N,F]; flatten graphs, offset edges per graph
+        B, T, N, F = state_feats.shape
+        x = state_feats.reshape(B * T * N, F)
+        h = torch.relu(self.lin1(x))
+        edge_list = []
+        for b in range(B):
+            for t in range(T):
+                e = state_edges[b][t]
+                if len(e):
+                    edge_list.append(e + (b * T + t) * N)
+        if edge_list:
+            ei = torch.cat(edge_list)
+            agg = torch.zeros_like(h)
+            agg.index_add_(0, ei[:, 1], h[ei[:, 0]])
+            agg.index_add_(0, ei[:, 0], h[ei[:, 1]])
+            deg = torch.zeros(h.size(0), 1)
+            deg.index_add_(0, ei[:, 1], torch.ones(len(ei), 1))
+            deg.index_add_(0, ei[:, 0], torch.ones(len(ei), 1))
+            h = torch.relu(self.lin2(h + agg / deg.clamp(min=1)))
+        h = h.reshape(B, T, N, -1)
+        pooled = torch.cat([h.sum(2) / 10.0, h.max(2).values], dim=2)
+        out, _ = self.gru(pooled)
         return self.head(out[:, -1])
 
 
@@ -93,7 +95,7 @@ def batch(data, samples, mean, std):
     feats, edges = [], []
     for day, s in samples:
         nf = data[day]["node_features"][s:s + SEQ]
-        feats.append(np.nan_to_num((np.log1p(nf) - mean) / std).astype(np.float32))
+        feats.append(np.nan_to_num(np.log1p(nf) / 5.0).astype(np.float32))
         edges.append([torch.tensor(e) for e in data[day]["edges_by_state"][s:s + SEQ]])
     return torch.tensor(np.stack(feats)), edges
 
@@ -143,7 +145,7 @@ def main() -> None:
     loss_fn = nn.BCEWithLogitsLoss(pos_weight=(1 - pos) / pos)
     best_val, best_state = 1e9, None
     rng = np.random.default_rng(42)
-    for epoch in range(15):
+    for epoch in range(25):
         model.train()
         order = rng.permutation(len(samples["train"]))
         total = 0.0

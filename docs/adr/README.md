@@ -57,3 +57,4 @@ What this makes easier, what it makes harder, what we now owe.
 ```
 
 | [0017](0017-host-graph-dataset-subset.md) | Host-graph dataset from range-extracted PCAP subset (R3) | Accepted |
+| [0018](0018-gnn-subset-gate-verdict.md) | Temporal GNN subset benchmark — gate verdict | Accepted |
