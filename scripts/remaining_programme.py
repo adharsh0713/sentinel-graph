@@ -106,5 +106,122 @@ def phase1():
     print(json.dumps(report["verdict"], indent=2))
 
 
+
+
+# ------------------------------------------------------------- phase 2 ----
+def _cal_block(y, p):
+    from sklearn.metrics import brier_score_loss, log_loss
+    from scripts.programme_gru_host_own import ece as _ece
+    return {"ece": _ece(y, p), "brier": float(brier_score_loss(y, p)),
+            "log_loss": float(log_loss(y, np.clip(p, 1e-7, 1 - 1e-7))),
+            "prevalence": float(y.mean()), "mean_predicted": float(p.mean()),
+            "n": int(len(y))}
+
+
+def _fit_recalibrator(kind, y, p):
+    from scipy.optimize import minimize_scalar
+    from sklearn.isotonic import IsotonicRegression
+    from sklearn.linear_model import LogisticRegression
+    eps = 1e-7
+    logit = np.log(np.clip(p, eps, 1 - eps) / (1 - np.clip(p, eps, 1 - eps)))
+    if kind == "temperature":
+        def nll(log_t):
+            q = 1 / (1 + np.exp(-logit / np.exp(log_t)))
+            return float(-np.mean(y * np.log(np.clip(q, eps, 1)) +
+                                  (1 - y) * np.log(np.clip(1 - q, eps, 1))))
+        fit = minimize_scalar(nll, bounds=(-2, 2), method="bounded")
+        t = float(np.exp(fit.x))
+        return (lambda q, t=t: 1 / (1 + np.exp(
+            -np.log(np.clip(q, eps, 1 - eps) / (1 - np.clip(q, eps, 1 - eps))) / t))), {"temperature": t}
+    if kind == "platt":
+        lr = LogisticRegression(C=1.0, solver="lbfgs").fit(logit.reshape(-1, 1), y)
+        return (lambda q: lr.predict_proba(
+            np.log(np.clip(q, eps, 1 - eps) / (1 - np.clip(q, eps, 1 - eps))).reshape(-1, 1))[:, 1]), \
+            {"coef": float(lr.coef_[0][0]), "intercept": float(lr.intercept_[0])}
+    iso = IsotonicRegression(out_of_bounds="clip", y_min=0.0, y_max=1.0).fit(p, y)
+    return (lambda q: iso.predict(q)), {"n_thresholds": int(len(iso.X_thresholds_))}
+
+
+def phase2():
+    from scripts.benchmark_challengers import choose_threshold, metrics
+    from scripts.benchmark_multiseed import alert_episodes
+    from scripts.programme_gru_host_own import DAYS, HORIZON_SECONDS
+    data = load_data(10, 30, augmented=True)
+    train, val, test = data
+    report = {"protocol": "ADR-0028 predeclared. Cached ADR-0027 ensemble scores."}
+    for arm in ("gru_host_full", "sentinelnet_full"):
+        z = np.load(CACHE / f"remaining_{arm}.npz")
+        ptr, pv, pt = z["ptr"].mean(0), z["pv"].mean(0), z["pt"].mean(0)
+        entry = {"per_regime_raw": {}, "recalibrators": {}}
+        regimes = {}
+        for split_name, split, p in (("val", val, pv), ("test", test, pt)):
+            for day in sorted(set(split["days"])):
+                m = split["days"] == day
+                regimes[f"{split_name}:{day}"] = (split["y"][m], p[m])
+        quiet = np.isin(test["days"], DAYS["test"][:2])
+        regimes["test:quiet"] = (test["y"][quiet], pt[quiet])
+        regimes["test:loud"] = (test["y"][~quiet], pt[~quiet])
+        for name, (y, p) in regimes.items():
+            entry["per_regime_raw"][name] = {
+                f"{s}s": _cal_block(y[:, i], p[:, i])
+                for i, s in enumerate(HORIZON_SECONDS)}
+            entry["per_regime_raw"][name]["mean_ece"] = float(np.mean(
+                [entry["per_regime_raw"][name][f"{s}s"]["ece"] for s in HORIZON_SECONDS]))
+        # raw reference operating point
+        def operating(pv_, pt_):
+            f1s, fprs, eps_ = [], [], 0
+            for i in range(4):
+                thr, _ = choose_threshold(val["y"][:, i], pv_[:, i])
+                m = metrics(test["y"][:, i], pt_[:, i], thr)
+                f1s.append(m["f1"]); fprs.append(m["fpr"])
+                if i == 0:
+                    for day in DAYS["test"]:
+                        mask = test["days"] == day
+                        ep, _ = alert_episodes(pt_[mask, 0] >= thr, test["y"][mask, 0])
+                        eps_ += ep
+            return {"mean_f1": float(np.mean(f1s)), "mean_fpr": float(np.mean(fprs)),
+                    "episodes_h1": int(eps_)}
+        entry["raw"] = {**operating(pv, pt),
+                        "mean_test_ece": float(np.mean([_cal_block(test["y"][:, i], pt[:, i])["ece"] for i in range(4)])),
+                        "mean_test_brier": float(np.mean([_cal_block(test["y"][:, i], pt[:, i])["brier"] for i in range(4)]))}
+        for fit_name, (fy, fp) in {
+                "val_only": (val["y"], pv),
+                "train_val_pooled": (np.concatenate([train["y"], val["y"]]),
+                                     np.concatenate([ptr, pv]))}.items():
+            for kind in ("temperature", "platt", "isotonic"):
+                pv2, pt2, params = np.zeros_like(pv), np.zeros_like(pt), {}
+                for i in range(4):
+                    fn, par = _fit_recalibrator(kind, fy[:, i], fp[:, i])
+                    pv2[:, i], pt2[:, i] = fn(pv[:, i]), fn(pt[:, i])
+                    params[f"{HORIZON_SECONDS[i]}s"] = par
+                entry["recalibrators"][f"{kind}:{fit_name}"] = {
+                    **operating(pv2, pt2), "params": params,
+                    "mean_test_ece": float(np.mean([_cal_block(test["y"][:, i], pt2[:, i])["ece"] for i in range(4)])),
+                    "mean_test_brier": float(np.mean([_cal_block(test["y"][:, i], pt2[:, i])["brier"] for i in range(4)])),
+                    "per_regime_ece": {
+                        "quiet": float(np.mean([_cal_block(test["y"][quiet, i], pt2[quiet, i])["ece"] for i in range(4)])),
+                        "loud": float(np.mean([_cal_block(test["y"][~quiet, i], pt2[~quiet, i])["ece"] for i in range(4)]))}}
+        report[arm] = entry
+        print(arm, "raw ECE", round(entry["raw"]["mean_test_ece"], 4),
+              "F1", round(entry["raw"]["mean_f1"], 4), flush=True)
+        for k, v in entry["recalibrators"].items():
+            print(" ", k, "ECE", round(v["mean_test_ece"], 4),
+                  "Brier", round(v["mean_test_brier"], 4),
+                  "F1", round(v["mean_f1"], 4), "ep", v["episodes_h1"], flush=True)
+    # adoption check per ADR-0028
+    verdict = {}
+    for key in report["gru_host_full"]["recalibrators"]:
+        ok = True
+        for arm in ("gru_host_full", "sentinelnet_full"):
+            raw, rec = report[arm]["raw"], report[arm]["recalibrators"][key]
+            ok &= (raw["mean_test_ece"] - rec["mean_test_ece"] >= 0.03
+                   and rec["mean_test_brier"] <= raw["mean_test_brier"]
+                   and raw["mean_f1"] - rec["mean_f1"] <= 0.01)
+        verdict[key] = bool(ok)
+    report["adoption_criteria_met"] = verdict
+    write_report("calibration_regime.json", report)
+    print(json.dumps(verdict, indent=2))
+
+
 if __name__ == "__main__":
-    phase1()
+    {"1": phase1, "2": phase2}[sys.argv[1] if len(sys.argv) > 1 else "1"]()
