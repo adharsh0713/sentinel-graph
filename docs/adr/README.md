@@ -45,6 +45,7 @@ Rules:
 | [0015](0015-gru-and-sequence-length-ablation.md) | GRU challenger and sequence-length ablation | Accepted |
 | [0016](0016-pcap-sample-host-graph-prototype.md) | PCAP sample extraction and host-graph prototype | Accepted |
 | [0024](0024-gru-programme-verdict.md) | GRU programme: ensemble, temporal resolution, capacity | Accepted |
+| [0025](0025-host-programme.md) | Host programme: ablation, coverage, GNN multi-seed | Accepted |
 
 ## Template
 

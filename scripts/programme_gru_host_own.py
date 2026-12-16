@@ -671,6 +671,7 @@ def phase_b():
         ablation[f"without_{group}"] = run_seeds(
             factory, data, seeds=SEEDS[:3], label=f"B1 minus-{group}")
     report["b1_leave_one_group_out_3seed"] = ablation
+    write_report("host_programme.json", report)
     report["host_groups"] = HOST_GROUPS
     # B3 coverage degradation: shrink host block toward covered-train mean
     degradation = {}
@@ -687,6 +688,7 @@ def phase_b():
             factory, tuple(degraded), seeds=SEEDS[:3],
             label=f"B3 degrade-{frac}")
     report["b3_coverage_degradation_3seed"] = degradation
+    write_report("host_programme.json", report)
     report["b2_gnn"] = gnn_multiseed()
     report["decision_rows"] = [
         decision_row("Best GRU +host ensemble", report["b1_best_gru_host_ensemble"]),
@@ -735,7 +737,7 @@ def gnn_multiseed(seeds=SEEDS):
         loss_fn = nn.BCEWithLogitsLoss(pos_weight=(1 - pos) / pos)
         best_val, best_state = 1e9, None
         rng = np.random.default_rng(seed)
-        for _ in range(25):
+        for _ in range(20):
             model.train()
             order = rng.permutation(len(samples["train"]))
             for i in range(0, len(order), 32):
