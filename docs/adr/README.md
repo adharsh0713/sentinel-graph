@@ -47,6 +47,7 @@ Rules:
 | [0024](0024-gru-programme-verdict.md) | GRU programme: ensemble, temporal resolution, capacity | Accepted |
 | [0025](0025-host-programme.md) | Host programme: ablation, coverage, GNN multi-seed | Accepted |
 | [0026](0026-own-formulation-sentinelnet.md) | Own formulation: SentinelNet dual-stream delta-attention | Accepted |
+| [0027](0027-coverage-feature-retest-predeclared.md) | Coverage-feature ablation retest, predeclared | Predeclared |
 
 ## Template
 
