@@ -117,7 +117,12 @@ def process_one(args):
     url = BUCKET + urllib.parse.quote(
         f"Original Network Traffic and Log data/{day}/pcap.zip")
     t0 = time.time()
-    info = stream_entry(url, entry, Path(worker_tmp))
+    try:
+        info = stream_entry(url, entry, Path(worker_tmp))
+    except Exception as err:  # one bad entry must not kill the pool;
+        # no partial is written, so the next resumable run retries it
+        Path(worker_tmp).unlink(missing_ok=True)
+        return day, name, "failed", 0, 0, f"{type(err).__name__}: {err}"
     agg = aggregate_partial(Path(worker_tmp))
     Path(worker_tmp).unlink()
     partial.parent.mkdir(parents=True, exist_ok=True)
@@ -160,9 +165,15 @@ def main():
     import multiprocessing as mp
     t0 = time.time()
     downloaded_run = 0
+    failures = []
     with mp.get_context("fork").Pool(args.workers) as pool:
         for result in pool.imap_unordered(process_one, jobs, chunksize=1):
             day, name, status, downloaded, packets = result[:5]
+            if status == "failed":
+                failures.append((day, name, result[5] if len(result) > 5 else ""))
+                print(f"FAILED {day} {name}: {failures[-1][2]} "
+                      f"({len(failures)} failures; entry left for next run)",
+                      flush=True)
             if status == "done":
                 downloaded_run += downloaded
                 m = manifest[day]
@@ -186,6 +197,9 @@ def main():
                     pool.terminate()
                     break
     manifest_path.write_text(json.dumps(manifest, indent=2))
+    if failures:
+        print(f"{len(failures)} entries failed and remain for the next "
+              f"resumable run: {failures}", flush=True)
     print(json.dumps(manifest, indent=2))
 
 

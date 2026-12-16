@@ -38,41 +38,67 @@ def fetch_range(url: str, start: int, end: int) -> bytes:
         return r.read()
 
 
-def stream_entry(url: str, entry: dict, tmp: Path) -> dict:
-    """Range-fetch + decompress one entry to tmp; verify size + CRC32."""
+def stream_entry(url: str, entry: dict, tmp: Path, attempts: int = 5) -> dict:
+    """Range-fetch + decompress one entry to tmp; verify size + CRC32.
+
+    A truncated download (connection drop mid-entry) is retried from
+    scratch: at full-coverage scale a single drop must not abort the
+    whole run. Raises IOError after ``attempts`` failed tries; the
+    caller leaves the entry without a partial so a later resumable
+    run retries it. Verification is never relaxed on retry.
+    """
     off = entry["local_header_offset"]
     header = fetch_range(url, off, off + 29)
     assert header[:4] == b"PK\x03\x04", entry["name"]
     nlen, elen = struct.unpack_from("<HH", header, 26)
     data_start = off + 30 + nlen + elen
     total = entry["compressed"]
-    req = urllib.request.Request(
-        url, headers={"Range": f"bytes={data_start}-{data_start + total - 1}"})
-    decomp = zlib.decompressobj(-15) if entry["method"] == 8 else None
-    crc, written, downloaded = 0, 0, 0
-    sha = hashlib.sha256()
-    with urllib.request.urlopen(req, timeout=300) as resp, open(tmp, "wb") as fh:
-        while True:
-            chunk = resp.read(1 << 20)
-            if not chunk:
-                break
-            downloaded += len(chunk)
-            raw = decomp.decompress(chunk) if decomp else chunk
-            if raw:
-                fh.write(raw)
-                crc = zlib.crc32(raw, crc)
-                sha.update(raw)
-                written += len(raw)
-        if decomp:
-            tail = decomp.flush()
-            if tail:
-                fh.write(tail)
-                crc = zlib.crc32(tail, crc)
-                sha.update(tail)
-                written += len(tail)
-    assert written == entry["uncompressed"], (entry["name"], written)
-    assert crc & 0xFFFFFFFF == entry["crc32"], (entry["name"], "crc")
-    return {"downloaded": downloaded, "written": written, "sha256": sha.hexdigest()}
+    last_err: Exception | None = None
+    for attempt in range(1, attempts + 1):
+        req = urllib.request.Request(
+            url, headers={"Range": f"bytes={data_start}-{data_start + total - 1}"})
+        decomp = zlib.decompressobj(-15) if entry["method"] == 8 else None
+        crc, written, downloaded = 0, 0, 0
+        sha = hashlib.sha256()
+        try:
+            with urllib.request.urlopen(req, timeout=300) as resp, open(tmp, "wb") as fh:
+                while True:
+                    chunk = resp.read(1 << 20)
+                    if not chunk:
+                        break
+                    downloaded += len(chunk)
+                    raw = decomp.decompress(chunk) if decomp else chunk
+                    if raw:
+                        fh.write(raw)
+                        crc = zlib.crc32(raw, crc)
+                        sha.update(raw)
+                        written += len(raw)
+                if decomp:
+                    tail = decomp.flush()
+                    if tail:
+                        fh.write(tail)
+                        crc = zlib.crc32(tail, crc)
+                        sha.update(tail)
+                        written += len(tail)
+            if downloaded != total:
+                raise IOError(
+                    f"{entry['name']}: truncated download "
+                    f"{downloaded}/{total} compressed bytes")
+            if written != entry["uncompressed"]:
+                raise IOError(
+                    f"{entry['name']}: written {written} != "
+                    f"uncompressed {entry['uncompressed']}")
+            if crc & 0xFFFFFFFF != entry["crc32"]:
+                raise IOError(f"{entry['name']}: crc32 mismatch")
+            return {"downloaded": downloaded, "written": written,
+                    "sha256": sha.hexdigest(), "attempts": attempt}
+        except (IOError, OSError, zlib.error) as err:
+            last_err = err
+            if attempt < attempts:
+                print(f"retry {attempt}/{attempts - 1} {entry['name']}: {err}",
+                      flush=True)
+                time.sleep(5 * attempt)
+    raise IOError(f"{entry['name']}: failed after {attempts} attempts: {last_err}")
 
 
 def aggregate_entry(path: Path) -> dict:
