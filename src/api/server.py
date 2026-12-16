@@ -14,6 +14,7 @@ from collections import defaultdict, deque
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 import sys
+import threading
 import numpy as np
 
 MAX_BODY_BYTES = 256 * 1024
@@ -24,9 +25,35 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
 from src.pipeline.champion import ChampionEngine
+from src.pipeline.live_ingestion import (
+    FlowRecord, LiveStateBuilder, cic_csv_records, merge_sorted_packets)
 from src.pipeline.m2_inference import ForecastEngine
 
 PIPELINE = None
+
+# Single live session (multi-tenancy is Phase 4). Guarded by lock.
+LIVE = {"builder": None, "source": None, "started_at": None}
+LIVE_LOCK = threading.Lock()
+MAX_INGEST_ITEMS = 5000
+LIVE_REPLAY_DAYS = {"Wednesday-28-02-2018", "Thursday-01-03-2018",
+                    "Friday-02-03-2018", "Thursday-15-02-2018",
+                    "Thursday-22-02-2018", "Friday-23-02-2018"}
+
+
+def _live_status() -> dict:
+    builder = LIVE["builder"]
+    if builder is None:
+        return {"active": False}
+    status = builder.status()
+    window = builder.window()
+    degraded = window is None or window[1] is None
+    return {"active": True, "source": LIVE["source"],
+            "started_at": LIVE["started_at"],
+            "degraded": degraded,
+            "degraded_reason": ("host stream absent in window; forecast "
+                                "runs aggregate-only" if degraded else None),
+            **status}
+
 
 
 def _audit_forecast(seq, forecast) -> None:
@@ -148,7 +175,8 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                                   ("own_formulation", "own_formulation.json"),
                                   ("coverage_feature_retest", "coverage_feature_retest.json"),
                                   ("calibration_regime", "calibration_regime.json"),
-                                  ("cross_dataset_r5", "cross_dataset_r5.json")):
+                                  ("cross_dataset_r5", "cross_dataset_r5.json"),
+                                  ("live_parity", "live_parity.json")):
                     extra = BASE_DIR / "reports" / name
                     if extra.exists():
                         payload[key] = json.loads(extra.read_text())
@@ -186,11 +214,175 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 "truth_attack_30s": [int(v) for v in y],
                 "timestamps": [str(v) for v in ts],
             })
+        elif self.path == "/live/status":
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized."})
+                return
+            with LIVE_LOCK:
+                self._send_json(200, _live_status())
+        elif self.path == "/live/forecast":
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized."})
+                return
+            if self._rate_limited():
+                self._send_json(429, {"error": "Rate limit exceeded."})
+                return
+            with LIVE_LOCK:
+                builder = LIVE["builder"]
+                if builder is None:
+                    self._send_json(409, {"error": "No live session. POST /live/start first."})
+                    return
+                window = builder.window()
+                if window is None:
+                    self._send_json(409, {"error": "Window not full yet (need 10 states).",
+                                          "status": _live_status()})
+                    return
+                agg, host, masks = window
+                if isinstance(PIPELINE, ChampionEngine):
+                    forecast = PIPELINE.predict(agg, host)
+                else:
+                    forecast = PIPELINE.predict(agg)
+                    forecast["model"] = {"name": "LSTM-10 rollback",
+                                         "version": "lstm-10-rollback",
+                                         "degraded": host is None}
+                forecast["live"] = {"source": LIVE["source"],
+                                    "host_masks": masks,
+                                    "status": _live_status()}
+                _audit_forecast(agg, forecast)
+                self._send_json(200, forecast)
         else:
             self._send_json(404, {"error": "Endpoint not found."})
 
+    def _read_json_body(self, max_bytes=MAX_BODY_BYTES):
+        try:
+            content_length = int(self.headers.get("Content-Length", 0))
+        except ValueError:
+            return None, (400, {"error": "Invalid Content-Length."})
+        if content_length <= 0 or content_length > max_bytes:
+            return None, (413, {"error": "Request body too large."})
+        try:
+            return json.loads(self.rfile.read(content_length).decode("utf-8")), None
+        except (ValueError, UnicodeDecodeError):
+            return None, (400, {"error": "Invalid JSON body."})
+
+    def _live_post(self):
+        if not self._authorized():
+            self._send_json(401, {"error": "Unauthorized."})
+            return
+        if self._rate_limited():
+            self._send_json(429, {"error": "Rate limit exceeded."})
+            return
+        payload, err = self._read_json_body(1024 * 1024)
+        if err:
+            self._send_json(*err)
+            return
+        try:
+            with LIVE_LOCK:
+                if self.path == "/live/start":
+                    source = payload.get("source", "packets")
+                    if source not in ("packets", "flows", "zeek", "cic"):
+                        self._send_json(400, {"error": "source must be packets|flows|zeek|cic"})
+                        return
+                    LIVE["builder"] = LiveStateBuilder(
+                        internal_cidrs=payload.get(
+                            "internal_cidrs", ["172.31.0.0/16"]),
+                        host_scope_cidrs=payload.get("host_scope_cidrs"),
+                        aggregate_from_packets=payload.get(
+                            "aggregate_from_packets", True),
+                        host_stream_expected=source in ("packets", "zeek"))
+                    LIVE["source"] = source
+                    LIVE["started_at"] = time.strftime(
+                        "%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                    self._send_json(200, _live_status())
+                elif self.path == "/live/stop":
+                    builder = LIVE["builder"]
+                    if builder is not None:
+                        builder.flush()
+                    status = _live_status()
+                    LIVE["builder"] = None
+                    LIVE["source"] = None
+                    self._send_json(200, {"stopped": True, "final": status})
+                elif self.path == "/live/ingest":
+                    builder = LIVE["builder"]
+                    if builder is None:
+                        self._send_json(409, {"error": "No live session."})
+                        return
+                    packets = payload.get("packets", [])
+                    flows = payload.get("flows", [])
+                    if len(packets) + len(flows) > MAX_INGEST_ITEMS:
+                        self._send_json(413, {"error": "Too many items per ingest."})
+                        return
+                    for pkt in packets:
+                        builder.ingest_packet(
+                            float(pkt["ts"]), str(pkt["src"]), str(pkt["dst"]),
+                            int(pkt.get("sport", 0)), int(pkt.get("dport", 0)),
+                            int(pkt.get("proto", 0)),
+                            int(pkt.get("frame_len", 0)),
+                            int(pkt.get("flags", 0)), int(pkt.get("seq", 0)),
+                            pkt.get("payload_len"))
+                    for fl in flows:
+                        builder.ingest_flow(FlowRecord(**{
+                            k: fl[k] for k in fl
+                            if k in FlowRecord.__dataclass_fields__}))
+                    if payload.get("flush"):
+                        builder.flush()
+                    self._send_json(200, _live_status())
+                elif self.path == "/live/replay":
+                    builder = LIVE["builder"]
+                    if builder is None:
+                        self._send_json(409, {"error": "No live session."})
+                        return
+                    kind = payload.get("kind", "pcap_sample")
+                    if kind == "pcap_sample":
+                        paths = sorted((BASE_DIR / "data/pcap_sample")
+                                       .glob("*.pcap"))
+                        if not paths:
+                            self._send_json(404, {"error": "No sample pcaps on server."})
+                            return
+                        cap = min(int(payload.get("max_packets", 200000)),
+                                  2000000)
+                        n = 0
+                        for pkt in merge_sorted_packets(paths):
+                            builder.ingest_packet(*pkt)
+                            n += 1
+                            if n >= cap:
+                                break
+                    elif kind == "cic_day":
+                        day = payload.get("day", "")
+                        if day not in LIVE_REPLAY_DAYS:
+                            self._send_json(400, {"error": "Unknown day.",
+                                                  "days": sorted(LIVE_REPLAY_DAYS)})
+                            return
+                        path = (BASE_DIR / "data/raw/CIC-IDS2018"
+                                / f"{day}_TrafficForML_CICFlowMeter.csv")
+                        if not path.exists():
+                            self._send_json(404, {"error": "Day data not on server."})
+                            return
+                        cap = min(int(payload.get("max_flows", 200000)),
+                                  2000000)
+                        n = 0
+                        for rec in cic_csv_records(path):
+                            builder.ingest_flow(rec)
+                            n += 1
+                            if n >= cap:
+                                break
+                    else:
+                        self._send_json(400, {"error": "kind must be pcap_sample|cic_day"})
+                        return
+                    if payload.get("flush", True):
+                        builder.flush()
+                    self._send_json(200, _live_status())
+                else:
+                    self._send_json(404, {"error": "Endpoint not found."})
+        except (ValueError, TypeError, KeyError) as exc:
+            self._send_json(400, {"error": f"Invalid live request: {exc}"})
+        except Exception:
+            self._send_json(500, {"error": "Internal error."})
+
     def do_POST(self):
-        if self.path == "/forecast":
+        if self.path.startswith("/live/"):
+            self._live_post()
+        elif self.path == "/forecast":
             if not self._authorized():
                 self._send_json(401, {"error": "Unauthorized."})
                 return

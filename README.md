@@ -93,6 +93,10 @@ flows (a spreadsheet row cap in the source data).
 - `GET /metrics` — canonical metrics report
 - `POST /forecast` — body `{"sequence": [[24 numbers] × 10]}`; returns
   per-horizon risk vs threshold, intensity, attributions, alert state
+- Live session (ADR-0032): `POST /live/start|ingest|replay|stop`,
+  `GET /live/status`, `GET /live/forecast` — packet/Zeek/CIC adapters
+  into the streaming 30s state builder (aggregate + host streams);
+  degraded mode labelled when the host stream is absent
 
 Set `SENTINEL_API_TOKEN` to require `Authorization: Bearer <token>` on
 `/forecast` and `/metrics`. Unset means local demo mode (localhost only).
@@ -117,8 +121,11 @@ Set `SENTINEL_API_TOKEN` to require `Authorization: Bearer <token>` on
 - Validation-regime threshold transfer is the current weakest link (ADR-0019).
 - Empty 30s bins are treated as zero-traffic states — an explicit
   assumption; the CSVs do not prove capture was alive in those bins.
-- Live capture/PCAP ingestion is in progress; today the real input is a
-  prepared state sequence or recorded-data replay.
+- Live ingestion is built with measured parity (ADR-0032): flow path
+  exact, host path exact in combined/scoped deployment, packet-only
+  aggregate parity bounded by capture coverage until full-coverage
+  capture is proven. Real interface capture needs privileges/mirror
+  port on the target network.
 
 ## Licence
 

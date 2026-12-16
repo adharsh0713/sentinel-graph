@@ -42,7 +42,7 @@ interface HorizonMetrics {
 type Metrics = Record<string, HorizonMetrics>;
 interface SessionForecast { id: number; at: Date; source: string; result: ForecastResponse; verdict: string }
 type View = 'forecast' | 'hosts' | 'incidents' | 'evaluation' | 'models' | 'sources';
-type Source = 'recorded' | 'upload';
+type Source = 'recorded' | 'upload' | 'live';
 
 const pct = (v: number, d = 1) => `${(v * 100).toFixed(d)}%`;
 const num = (v: number, d = 3) => v.toFixed(d);
@@ -174,6 +174,27 @@ export default function App() {
     }, 900 / (replay?.speed ?? 1));
     return () => clearInterval(t);
   }, [replay?.playing, replay?.speed, runForecast]);
+  const [liveStatus, setLiveStatus] = useState<Record<string, unknown> | null>(null);
+  const liveAction = useCallback(async (path: string, body?: unknown) => {
+    setBusy(true); setError('');
+    try {
+      const b = await apiJson(path, body === undefined ? undefined : {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      }) as Record<string, unknown>;
+      if (path === '/live/forecast') {
+        const result = b as unknown as ForecastResponse;
+        setResult(result); setSeqLabel('Live session window');
+        setSession((s) => [...s, { id: ++idRef.current, at: new Date(),
+          source: 'Live session', result, verdict: 'unreviewed' }]);
+        const live = (b as { live?: { status?: Record<string, unknown> } }).live;
+        if (live?.status) setLiveStatus(live.status);
+      } else {
+        setLiveStatus((b.final as Record<string, unknown>) ?? b);
+      }
+    } catch (e) { setError(e instanceof Error ? e.message : 'Live request failed.'); }
+    finally { setBusy(false); }
+  }, []);
   const alerts = session.filter((s) => s.result.early_warning.status !== 'NORMAL').length;
   const nav: { id: View; label: string; icon: typeof Activity; badge?: string }[] = [
     { id: 'forecast', label: 'Forecast', icon: Activity },
@@ -192,15 +213,13 @@ export default function App() {
           <span className="font-semibold text-earth-muted text-[12px]">attack forecasting console</span>
         </div>
         <div className="flex items-center gap-1 ml-2" role="group" aria-label="Data source">
-          {(['recorded', 'upload'] as Source[]).map((s) => (
+          {(['recorded', 'upload', 'live'] as Source[]).map((s) => (
             <button key={s} onClick={() => { setSource(s); setView('forecast'); }}
-              className="btn" style={source === s ? { background: 'var(--panel2)', borderColor: 'var(--risk)' } : undefined}>
-              {s === 'recorded' ? 'Recorded' : 'Upload'}
+              className="btn" style={source === s ? { background: 'var(--panel2)', borderColor: 'var(--risk)' } : undefined}
+              title={s === 'live' ? 'Live ingestion session (ADR-0032): packet/flow adapters into the same 30s state builder; parity measured, gaps labelled.' : undefined}>
+              {s === 'recorded' ? 'Recorded' : s === 'upload' ? 'Upload' : 'Live'}
             </button>
           ))}
-          <button className="btn" disabled title="Live PCAP/flow ingestion is in progress; feature parity with training must be proven first (ADR-0009).">
-            Live · in progress
-          </button>
         </div>
         <div className="ml-auto flex items-center gap-3 text-[12px]">
           <span className="chip" title="Production runs one champion model; challengers stay in shadow until they beat it on the locked protocol (ADR-0011).">
@@ -238,7 +257,7 @@ export default function App() {
               sequence={sequence} seqLabel={seqLabel} session={session}
               attrHorizon={attrHorizon} setAttrHorizon={setAttrHorizon}
               fileRef={fileRef} onFile={onFile}
-              onExample={(seq, label) => runForecast(seq, label)} replay={replay} setReplay={setReplay} startReplay={startReplay} />
+              onExample={(seq, label) => runForecast(seq, label)} replay={replay} setReplay={setReplay} startReplay={startReplay} liveStatus={liveStatus} liveAction={liveAction} />
           )}
           {view === 'hosts' && <HostsView />}
           {view === 'incidents' && (
@@ -271,6 +290,8 @@ function ForecastView(props: {
   replay: { day: string; seqs: number[][][]; truth: number[]; idx: number; playing: boolean; speed: number } | null;
   setReplay: (r: { day: string; seqs: number[][][]; truth: number[]; idx: number; playing: boolean; speed: number } | null) => void;
   startReplay: (day: string) => void;
+  liveStatus: Record<string, unknown> | null;
+  liveAction: (path: string, body?: unknown) => void;
 }) {
   const { result, sequence, session } = props;
   const attrs = result?.attributions_by_horizon.find((a) => a.horizon_seconds === props.attrHorizon)?.features
@@ -322,6 +343,37 @@ function ForecastView(props: {
             )}
           </div>
           </>
+        ) : props.source === 'live' ? (
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button className="btn btn-primary" disabled={props.busy}
+                onClick={() => props.liveAction('/live/start', { source: 'packets' })}>Start live session</button>
+              <button className="btn" disabled={props.busy}
+                onClick={() => props.liveAction('/live/replay', { kind: 'pcap_sample' })}>Replay sample PCAP</button>
+              <button className="btn" disabled={props.busy}
+                onClick={() => props.liveAction('/live/replay', { kind: 'cic_day', day: 'Thursday-15-02-2018', max_flows: 200000 })}>Replay flow day (degraded)</button>
+              <button className="btn" disabled={props.busy}
+                onClick={() => props.liveAction('/live/forecast')}>Forecast live window</button>
+              <button className="btn" disabled={props.busy}
+                onClick={() => props.liveAction('/live/status')}>Refresh status</button>
+              <button className="btn" disabled={props.busy}
+                onClick={() => props.liveAction('/live/stop', {})}>Stop</button>
+            </div>
+            <p className="text-earth-muted text-[12px]">
+              Packet/flow adapters feed the same 30s state builder (ADR-0032). Host stream absent
+              means the forecast is labelled degraded, never silent. Emit lag is reported in status.
+            </p>
+            {props.liveStatus && (
+              <p className="num text-[12px]">
+                active={String(props.liveStatus.active ?? false)}
+                {' · '}source={String(props.liveStatus.source ?? '—')}
+                {' · '}window={String(props.liveStatus.window_states ?? 0)}/10
+                {' · '}degraded={String(props.liveStatus.degraded ?? '—')}
+                {' · '}lag={String(props.liveStatus.emit_lag_s ?? '—')}s
+                {' · '}counters={JSON.stringify(props.liveStatus.counters ?? {})}
+              </p>
+            )}
+          </div>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
             <input ref={props.fileRef} type="file" accept=".csv,text/csv" className="hidden"
@@ -987,10 +1039,10 @@ function SourcesView({ health, goForecast }: {
       detail: 'Real held-out 10 × 24 sequences from samples/ (benign + attack), scored live by the champion.' },
     { name: 'Upload prepared-state CSV', status: 'available', color: 'var(--healthy)', action: 'upload',
       detail: 'Operator-supplied 10 × 24 sequence, validated in-browser (shape, finite values, feature order).' },
-    { name: 'Recorded PCAP / flow replay', status: 'in progress', color: 'var(--risk)',
-      detail: 'Streaming replay through the same state builder; must prove feature parity with training before use.' },
-    { name: 'Live capture / flow exporter', status: 'in progress', color: 'var(--risk)',
-      detail: 'PCAP/flow ingestion aggregated to 30s states (ADR-0009). Disabled in the source switcher until parity is proven — a source that cannot match training features is flagged, never silently used.' },
+    { name: 'Live session (packet / Zeek / CIC adapters)', status: 'available', color: 'var(--healthy)', action: 'live',
+      detail: 'Streaming 30s state builder producing aggregate + host streams (ADR-0032). Parity measured on a recorded day: flow path exact, host path exact in combined deployment, packet-only aggregate bounded by capture coverage — gaps labelled, degraded mode explicit.' },
+    { name: 'Real interface capture', status: 'deployment step', color: 'var(--risk)',
+      detail: 'Needs capture privileges / mirror port on the target network and a packet bridge into POST /live/ingest; not enabled from this console.' },
   ];
   return (
     <section className="panel p-4 max-w-[980px]">
