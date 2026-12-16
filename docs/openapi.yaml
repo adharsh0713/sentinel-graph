@@ -1,0 +1,1907 @@
+openapi: 3.0.3
+info:
+  title: SentinelGraph API
+  version: 1.0.0
+  description: 'Multi-horizon network attack-risk forecasting API (src/api/server.py, stdlib ThreadingHTTPServer).
+    Auth modes: demo (no tenant store, no SENTINEL_API_TOKEN: unauthenticated local admin, localhost only),
+    legacy (Bearer SENTINEL_API_TOKEN = admin), tenancy (Bearer sgk_<prefix>.<secret>, roles viewer<operator<admin).
+    x-required-role states the minimum role per operation; public = no auth. Routing is exact-path (trailing
+    slash matters); only GET /replay takes a query string - a query string on any other path 404s. Only
+    GET and POST are implemented (other methods get the stdlib 501). JSON bodies are parsed regardless
+    of Content-Type. Body caps: 256 KiB default, 1 MiB for /live/*. See docs/api-reference.md for semantics
+    and executed examples.'
+servers:
+- url: http://127.0.0.1:8080
+  description: Local default (demo mode)
+tags:
+- name: Console
+- name: Health
+- name: Forecast
+- name: Live
+- name: Replay
+- name: Metrics
+- name: Registry
+- name: Shadow
+- name: Ops
+- name: Auth
+- name: Admin
+paths:
+  /:
+    get:
+      summary: Redirect to console
+      tags:
+      - Console
+      x-required-role: public
+      responses:
+        '302':
+          description: Redirect to /app/
+          headers:
+            Location:
+              schema:
+                type: string
+                example: /app/
+      security: []
+  /dashboard:
+    get:
+      summary: Redirect to console
+      tags:
+      - Console
+      x-required-role: public
+      responses:
+        '302':
+          description: Redirect to /app/
+          headers:
+            Location:
+              schema:
+                type: string
+                example: /app/
+      security: []
+  /app:
+    get:
+      summary: Console SPA index (frontend/dist/index.html)
+      tags:
+      - Console
+      x-required-role: public
+      responses:
+        '200':
+          description: HTML
+          content:
+            text/html:
+              schema:
+                type: string
+        '404':
+          description: Frontend build not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Frontend build not found. Run 'npm --prefix frontend run build' first.
+      security: []
+  /app/:
+    get:
+      summary: Console SPA index (frontend/dist/index.html)
+      tags:
+      - Console
+      x-required-role: public
+      responses:
+        '200':
+          description: HTML
+          content:
+            text/html:
+              schema:
+                type: string
+        '404':
+          description: Frontend build not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Frontend build not found. Run 'npm --prefix frontend run build' first.
+      security: []
+  /assets/{file}:
+    get:
+      summary: Console static asset
+      tags:
+      - Console
+      x-required-role: public
+      responses:
+        '200':
+          description: 'Asset bytes; Cache-Control: public, max-age=31536000'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Asset not found (incl. path traversal outside assets root)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Asset not found.
+      parameters:
+      - name: file
+        in: path
+        required: true
+        schema:
+          type: string
+        example: index-DiOWvFaJ.js
+      security: []
+  /app/assets/{file}:
+    get:
+      summary: Console static asset
+      tags:
+      - Console
+      x-required-role: public
+      responses:
+        '200':
+          description: 'Asset bytes; Cache-Control: public, max-age=31536000'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Asset not found (incl. path traversal outside assets root)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Asset not found.
+      parameters:
+      - name: file
+        in: path
+        required: true
+        schema:
+          type: string
+        example: index-DiOWvFaJ.js
+      security: []
+  /health:
+    get:
+      summary: Health / model / auth-mode status
+      tags:
+      - Health
+      x-required-role: public
+      responses:
+        '200':
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: healthy
+                system: SentinelGraph Attack Forecasting MVP
+                device: cpu
+                models_loaded:
+                  champion_sentinelnet: true
+                  rollback_lstm: false
+                  thresholds_from_validation: true
+                model_version: sentinelnet-ens5-v1
+                auth_mode: demo
+                demo_mode_warning: 'LOCAL DEMO MODE: auth disabled, localhost only'
+                tls: false
+      security: []
+  /health/live:
+    get:
+      summary: Liveness probe
+      tags:
+      - Health
+      x-required-role: public
+      responses:
+        '200':
+          description: Alive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthLive'
+              example:
+                status: alive
+      security: []
+  /health/ready:
+    get:
+      summary: Readiness probe
+      tags:
+      - Health
+      x-required-role: public
+      responses:
+        '200':
+          description: Ready (pipeline loaded)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReady'
+              example:
+                status: ready
+                model_version: sentinelnet-ens5-v1
+                tls: false
+                auth_mode: demo
+        '503':
+          description: Pipeline not loaded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReady'
+      security: []
+  /ops/metrics:
+    get:
+      summary: In-process ops metrics snapshot
+      tags:
+      - Ops
+      x-required-role: viewer
+      responses:
+        '200':
+          description: Ops snapshot (see api-reference.md for field semantics; console/static responses
+            are counted with status 500)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpsMetrics'
+        '401': &id001
+          description: Missing/invalid credentials (tenancy or legacy mode)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Unauthorized.
+        '403': &id002
+          description: Authenticated but role too low
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+              example:
+                error: Requires admin role.
+                your_role: viewer
+      security:
+      - bearerAuth: []
+  /auth/me:
+    get:
+      summary: Current principal
+      tags:
+      - Auth
+      x-required-role: viewer
+      responses:
+        '200':
+          description: Principal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Principal'
+              example:
+                tenant_id: docs-demo
+                role: viewer
+                auth_mode: tenancy
+                demo_mode: false
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /admin/tenants:
+    get:
+      summary: List tenants (keys shown as prefix/role/label only)
+      tags:
+      - Admin
+      x-required-role: admin
+      responses:
+        '200':
+          description: Tenants
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenantList'
+              example:
+                tenants: []
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+    post:
+      summary: Create tenant
+      tags:
+      - Admin
+      x-required-role: admin
+      responses:
+        '201':
+          description: Created tenant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '400': &id003
+          description: Bad request (invalid/missing fields, invalid JSON)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401': *id001
+        '403': *id002
+        '413': &id004
+          description: Body too large / empty body / too many ingest items
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Request body too large.
+        '429': &id005
+          description: Rate limit or daily forecast quota exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Rate limit exceeded.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTenantRequest'
+            example:
+              tenant_id: acme
+              name: Acme
+              rate_per_minute: 120
+              daily_forecast_quota: 100000
+      security:
+      - bearerAuth: []
+  /admin/keys:
+    post:
+      summary: Create API key (full key shown once)
+      tags:
+      - Admin
+      x-required-role: admin
+      responses:
+        '201':
+          description: Created key; store api_key now, only its SHA-256 is retained
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateKeyResponse'
+        '400': *id003
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateKeyRequest'
+            example:
+              tenant_id: acme
+              role: viewer
+              label: console
+      security:
+      - bearerAuth: []
+  /admin/keys/revoke:
+    post:
+      summary: Revoke API key by prefix
+      tags:
+      - Admin
+      x-required-role: admin
+      responses:
+        '200':
+          description: Revoked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevokeKeyResponse'
+        '400': *id003
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeKeyRequest'
+            example:
+              tenant_id: acme
+              prefix: abcd1234
+      security:
+      - bearerAuth: []
+  /metrics:
+    get:
+      summary: Research metrics bundle (report files, if present)
+      tags:
+      - Metrics
+      x-required-role: viewer
+      responses:
+        '200':
+          description: metrics + champion + whichever report files exist on the server (~1.7 MB in the
+            reference run)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsBundle'
+        '404':
+          description: reports/m2_multi_horizon_metrics.json missing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Metrics not found.
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /replay:
+    get:
+      summary: Replay recorded sequences for a test/val day
+      tags:
+      - Replay
+      x-required-role: viewer
+      responses:
+        '200':
+          description: Sequences (count x 10 x 24) + 30s truth + timestamps
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReplayResponse'
+        '400':
+          description: Unknown day or invalid start/count
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReplayError'
+              example:
+                error: Unknown replay day.
+                days:
+                - Friday-02-03-2018
+                - Friday-23-02-2018
+                - Thursday-01-03-2018
+                - Thursday-22-02-2018
+                - Wednesday-28-02-2018
+        '404':
+          description: Replay npz not built on this server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401': *id001
+        '403': *id002
+      description: Only endpoint that accepts a query string. day is required in practice (missing/unknown
+        -> 400 with the allowed list). start defaults 0 (clamped >=0), count defaults 60 (clamped 1..200).
+      parameters:
+      - name: day
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - Wednesday-28-02-2018
+          - Thursday-01-03-2018
+          - Friday-02-03-2018
+          - Thursday-22-02-2018
+          - Friday-23-02-2018
+      - name: start
+        in: query
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: count
+        in: query
+        schema:
+          type: integer
+          default: 60
+          minimum: 1
+          maximum: 200
+      security:
+      - bearerAuth: []
+  /registry:
+    get:
+      summary: Model registry with per-entry integrity
+      tags:
+      - Registry
+      x-required-role: viewer
+      responses:
+        '200':
+          description: Registry
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryList'
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /registry/{model_id}:
+    get:
+      summary: One registry entry + integrity + promotion gate
+      tags:
+      - Registry
+      x-required-role: viewer
+      responses:
+        '200':
+          description: Entry
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryEntryDetail'
+        '404':
+          description: Unknown model id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: 'Unknown model id: nope'
+        '401': *id001
+        '403': *id002
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: sentinelnet-ens5-v1
+      security:
+      - bearerAuth: []
+  /registry/promote:
+    post:
+      summary: Promote candidate to champion (gated, ADR-0033); reloads serving pipeline
+      tags:
+      - Registry
+      x-required-role: admin
+      responses:
+        '200':
+          description: Promoted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromoteResponse'
+        '409':
+          description: 'RegistryError: unknown id / already champion / gate failed'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400': *id003
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromoteRequest'
+            example:
+              model_id: gru10-challenger
+              reason: gate passed
+      security:
+      - bearerAuth: []
+  /registry/rollback:
+    post:
+      summary: Roll back to previous champion; reloads serving pipeline
+      tags:
+      - Registry
+      x-required-role: admin
+      responses:
+        '200':
+          description: Rolled back
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RollbackResponse'
+        '409':
+          description: No previous champion / integrity / not servable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400': *id003
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RollbackRequest'
+            example:
+              reason: incident
+      security:
+      - bearerAuth: []
+  /registry/register:
+    post:
+      summary: Register a candidate entry (cannot create a champion)
+      tags:
+      - Registry
+      x-required-role: admin
+      responses:
+        '200':
+          description: Registered entry (as stored)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryEntry'
+        '409':
+          description: Missing field / bad status / duplicate id / status=champion
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400': *id003
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      security:
+      - bearerAuth: []
+  /shadow/status:
+    get:
+      summary: Shadow scorer status
+      tags:
+      - Shadow
+      x-required-role: viewer
+      responses:
+        '200':
+          description: Shadow status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShadowStatus'
+              example:
+                enabled: false
+                model_id: null
+                sample_rate: 1.0
+                load_error: null
+                counters:
+                  scored: 0
+                  sampled_out: 0
+                  errors: 0
+                  alert_agree: 0
+                  alert_disagree: 0
+                mean_abs_risk_delta_30s: null
+                recent: []
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /shadow/config:
+    post:
+      summary: Configure/disable shadow scorer (model_id null disables)
+      tags:
+      - Shadow
+      x-required-role: operator
+      responses:
+        '200':
+          description: New shadow status; load failures surface as load_error, still 200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShadowStatus'
+              example:
+                enabled: false
+                model_id: null
+                sample_rate: 1.0
+                load_error: null
+                counters:
+                  scored: 0
+                  sampled_out: 0
+                  errors: 0
+                  alert_agree: 0
+                  alert_disagree: 0
+                mean_abs_risk_delta_30s: null
+                recent: []
+        '400': *id003
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShadowConfigRequest'
+            example:
+              model_id: gru10-challenger
+              sample_rate: 1.0
+      security:
+      - bearerAuth: []
+  /live/status:
+    get:
+      summary: Caller's tenant live-session status
+      tags:
+      - Live
+      x-required-role: viewer
+      responses:
+        '200':
+          description: Live status (active:false when no session)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveStatus'
+              example:
+                active: false
+                tenant_id: demo
+        '401': *id001
+        '403': *id002
+      security:
+      - bearerAuth: []
+  /live/forecast:
+    get:
+      summary: Forecast from the live window (10 states)
+      tags:
+      - Live
+      x-required-role: viewer
+      responses:
+        '200':
+          description: Forecast + live block
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveForecast'
+        '409':
+          description: No session, or window not full yet (body then includes status)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: No live session. POST /live/start first.
+        '401': *id001
+        '403': *id002
+        '429': *id005
+      security:
+      - bearerAuth: []
+  /live/start:
+    post:
+      summary: Start/replace caller's live session
+      tags:
+      - Live
+      x-required-role: operator
+      responses:
+        '200':
+          description: Live status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveStatus'
+        '400':
+          description: Bad source or invalid CIDRs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: source must be packets|flows|zeek|cic
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LiveStartRequest'
+            example:
+              source: flows
+      security:
+      - bearerAuth: []
+  /live/stop:
+    post:
+      summary: Flush and stop caller's live session
+      tags:
+      - Live
+      x-required-role: operator
+      responses:
+        '200':
+          description: Stopped + final status (status captured before teardown)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveStopResponse'
+        '400': *id003
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+      description: A JSON body is required even though no fields are read; send {}.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+            example: {}
+      security:
+      - bearerAuth: []
+  /live/ingest:
+    post:
+      summary: Ingest packets and/or flow records
+      tags:
+      - Live
+      x-required-role: operator
+      responses:
+        '200':
+          description: Live status after ingest
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveStatus'
+        '409':
+          description: No live session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Body >1 MiB or >5000 packets+flows
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400': *id003
+        '401': *id001
+        '403': *id002
+        '429': *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LiveIngestRequest'
+            example:
+              flows:
+              - start_ts: 1700000041
+                duration_us: 1000000
+                fwd_packets: 10
+                bwd_packets: 8
+                fwd_bytes: 5000
+                bwd_bytes: 4000
+                syn_count: 1
+                ack_count: 5
+              flush: true
+      security:
+      - bearerAuth: []
+  /live/replay:
+    post:
+      summary: Replay server-side sample pcaps or a CIC day into the session
+      tags:
+      - Live
+      x-required-role: operator
+      responses:
+        '200':
+          description: Live status after replay
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveStatus'
+        '400':
+          description: Bad kind or unknown cic_day day (body lists days)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Sample pcaps / day CSV not on server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: No live session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LiveReplayRequest'
+            example:
+              kind: pcap_sample
+              max_packets: 200000
+      security:
+      - bearerAuth: []
+  /forecast:
+    post:
+      summary: Forecast attack risk from a 10x24 aggregate sequence
+      tags:
+      - Forecast
+      x-required-role: viewer
+      responses:
+        '200':
+          description: 'Forecast (example trimmed: attributions_by_horizon omitted)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forecast'
+              example:
+                model:
+                  name: SentinelNet
+                  version: sentinelnet-ens5-v1
+                  members: 5
+                  degraded: true
+                  degraded_reason: 'host stream missing: train-mean imputed, coverage mask 0'
+                  latency_ms: 219.53
+                forecast_horizons:
+                  30s_ahead: 0.057635240256786346
+                  60s_ahead: 0.04349961504340172
+                  120s_ahead: 0.06510746479034424
+                  300s_ahead: 0.12477755546569824
+                thresholds_by_horizon:
+                  30s_ahead: 0.3877556324005127
+                  60s_ahead: 0.4030405580997467
+                  120s_ahead: 0.43342962861061096
+                  300s_ahead: 0.4524751603603363
+                predicted_intensity: 0.012459637597203255
+                intensity_by_horizon:
+                  30s_ahead: 0.012459637597203255
+                  60s_ahead: 0.019142523407936096
+                  120s_ahead: 0.0057860929518938065
+                  300s_ahead: 0.009599288925528526
+                early_warning:
+                  status: NORMAL
+                  threshold: 0.3877556324005127
+                  validation_fpr_target: 0.05
+                mitre_attack:
+                  tactic: Unassigned
+                  technique_id: N/A
+                  status: abstained
+                  family_candidate: benign
+                  confidence: 0.9956520199775696
+                  evidence:
+                  - ack_rate_mean
+                  - rst_rate_mean
+                  - packet_rate_max
+                  description: Family classifier leans benign (1.00); no technique assigned.
+                top_attributions:
+                - feature: ack_rate_mean
+                  attribution: 0.060051094740629196
+                  delta: 0.060051094740629196
+                  current_value: 0.0
+                - feature: rst_rate_mean
+                  attribution: 0.04894433543086052
+                  delta: 0.04894433543086052
+                  current_value: 0.014705882407724857
+                - feature: packet_rate_max
+                  attribution: 0.03934083133935928
+                  delta: 0.03934083133935928
+                  current_value: 6.5262451171875
+                - feature: syn_rate_mean
+                  attribution: 0.03554894030094147
+                  delta: 0.03554894030094147
+                  current_value: 0.0
+                - feature: flow_duration_max
+                  attribution: 0.03232966735959053
+                  delta: 0.03232966735959053
+                  current_value: 2788163.0
+                current_state_summary:
+                  total_packets: 68.0
+                  total_bytes: 10860.0
+                  packet_rate: 6.36129903793335
+        '400':
+          description: Missing/wrong-shape/non-finite sequence, bad host_features shape, or invalid JSON
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: 'Invalid sequence shape: expected (10, 24), got (1, 24)'
+        '401': *id001
+        '403': *id002
+        '413': *id004
+        '429': *id005
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Internal error.
+      description: Aggregate-only requests are served degraded (host train-mean imputed, coverage mask
+        0, model.degraded=true). Daily quota is consumed before rate-limit and body validation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForecastRequest'
+      security:
+      - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Tenancy: sgk_<prefix>.<secret>. Legacy: the SENTINEL_API_TOKEN value. Demo mode: omit
+        entirely (local admin).'
+  schemas:
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: string
+    Forbidden:
+      type: object
+      required:
+      - error
+      - your_role
+      properties:
+        error:
+          type: string
+        your_role:
+          type: string
+          enum:
+          - viewer
+          - operator
+          - admin
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+          example: healthy
+        system:
+          type: string
+        device:
+          type: string
+          example: cpu
+        models_loaded:
+          type: object
+          properties:
+            champion_sentinelnet:
+              type: boolean
+            rollback_lstm:
+              type: boolean
+            thresholds_from_validation:
+              type: boolean
+        model_version:
+          type: string
+        auth_mode:
+          type: string
+          enum:
+          - demo
+          - legacy
+          - tenancy
+        demo_mode_warning:
+          type: string
+          nullable: true
+        tls:
+          type: boolean
+    HealthLive:
+      type: object
+      properties:
+        status:
+          type: string
+          example: alive
+    HealthReady:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - ready
+          - not_ready
+        model_version:
+          type: string
+          nullable: true
+        tls:
+          type: boolean
+        auth_mode:
+          type: string
+          enum:
+          - demo
+          - legacy
+          - tenancy
+    Principal:
+      type: object
+      properties:
+        tenant_id:
+          type: string
+        role:
+          type: string
+          enum:
+          - viewer
+          - operator
+          - admin
+        auth_mode:
+          type: string
+          enum:
+          - demo
+          - legacy
+          - tenancy
+        demo_mode:
+          type: boolean
+    TenantKey:
+      type: object
+      properties:
+        prefix:
+          type: string
+        role:
+          type: string
+        label:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        revoked:
+          type: boolean
+    Tenant:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        rate_per_minute:
+          type: integer
+        daily_forecast_quota:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        keys:
+          type: array
+          items:
+            $ref: '#/components/schemas/TenantKey'
+    TenantList:
+      type: object
+      properties:
+        tenants:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tenant'
+    CreateTenantRequest:
+      type: object
+      required:
+      - tenant_id
+      properties:
+        tenant_id:
+          type: string
+          pattern: ^[A-Za-z0-9_-]+$
+        name:
+          type: string
+          default: ''
+        rate_per_minute:
+          type: integer
+          default: 120
+        daily_forecast_quota:
+          type: integer
+          default: 100000
+    CreateKeyRequest:
+      type: object
+      required:
+      - tenant_id
+      - role
+      properties:
+        tenant_id:
+          type: string
+        role:
+          type: string
+          enum:
+          - viewer
+          - operator
+          - admin
+        label:
+          type: string
+          default: ''
+    CreateKeyResponse:
+      type: object
+      properties:
+        api_key:
+          type: string
+          description: sgk_<prefix>.<secret>; shown once
+        prefix:
+          type: string
+        tenant_id:
+          type: string
+        role:
+          type: string
+        note:
+          type: string
+    RevokeKeyRequest:
+      type: object
+      required:
+      - tenant_id
+      - prefix
+      properties:
+        tenant_id:
+          type: string
+        prefix:
+          type: string
+    RevokeKeyResponse:
+      type: object
+      properties:
+        tenant_id:
+          type: string
+        prefix:
+          type: string
+        revoked:
+          type: boolean
+    ForecastRequest:
+      type: object
+      required:
+      - sequence
+      properties:
+        sequence:
+          type: array
+          minItems: 10
+          maxItems: 10
+          description: Aggregate features, 10x24, finite numbers. Column order in api-reference.md.
+          items: &id006
+            type: array
+            minItems: 24
+            maxItems: 24
+            items:
+              type: number
+        host_features:
+          type: array
+          minItems: 10
+          maxItems: 10
+          description: Optional host features, 10x24. Omit/null for degraded aggregate-only.
+          items: *id006
+          nullable: true
+    Attribution:
+      type: object
+      properties:
+        feature:
+          type: string
+        attribution:
+          type: number
+        delta:
+          type: number
+        current_value:
+          type: number
+    Forecast:
+      type: object
+      properties:
+        model:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            members:
+              type: integer
+              description: Champion ensemble only
+            degraded:
+              type: boolean
+            degraded_reason:
+              type: string
+              nullable: true
+            latency_ms:
+              type: number
+        forecast_horizons: &id007
+          type: object
+          properties:
+            30s_ahead:
+              type: number
+            60s_ahead:
+              type: number
+            120s_ahead:
+              type: number
+            300s_ahead:
+              type: number
+        thresholds_by_horizon: *id007
+        predicted_intensity:
+          type: number
+        intensity_by_horizon: *id007
+        early_warning:
+          type: object
+          properties:
+            status:
+              type: string
+              enum:
+              - NORMAL
+              - WATCH
+              - ELEVATED
+              - CRITICAL
+            threshold:
+              type: number
+            validation_fpr_target:
+              type: number
+        mitre_attack:
+          type: object
+          additionalProperties: true
+          description: Candidate + abstention (ADR-0014); tactic/technique_id stay Unassigned/N/A, status
+            abstained.
+        top_attributions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Attribution'
+          description: Top 5 for the 30s horizon
+        attributions_by_horizon:
+          type: array
+          items:
+            type: object
+            properties:
+              horizon_seconds:
+                type: integer
+                enum:
+                - 30
+                - 60
+                - 120
+                - 300
+              features:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Attribution'
+        current_state_summary:
+          type: object
+          properties:
+            total_packets:
+              type: number
+            total_bytes:
+              type: number
+            packet_rate:
+              type: number
+    LiveForecast:
+      allOf:
+      - $ref: '#/components/schemas/Forecast'
+      - type: object
+        properties:
+          live:
+            type: object
+            properties:
+              source:
+                type: string
+                nullable: true
+              host_masks:
+                type: array
+                items:
+                  type: number
+              status:
+                $ref: '#/components/schemas/LiveStatus'
+    LiveStatus:
+      type: object
+      properties:
+        active:
+          type: boolean
+        tenant_id:
+          type: string
+        source:
+          type: string
+          nullable: true
+        started_at:
+          type: string
+          nullable: true
+        degraded:
+          type: boolean
+        degraded_reason:
+          type: string
+          nullable: true
+        counters:
+          type: object
+          additionalProperties:
+            type: integer
+        open_flows:
+          type: integer
+        pending_bins:
+          type: integer
+        window_states:
+          type: integer
+        host_stream_seen:
+          type: boolean
+        watermark_epoch:
+          type: number
+          nullable: true
+        emit_lag_s:
+          type: number
+        seen_src_evictions:
+          type: integer
+        seen_edge_evictions:
+          type: integer
+        dedup_evictions:
+          type: integer
+    LiveStartRequest:
+      type: object
+      properties:
+        source:
+          type: string
+          enum:
+          - packets
+          - flows
+          - zeek
+          - cic
+          default: packets
+        internal_cidrs:
+          type: array
+          items:
+            type: string
+          default:
+          - 172.31.0.0/16
+        host_scope_cidrs:
+          type: array
+          items:
+            type: string
+          nullable: true
+        aggregate_from_packets:
+          type: boolean
+          default: true
+    Packet:
+      type: object
+      required:
+      - ts
+      - src
+      - dst
+      properties:
+        ts:
+          type: number
+          description: Epoch seconds
+        src:
+          type: string
+        dst:
+          type: string
+        sport:
+          type: integer
+          default: 0
+        dport:
+          type: integer
+          default: 0
+        proto:
+          type: integer
+          default: 0
+        frame_len:
+          type: integer
+          default: 0
+        flags:
+          type: integer
+          default: 0
+          description: TCP flags bitmask
+        seq:
+          type: integer
+          default: 0
+        payload_len:
+          type: integer
+          nullable: true
+    Flow:
+      type: object
+      required:
+      - start_ts
+      description: FlowRecord fields; unknown keys are ignored by the server.
+      properties:
+        start_ts:
+          type: number
+          description: Epoch seconds
+        duration_us:
+          type: number
+          default: 0
+        fwd_packets:
+          type: number
+          default: 0
+        bwd_packets:
+          type: number
+          default: 0
+        fwd_bytes:
+          type: number
+          default: 0
+        bwd_bytes:
+          type: number
+          default: 0
+        byte_rate:
+          type: number
+          nullable: true
+        packet_rate:
+          type: number
+          nullable: true
+        syn_count:
+          type: number
+          default: 0
+        ack_count:
+          type: number
+          default: 0
+        rst_count:
+          type: number
+          default: 0
+        src:
+          type: string
+          nullable: true
+        dst:
+          type: string
+          nullable: true
+        sport:
+          type: integer
+          default: 0
+        dport:
+          type: integer
+          default: 0
+        proto:
+          type: integer
+          default: 0
+    LiveIngestRequest:
+      type: object
+      properties:
+        packets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Packet'
+        flows:
+          type: array
+          items:
+            $ref: '#/components/schemas/Flow'
+        flush:
+          type: boolean
+          default: false
+          description: Emit all pending bins after ingest
+      description: packets+flows combined must be <= 5000.
+    LiveReplayRequest:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+          - pcap_sample
+          - cic_day
+          default: pcap_sample
+        day:
+          type: string
+          description: cic_day only; one of Wednesday-28-02-2018, Thursday-01-03-2018, Friday-02-03-2018,
+            Thursday-15-02-2018, Thursday-22-02-2018, Friday-23-02-2018
+        max_packets:
+          type: integer
+          default: 200000
+          maximum: 2000000
+        max_flows:
+          type: integer
+          default: 200000
+          maximum: 2000000
+        flush:
+          type: boolean
+          default: true
+    LiveStopResponse:
+      type: object
+      properties:
+        stopped:
+          type: boolean
+        final:
+          $ref: '#/components/schemas/LiveStatus'
+    Integrity:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        problems:
+          type: array
+          items:
+            type: string
+    RegistryEntry:
+      type: object
+      additionalProperties: true
+      properties:
+        id:
+          type: string
+        version:
+          type: string
+        kind:
+          type: string
+        status:
+          type: string
+          enum:
+          - champion
+          - shadow
+          - candidate
+          - retired
+        artifacts:
+          type: array
+          items:
+            type: object
+            properties:
+              path:
+                type: string
+              sha256:
+                type: string
+                nullable: true
+              exists:
+                type: boolean
+        contract:
+          type: object
+          additionalProperties: true
+        thresholds_by_horizon_seconds:
+          type: object
+          additionalProperties:
+            type: number
+        metrics:
+          type: object
+          additionalProperties: true
+        caveats:
+          type: array
+          items:
+            type: string
+        provenance:
+          type: object
+          additionalProperties: true
+        integrity:
+          $ref: '#/components/schemas/Integrity'
+    RegistryEntryDetail:
+      allOf:
+      - $ref: '#/components/schemas/RegistryEntry'
+      - type: object
+        properties:
+          promotion_gate:
+            type: object
+            properties:
+              passed:
+                type: boolean
+              checks:
+                type: object
+                additionalProperties:
+                  type: boolean
+              champion_id:
+                type: string
+              candidate_id:
+                type: string
+    RegistryList:
+      type: object
+      properties:
+        champion_id:
+          type: string
+        previous_champion_id:
+          type: string
+          nullable: true
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/RegistryEntry'
+    PromoteRequest:
+      type: object
+      required:
+      - model_id
+      properties:
+        model_id:
+          type: string
+        reason:
+          type: string
+          default: ''
+    RollbackRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          default: ''
+    PromoteResponse:
+      type: object
+      properties:
+        champion_id:
+          type: string
+        previous_id:
+          type: string
+        gate:
+          type: object
+          additionalProperties: true
+    RollbackResponse:
+      type: object
+      properties:
+        champion_id:
+          type: string
+        previous_id:
+          type: string
+    RegisterRequest:
+      type: object
+      required:
+      - id
+      - version
+      - kind
+      - contract
+      - metrics
+      additionalProperties: true
+      properties:
+        id:
+          type: string
+        version:
+          type: string
+        kind:
+          type: string
+        status:
+          type: string
+          enum:
+          - shadow
+          - candidate
+          - retired
+          default: candidate
+          description: champion is rejected (409)
+        contract:
+          type: object
+          additionalProperties: true
+        metrics:
+          type: object
+          additionalProperties: true
+        artifacts:
+          type: array
+          items:
+            type: object
+            properties:
+              path:
+                type: string
+              sha256:
+                type: string
+        caveats:
+          type: array
+          items:
+            type: string
+        provenance:
+          type: object
+          additionalProperties: true
+    ShadowStatus:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        model_id:
+          type: string
+          nullable: true
+        sample_rate:
+          type: number
+        load_error:
+          type: string
+          nullable: true
+        counters:
+          type: object
+          properties:
+            scored:
+              type: integer
+            sampled_out:
+              type: integer
+            errors:
+              type: integer
+            alert_agree:
+              type: integer
+            alert_disagree:
+              type: integer
+        mean_abs_risk_delta_30s:
+          type: number
+          nullable: true
+        recent:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+          description: Last <=10 comparison records
+    ShadowConfigRequest:
+      type: object
+      properties:
+        model_id:
+          type: string
+          nullable: true
+          description: Null/omitted disables shadow scoring
+        sample_rate:
+          type: number
+          default: 1.0
+          minimum: 0
+          maximum: 1
+          description: Clamped to 0..1 server-side
+    ReplayResponse:
+      type: object
+      properties:
+        day:
+          type: string
+        start:
+          type: integer
+        count:
+          type: integer
+        sequences:
+          type: array
+          items:
+            type: array
+            minItems: 10
+            maxItems: 10
+            description: 10 consecutive 30s states, oldest first
+            items: *id006
+        truth_attack_30s:
+          type: array
+          items:
+            type: integer
+            enum:
+            - 0
+            - 1
+        timestamps:
+          type: array
+          items:
+            type: string
+    ReplayError:
+      type: object
+      properties:
+        error:
+          type: string
+        days:
+          type: array
+          items:
+            type: string
+    MetricsBundle:
+      type: object
+      additionalProperties: true
+      description: metrics (required file) plus champion and each report file present; keys listed in
+        api-reference.md.
+      properties:
+        metrics:
+          type: object
+          additionalProperties: true
+        champion:
+          type: object
+          additionalProperties: true
+    OpsMetrics:
+      type: object
+      additionalProperties: true
+      properties:
+        uptime_s:
+          type: number
+        model_version:
+          type: string
+          nullable: true
+        requests_total:
+          type: integer
+        requests_by_endpoint_status:
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                type: string
+              endpoint:
+                type: string
+              status:
+                type: integer
+              count:
+                type: integer
+        requests_by_tenant:
+          type: object
+          additionalProperties:
+            type: integer
+        errors_5xx:
+          type: integer
+        client_errors_4xx:
+          type: integer
+        latency_by_endpoint:
+          type: object
+          additionalProperties: true
+        forecasts:
+          type: integer
+        forecast_alerts:
+          type: integer
+        forecast_degraded:
+          type: integer
+        risk_30s_buckets:
+          type: object
+          additionalProperties:
+            type: integer
+        signals:
+          type: object
+          additionalProperties: true
+        active_alert_rules:
+          type: array
+          items:
+            type: string
+        shadow:
+          type: object
+          nullable: true
+          additionalProperties: true
+        live_sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/LiveStatus'
