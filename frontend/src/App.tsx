@@ -21,6 +21,7 @@ const HORIZONS = [30, 60, 120, 300] as const;
 
 interface Attribution { feature: string; attribution: number; delta: number; current_value: number }
 interface ForecastResponse {
+  model?: { name: string; version: string; members?: number; degraded: boolean; degraded_reason?: string | null; latency_ms?: number };
   forecast_horizons: Record<string, number>;
   thresholds_by_horizon: Record<string, number>;
   predicted_intensity: number;
@@ -203,7 +204,7 @@ export default function App() {
         </div>
         <div className="ml-auto flex items-center gap-3 text-[12px]">
           <span className="chip" title="Production runs one champion model; challengers stay in shadow until they beat it on the locked protocol (ADR-0011).">
-            Champion: LSTM · 5/2/3
+            Champion: SentinelNet ens5 · 5/2/3
           </span>
           <span title={health === null ? 'Checking API…' : health.ok ? `API healthy${health.device ? ` · ${health.device}` : ''}` : 'API unreachable'}>
             <span style={{ color: health?.ok ? 'var(--healthy)' : 'var(--critical)' }}>●</span>{' '}
@@ -282,7 +283,7 @@ function ForecastView(props: {
         <h2 className="font-extrabold text-[15px] mb-1">Forecast from a 10 × 24 state window</h2>
         <p className="text-earth-muted mb-3">
           Ten consecutive 30-second network states, 24 aggregate features each — the same
-          contract the champion LSTM was trained on. Risk values below come from
+          contract the champion SentinelNet was trained on (aggregate-only requests run degraded: host stream imputed). Risk values below come from
           <span className="num"> POST /forecast</span> at runtime; nothing is precomputed in this page.
         </p>
         {props.source === 'recorded' ? (
@@ -363,6 +364,12 @@ function ForecastView(props: {
                 <span className="text-earth-muted text-[12px]">
                   thresholds chosen on validation under a {pct(result.early_warning.validation_fpr_target, 0)} FPR cap
                 </span>
+                {result.model && (
+                  <span className="chip" style={result.model.degraded ? { color: 'var(--risk)', borderColor: 'var(--risk)' } : { color: 'var(--healthy)' }}
+                    title={result.model.degraded_reason ?? 'Full aggregate + host stream'}>
+                    {result.model.name} {result.model.version}{result.model.degraded ? ' · DEGRADED (no host stream)' : ' · full stream'}
+                  </span>
+                )}
               </div>
               <div className="flex flex-col gap-3">
                 {HORIZONS.map((h) => {
@@ -371,7 +378,7 @@ function ForecastView(props: {
                   const inten = result.intensity_by_horizon[`${h}s_ahead`];
                   const over = risk >= thr;
                   return (
-                    <div key={h} title={`Champion LSTM · horizon ${h}s · threshold ${num(thr)} · source: ${props.seqLabel}`}>
+                    <div key={h} title={`Champion SentinelNet · horizon ${h}s · threshold ${num(thr)} · source: ${props.seqLabel}`}>
                       <div className="flex justify-between text-[12px] mb-1">
                         <span className="font-bold">{h}s ahead</span>
                         <span className="num">
@@ -521,7 +528,7 @@ function HostsView() {
       </h2>
       <p className="mt-3 leading-relaxed">
         The host/IP graph with attack progression ships only if the temporal GNN beats the
-        champion LSTM on the locked evaluation protocol, or earns a defined complementary
+        champion SentinelNet on the locked evaluation protocol, or earns a defined complementary
         role such as per-host risk (ADR-0011). The current aggregate state representation
         deliberately carries no IP or host identity, so there is no honest graph to draw yet.
       </p>
@@ -585,6 +592,12 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
   metrics: Metrics | null; extras: Record<string, unknown> | null;
   error: string; loading: boolean; retry: () => void;
 }) {
+  const champion = extras?.champion as {
+    version: string; metrics_test: { mean_test_f1: number; mean_test_roc_auc: number;
+      quiet_day_h1_f1_mean: number; mean_test_ece: number;
+      alert_episodes_test_h1: number; onsets: { caught_at_or_before: number; total: number } };
+    caveats: string[];
+  } | undefined;
   const calib = extras?.calibration_leadtime as {
     horizons: Record<string, { test_raw: { ece_10bin: number; brier: number } }>;
     lead_time: { test_onsets: number; onsets_with_alert_at_or_before: number;
@@ -631,7 +644,7 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
   return (
     <div className="flex flex-col gap-4 max-w-[1080px]">
       <section className="panel p-4">
-        <h2 className="font-extrabold text-[15px] mb-1">Evaluation — champion LSTM, locked protocol</h2>
+        <h2 className="font-extrabold text-[15px] mb-1">Evaluation — champion SentinelNet, locked protocol</h2>
         <p className="text-earth-muted mb-3">
           CSE-CIC-IDS2018, all 10 days, chronological 5/2/3 split (train 14/15/16/20/21 Feb,
           validation 22/23 Feb, test 28 Feb + 1/2 Mar). Thresholds chosen on validation under
@@ -676,6 +689,25 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
           </table>
         )}
       </section>
+
+      {champion && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">Champion row — SentinelNet {champion.version} (ADR-0031)</h3>
+          <table>
+            <thead><tr><th>Model</th><th>Test F1</th><th>ROC</th><th>Quiet h1</th><th>ECE</th><th>Episodes</th><th>Onsets</th></tr></thead>
+            <tbody><tr>
+              <td><b>SentinelNet ens5 −onset-weight</b></td>
+              <td className="num">{num(champion.metrics_test.mean_test_f1)}</td>
+              <td className="num">{num(champion.metrics_test.mean_test_roc_auc)}</td>
+              <td className="num">{num(champion.metrics_test.quiet_day_h1_f1_mean)}</td>
+              <td className="num">{num(champion.metrics_test.mean_test_ece)}</td>
+              <td className="num">{champion.metrics_test.alert_episodes_test_h1}</td>
+              <td className="num">{champion.metrics_test.onsets.caught_at_or_before}/{champion.metrics_test.onsets.total}</td>
+            </tr></tbody>
+          </table>
+          <p className="text-earth-muted mt-2 text-[12px]">{champion.caveats.join(' · ')}</p>
+        </section>
+      )}
 
       <section className="panel p-4">
         <h3 className="font-extrabold mb-1">Per-day F1 (test split)</h3>
@@ -893,14 +925,15 @@ function ModelsView({ metrics, result, error }: {
     <div className="flex flex-col gap-4 max-w-[980px]">
       <section className="panel p-4">
         <h2 className="font-extrabold text-[15px] flex items-center gap-2">
-          Champion — multi-horizon LSTM
+          Champion — SentinelNet ensemble (ADR-0031)
           <span className="chip" style={{ color: 'var(--healthy)' }}>production</span>
         </h2>
         <p className="text-earth-muted mt-2 leading-relaxed">
-          2-layer LSTM (hidden 64) over 10 × 24 aggregate states; separate risk and intensity
-          heads for 30/60/120/300s. Trained on the chronological 5/2/3 split of all 10
-          CSE-CIC-IDS2018 days; thresholds selected on validation under a 5% FPR cap;
-          gradient-times-input attributions.
+          Dual-stream delta-attention GRU ensemble (5 seeds, −onset-weight) over 10 × 30s
+          aggregate + host features; separate risk and intensity heads for 30/60/120/300s.
+          Test F1 0.707, quiet-day 0.213, onsets 0/5 — sustained-risk forecasting, not
+          early warning. Aggregate-only requests run degraded (host stream imputed, labelled).
+          Rollback: SENTINEL_MODEL=lstm serves the retained LSTM-10.
         </p>
         {thresholds.length ? (
           <p className="mt-3 text-[12px]">
@@ -922,7 +955,7 @@ function ModelsView({ metrics, result, error }: {
           <thead><tr><th>Model</th><th>Status</th><th>Promotion gate</th></tr></thead>
           <tbody>
             {[
-              ['GRU / RNN variants', 'research · beats LSTM on corrected ordering, promotion pending owner (ADR-0019)'],
+              ['GRU / LSTM / TCN / classical', 'benchmarked · decision matrix in Evaluation (ADR-0021/0022)'],
               ['Host-graph temporal GNN', 'research · subset benchmark done, gate not passed (ADR-0018)'],
               ['Latent world model', 'research'],
               ['Classical baselines (logistic regression etc.)', 'benchmarked in research layer'],
