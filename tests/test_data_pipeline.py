@@ -9,6 +9,7 @@ from src.pipeline.data_pipeline import (
     aggregate_network_states,
     build_temporal_sequences,
     clean_flows,
+    correct_cic_12h_timestamps,
     engineer_flow_features,
     load_config,
     validate_config,
@@ -74,6 +75,23 @@ class TestCanonicalPipeline(unittest.TestCase):
         self.assertEqual(len(cleaned), 2)
         self.assertEqual(stats.invalid_timestamp_rows, 1)
         self.assertEqual(cleaned["is_attack"].tolist(), [0, 1])
+
+    def test_12h_timestamp_correction(self):
+        # ADR-0019: recorded 01:00-07:59 is really 13:00-19:59 AST;
+        # 08:00-12:59 unchanged; NaT preserved; afternoon sorts after morning.
+        parsed = pd.Series(pd.to_datetime([
+            "2018-02-14 01:00:00", "2018-02-14 05:30:00",
+            "2018-02-14 07:59:30", "2018-02-14 08:00:00",
+            "2018-02-14 12:59:30", None]))
+        fixed = correct_cic_12h_timestamps(parsed)
+        self.assertEqual([str(v) for v in fixed[:5]], [
+            "2018-02-14 13:00:00", "2018-02-14 17:30:00",
+            "2018-02-14 19:59:30", "2018-02-14 08:00:00",
+            "2018-02-14 12:59:30"])
+        self.assertTrue(pd.isna(fixed.iloc[5]))
+        ordered = fixed.dropna().sort_values()
+        self.assertEqual(ordered.iloc[0].hour, 8)
+        self.assertEqual(ordered.iloc[-1].hour, 19)
 
     def test_state_aggregation_and_empty_bins(self):
         raw = pd.DataFrame({

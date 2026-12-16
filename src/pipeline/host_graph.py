@@ -128,13 +128,13 @@ def collect_day(day_dir: Path) -> list[tuple]:
 def state_index(ts: float, grid_start_tod: float) -> int:
     """Map PCAP epoch ts to state-grid index.
 
-    Processed-CSV timestamps are AST (UTC-4) on a 12-hour clock: afternoon
-    flows are recorded as 01:00-05:00. Verified by profile correlation
-    0.93-0.94 on 14/15 Feb (ADR-0017).
+    PCAP epoch -> AST (UTC-4) time-of-day, matched directly against the
+    corrected state grid (08:00-19:59 AST). The processed CSVs record
+    afternoon on a 12-hour clock; the pipeline corrects 01:00-07:59 to
+    13:00-19:59 (ADR-0019), so no wrap is applied here any more.
     """
     ast_tod = (ts - 4 * 3600) % 86400
-    naive_tod = ((ast_tod - 3600) % 43200) + 3600
-    return int((naive_tod - grid_start_tod) // 30)
+    return int((ast_tod - grid_start_tod) // 30)
 
 
 def alignment_correlation(counts, states) -> float:

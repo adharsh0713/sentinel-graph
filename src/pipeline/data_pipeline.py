@@ -164,6 +164,21 @@ def _normalize_column_name(name: Any) -> str:
     return " ".join(str(name).replace("\ufeff", "").strip().lower().split())
 
 
+def correct_cic_12h_timestamps(parsed: pd.Series) -> pd.Series:
+    """Correct CIC-IDS2018 processed-CSV 12-hour-clock timestamps (ADR-0019).
+
+    Evidence: every raw day file contains only hours 01-12, never 13-23;
+    capture ran ~08:00-19:59 AST, so recorded 01:00-07:59 is actually
+    13:00-19:59 (afternoon/evening) and 08:00-12:59 is morning/noon.
+    PCAP epoch alignment with this mapping correlates 0.93-0.97/day
+    (ADR-0017). Hours 01-07 shift +12h; 08-12 unchanged; NaT preserved.
+    """
+    corrected = parsed.copy()
+    mask = corrected.dt.hour.between(1, 7)
+    corrected.loc[mask] = corrected.loc[mask] + pd.Timedelta(hours=12)
+    return corrected
+
+
 def clean_flows(
     raw: pd.DataFrame,
     source_file: str = "<memory>",
@@ -171,6 +186,7 @@ def clean_flows(
     day_first: bool = True,
     year_min: int = 2018,
     year_max: int = 2019,
+    correct_12h: bool = True,
 ) -> tuple[pd.DataFrame, CleaningStats]:
     """Normalize CIC flow records without fitting or applying global imputation."""
     if raw.empty:
@@ -203,6 +219,8 @@ def clean_flows(
         errors="coerce",
         dayfirst=day_first,
     )
+    if correct_12h:
+        parsed_timestamp = correct_cic_12h_timestamps(parsed_timestamp)
     invalid_timestamp_mask = parsed_timestamp.isna()
     invalid_timestamps = int(invalid_timestamp_mask.sum())
     frame["timestamp"] = parsed_timestamp
@@ -447,6 +465,7 @@ def build_day_states_chunked(raw_path: Path, dataset: dict[str, Any], chunksize:
             day_first=bool(dataset.get("timestamp_day_first", True)),
             year_min=int(dataset.get("timestamp_year_min", 2018)),
             year_max=int(dataset.get("timestamp_year_max", 2019)),
+            correct_12h=bool(dataset.get("timestamp_12h_correction", True)),
         )
         for key in totals:
             totals[key] += int(getattr(stats, key))
@@ -660,6 +679,7 @@ def _build_audit_markdown(
 5. Missing values in populated flow windows are preserved for training-only imputation.
 6. Empty bins between the first and last observed flow timestamps are encoded as zero-traffic states.
 7. Imputers and scalers are fitted only on the training split by the benchmark runner.
+8. Recorded 01:00-07:59 timestamps are corrected to 13:00-19:59 (12-hour clock, ADR-0019).
 
 ## Interpretation caveat
 

@@ -24,6 +24,7 @@ from torch.utils.data import DataLoader, TensorDataset
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.pipeline.data_pipeline import correct_cic_12h_timestamps  # noqa: E402
 from src.pipeline.mitre import FAMILIES, MITRE_MAP, family_for_label  # noqa: E402
 
 DAYS = {
@@ -37,7 +38,7 @@ FAM_IDX = {f: i for i, f in enumerate(FAMILIES)}
 
 def family_counts_for_day(day: str) -> dict[int, Counter]:
     """bin epoch-second -> Counter of family flow counts."""
-    cache = ROOT / "data/family_labels" / f"{day}.json"
+    cache = ROOT / "data/family_labels" / f"{day}.corrected12h.json"  # ADR-0019: old cache used scrambled bins
     if cache.exists():
         return {int(k): Counter(v) for k, v in json.loads(cache.read_text()).items()}
     raw = ROOT / "data/raw/CIC-IDS2018" / f"{day}_TrafficForML_CICFlowMeter.csv"
@@ -45,8 +46,9 @@ def family_counts_for_day(day: str) -> dict[int, Counter]:
     unknown: Counter = Counter()
     for chunk in pd.read_csv(raw, usecols=["Timestamp", "Label"], chunksize=500_000,
                              low_memory=False, encoding="utf-8-sig"):
-        ts = pd.to_datetime(chunk["Timestamp"].astype("string").str.strip(),
-                            errors="coerce", dayfirst=True)
+        ts = correct_cic_12h_timestamps(pd.to_datetime(
+            chunk["Timestamp"].astype("string").str.strip(),
+            errors="coerce", dayfirst=True))
         ok = ts.notna()
         chunk, ts = chunk[ok], ts[ok]
         bin_s = (ts.astype("int64") // 10**9 // 30 * 30).to_numpy()

@@ -6,10 +6,18 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.pipeline.host_graph import NODE_FEATURES, build_day  # noqa: E402
+from src.pipeline.host_graph import NODE_FEATURES, build_day, state_index  # noqa: E402
 
 
 class TestHostGraph(unittest.TestCase):
+    def test_state_index_corrected_grid(self):
+        # Grid starts 08:00 AST. Epoch for 2018-02-14 13:00 AST = 17:00 UTC.
+        import calendar
+        epoch_13ast = calendar.timegm((2018, 2, 14, 17, 0, 0, 0, 0, 0))
+        epoch_08ast = calendar.timegm((2018, 2, 14, 12, 0, 0, 0, 0, 0))
+        self.assertEqual(state_index(epoch_08ast, 8 * 3600), 0)
+        self.assertEqual(state_index(epoch_13ast, 8 * 3600), 600)
+
     def test_build_day_on_sample(self):
         root = Path(__file__).resolve().parents[1]
         sample = root / "data/pcap_sample"

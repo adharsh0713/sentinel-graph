@@ -23,6 +23,9 @@ dataset:
     - Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv
     - Friday-02-03-2018_TrafficForML_CICFlowMeter.csv
   timestamp_day_first: true
+  # Processed CSVs use a 12-hour clock: 01:00-07:59 is really 13:00-19:59
+  # AST (ADR-0019). Correction is mandatory for chronological ordering.
+  timestamp_12h_correction: true
   timestamp_year_min: 2018
   timestamp_year_max: 2019
   window_seconds: 30
