@@ -540,13 +540,12 @@ Verified excerpt after the example traffic (trimmed):
  "active_alert_rules": ["error_rate_5xx>5%"]}
 ```
 
-**Known quirk:** console/static responses (`/`, `/dashboard`, `/app/`,
-assets) are recorded with status `500` in ops metrics — the handler
-only sets the recorded status on the JSON path. In the run above all
-4 `errors_5xx` were the 4 static requests, which also tripped the
-`error_rate_5xx>5%` rule. Discount static endpoints when reading
-`errors_5xx`/`signals.error_rate_5xx`. Public endpoints count under
-tenant `anon` even in demo mode.
+Status recording covers every response path (JSON, redirects, SPA,
+static assets, errors) via a `send_response` override; earlier builds
+recorded console/static hits as `500`, which could trip the
+`error_rate_5xx>5%` rule — fixed with a regression test. The excerpt
+above predates the fix (its 4 `errors_5xx` were static requests).
+Public endpoints count under tenant `anon` even in demo mode.
 
 ## OpenAPI spec
 

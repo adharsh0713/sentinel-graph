@@ -20,8 +20,9 @@ python src/api/server.py 8080
 - No dataset download needed. With no tenants/token configured the console
   is in explicitly labelled local demo mode (localhost only).
 - Confirm the champion chip reads SentinelNet `sentinelnet-ens5-v1`.
-- Rehearse once and record the actual champion outputs for the four samples
-  (see caveat); present those, not the manifest numbers, as live output.
+- Actual champion outputs for the four samples were recorded 2026-12-16
+  (table below, manifest `champion_*` fields); present those as the
+  expected live output.
 
 ## Expected-output caveat (read this)
 
@@ -34,12 +35,11 @@ degraded mode** (host stream imputed). Therefore:
 
 - The manifest's TP/TN/FP/FN labels are provenance: they tell you the true
   held-out label and how the selecting model classified each sequence.
-- They are **not** a promise of what the champion will output live.
-  Before any external demo, run all four samples through the champion,
-  record the actual risks/alerts, and update this walkthrough (release
-  checklist item). If a sample's live classification differs from its
-  manifest label, say so and use it to explain degraded mode and threshold
-  policy — do not quietly swap samples.
+- Champion outputs recorded 2026-12-16 (degraded mode) are in the table
+  below. One sample's live classification differs from its manifest
+  label: the selecting model's FP scores TN under the champion. Say so
+  and use it to explain degraded mode and threshold policy — do not
+  quietly swap samples.
 
 ## The four samples (manifest record)
 
@@ -47,12 +47,15 @@ Selection basis: held-out test set, chosen by true 30 s target and the
 selecting model's validation 30 s threshold. Each CSV is 10 states × 24
 aggregate features.
 
-| Sample | Source day (test) | True label (all horizons) | Manifest risk 30/60/120/300 s | Manifest class @30 s |
+| Sample | Source day (test) | True label | Manifest risk 30/60/120/300 s (class) | Champion risk 30/60/120/300 s (class, degraded) |
 |---|---|---|---|---|
-| `dashboard_benign_true_negative.csv` | Thu 1 Mar 2018, seq 1115 | benign | 0.214 / 0.192 / 0.188 / 0.247 | TN |
-| `dashboard_attack_true_positive.csv` | Fri 2 Mar 2018, seq 245 | attack | 0.652 / 0.742 / 0.668 / 0.713 | TP |
-| `dashboard_attack_false_negative.csv` | Thu 1 Mar 2018, seq 717 | attack | 0.242 / 0.246 / 0.234 / 0.300 | FN |
-| `dashboard_benign_false_positive.csv` | Wed 28 Feb 2018, seq 891 | benign | 0.649 / 0.721 / 0.657 / 0.703 | FP |
+| `dashboard_benign_true_negative.csv` | Thu 1 Mar 2018, seq 1115 | benign | 0.214 / 0.192 / 0.188 / 0.247 (TN) | 0.058 / 0.043 / 0.065 / 0.125 (TN, NORMAL) |
+| `dashboard_attack_true_positive.csv` | Fri 2 Mar 2018, seq 245 | attack | 0.652 / 0.742 / 0.668 / 0.713 (TP) | 0.837 / 0.845 / 0.837 / 0.815 (TP, ELEVATED) |
+| `dashboard_attack_false_negative.csv` | Thu 1 Mar 2018, seq 717 | attack | 0.242 / 0.246 / 0.234 / 0.300 (FN) | 0.067 / 0.053 / 0.070 / 0.117 (FN, NORMAL) |
+| `dashboard_benign_false_positive.csv` | Wed 28 Feb 2018, seq 891 | benign | 0.649 / 0.721 / 0.657 / 0.703 (FP) | 0.148 / 0.134 / 0.163 / 0.224 (TN, NORMAL) |
+
+Champion thresholds 0.388/0.403/0.433/0.452; MITRE Unassigned on all
+four. Recorded 2026-12-16 via ChampionEngine aggregate-only predict.
 
 True intensity is 0 for the benign samples; for the attack samples it is
 0.42/0.20/0.41/0.41 (TP) and 0.64/0.74/0.82/0.70 (FN) across horizons —
@@ -94,8 +97,10 @@ the attack began.
   attacks: per-day h1 F1 0.232 (28 Feb) and 0.195 (1 Mar) vs 0.966 on the
   loud day; host-stream coverage is part of the story, which is why live
   deployment needs both streams and why degraded mode is labelled.
-- False positive (`dashboard_benign_false_positive.csv`, 28 Feb): benign
-  traffic scored high. Explain the alert-budget policy: thresholds cap
+- False positive case (`dashboard_benign_false_positive.csv`, 28 Feb):
+  benign traffic the selecting model scored high (0.649); the champion
+  scores it 0.148, below threshold — say so plainly, then explain the
+  alert-budget policy: thresholds cap
   validation FPR at 5%; realised test FPR was 1.1% mean, with 16 alert
   episodes of which 4 were false. On an unlike network, zero-shot FPR blew
   up to 27% (CIC-IDS2017, ADR-0029) — which is why a pilot starts in shadow
@@ -134,6 +139,6 @@ go-live target/domain/tenants are owner decisions.
 
 ## After the demo
 
-- Record actual champion outputs for the four samples and any discrepancy
-  vs the manifest labels; update this file before the next external demo.
+- Re-record champion outputs if the champion changes; note any
+  discrepancy vs the manifest labels in this file.
 - Log questions you could not answer as issues; do not improvise claims.

@@ -40,7 +40,22 @@
         "120s": 0.0,
         "300s": 0.0
       },
-      "classification_at_30s": "TN"
+      "classification_at_30s": "TN",
+      "champion_predicted_risk_by_horizon": {
+        "30s": 0.05763523653149605,
+        "60s": 0.04349960759282112,
+        "120s": 0.06510746479034424,
+        "300s": 0.12477754056453705
+      },
+      "champion_predicted_intensity_by_horizon": {
+        "30s": 0.012459637597203255,
+        "60s": 0.019142523407936096,
+        "120s": 0.0057860929518938065,
+        "300s": 0.009599287994205952
+      },
+      "champion_alert_status": "NORMAL",
+      "champion_classification_at_30s": "TN",
+      "champion_mitre_tactic": "Unassigned"
     },
     "dashboard_attack_true_positive.csv": {
       "source_day": "Friday-02-03-2018",
@@ -75,7 +90,22 @@
         "120s": 0.41436463594436646,
         "300s": 0.40544217824935913
       },
-      "classification_at_30s": "TP"
+      "classification_at_30s": "TP",
+      "champion_predicted_risk_by_horizon": {
+        "30s": 0.8367164731025696,
+        "60s": 0.8449935913085938,
+        "120s": 0.8374764323234558,
+        "300s": 0.8153729438781738
+      },
+      "champion_predicted_intensity_by_horizon": {
+        "30s": 0.22058264911174774,
+        "60s": 0.20066995918750763,
+        "120s": 0.23012129962444305,
+        "300s": 0.19665971398353577
+      },
+      "champion_alert_status": "ELEVATED",
+      "champion_classification_at_30s": "TP",
+      "champion_mitre_tactic": "Unassigned"
     },
     "dashboard_attack_false_negative.csv": {
       "source_day": "Thursday-01-03-2018",
@@ -110,7 +140,22 @@
         "120s": 0.8212927579879761,
         "300s": 0.698060929775238
       },
-      "classification_at_30s": "FN"
+      "classification_at_30s": "FN",
+      "champion_predicted_risk_by_horizon": {
+        "30s": 0.06725610792636871,
+        "60s": 0.05256310850381851,
+        "120s": 0.07001806050539017,
+        "300s": 0.11664152145385742
+      },
+      "champion_predicted_intensity_by_horizon": {
+        "30s": 0.0056589944288134575,
+        "60s": 0.006765930913388729,
+        "120s": 0.003356541972607374,
+        "300s": 0.0059689623303711414
+      },
+      "champion_alert_status": "NORMAL",
+      "champion_classification_at_30s": "FN",
+      "champion_mitre_tactic": "Unassigned"
     },
     "dashboard_benign_false_positive.csv": {
       "source_day": "Wednesday-28-02-2018",
@@ -145,7 +190,34 @@
         "120s": 0.0,
         "300s": 0.0
       },
-      "classification_at_30s": "FP"
+      "classification_at_30s": "FP",
+      "champion_predicted_risk_by_horizon": {
+        "30s": 0.1481163203716278,
+        "60s": 0.13367612659931183,
+        "120s": 0.1630086451768875,
+        "300s": 0.22399039566516876
+      },
+      "champion_predicted_intensity_by_horizon": {
+        "30s": 0.010652550496160984,
+        "60s": 0.010565919801592827,
+        "120s": 0.007222217973321676,
+        "300s": 0.009593809954822063
+      },
+      "champion_alert_status": "NORMAL",
+      "champion_classification_at_30s": "TN",
+      "champion_mitre_tactic": "Unassigned"
+    }
+  },
+  "champion_outputs_recorded": "2026-12-16",
+  "champion": {
+    "name": "SentinelNet",
+    "version": "sentinelnet-ens5-v1",
+    "mode": "degraded aggregate-only (host stream train-mean imputed, mask 0)",
+    "thresholds_by_horizon": {
+      "30s": 0.3877556324005127,
+      "60s": 0.4030405580997467,
+      "120s": 0.43342962861061096,
+      "300s": 0.4524751603603363
     }
   }
 }

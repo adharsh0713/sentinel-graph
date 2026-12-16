@@ -1,7 +1,11 @@
 import os
 import sys
 import tempfile
+import threading
 import unittest
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 
@@ -35,6 +39,46 @@ class TestOpsMetrics(unittest.TestCase):
         self.assertEqual(
             snap["latency_by_endpoint"]["/forecast"]["buckets_ms"]["250"],
             30)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+class TestOpsStatusRecording(unittest.TestCase):
+    """Regression: non-JSON paths (redirect/SPA/assets) were recorded
+    as the 500 default in /ops/metrics and could trip the 5xx alert."""
+
+    def test_static_and_redirect_statuses_recorded(self):
+        import src.api.server as server
+        server.OPS = OpsMetrics()
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0),
+                                    server.SentinelRequestHandler)
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+        opener = urllib.request.build_opener(_NoRedirect)
+        try:
+            for path in ("/", "/app/", "/health/live",
+                         "/assets/definitely-missing.js"):
+                try:
+                    with opener.open(base + path, timeout=10) as res:
+                        res.read()
+                except urllib.error.HTTPError as exc:
+                    exc.read()
+            snap = server.OPS.snapshot(model_version="test")
+        finally:
+            httpd.shutdown()
+        recorded = {(r["endpoint"], r["status"])
+                    for r in snap["requests_by_endpoint_status"]}
+        self.assertIn(("/", 302), recorded)
+        self.assertIn(("/health/live", 200), recorded)
+        self.assertIn(("/assets/{file}", 404), recorded)
+        # /app/ is 200 with a frontend build, 404 JSON without; either
+        # way it must not be recorded as 500.
+        self.assertTrue({("/app/", 200), ("/app/", 404)} & recorded)
+        self.assertEqual(snap["errors_5xx"], 0)
 
 
 class TestStartupValidation(unittest.TestCase):

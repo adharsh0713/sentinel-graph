@@ -78,9 +78,10 @@ python src/api/server.py 8080
 ```
 
 Demo samples are in `samples/` (true/false positive/negative, with
-manifest). Manifest labels are ground truth from the selecting model;
-aggregate-only samples run degraded under the champion, so record
-actual champion outputs before external demos (docs/demo-walkthrough.md).
+manifest). Aggregate-only samples run degraded under the champion;
+actual champion outputs recorded 2026-12-16 are in the manifest and
+docs/demo-walkthrough.md (the selecting model's FP sample scores TN
+under the champion).
 
 ## Retrain from scratch
 

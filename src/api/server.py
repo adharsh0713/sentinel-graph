@@ -108,6 +108,14 @@ def _audit_forecast(seq, forecast, tenant_id="demo") -> None:
 
 
 class SentinelRequestHandler(BaseHTTPRequestHandler):
+    def send_response(self, code, message=None):
+        # Record every response path (JSON, redirect, SPA, static
+        # assets, send_error) for /ops/metrics; previously only the
+        # JSON path set _response_status, so console/static hits were
+        # recorded as the 500 default and could trip the 5xx alert.
+        self._response_status = code
+        super().send_response(code, message)
+
     def _principal(self):
         if not hasattr(self, "_principal_cache"):
             self._principal_cache = TENANTS.authenticate(
