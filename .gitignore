@@ -113,3 +113,6 @@ data/programme_cache/
 data/tenants.json
 data/tls/
 *.pem
+.env
+backups/
+!deploy/.env.example

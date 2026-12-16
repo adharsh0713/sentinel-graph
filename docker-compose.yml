@@ -1,17 +1,46 @@
+# Local/staging compose. Production go-live needs owner target + domain
+# (docs/deployment.md). Copy deploy/.env.example to .env first.
 services:
-  sentinel-graph:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: sentinel-graph-app
+  app:
+    build: .
     restart: unless-stopped
-    ports:
-      - "8080:8080"
+    env_file: .env
     environment:
-      - PORT=8080
+      SENTINEL_ENV: ${SENTINEL_ENV:-production}
+      SENTINEL_BEHIND_TLS_PROXY: ${SENTINEL_BEHIND_TLS_PROXY:-1}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - sentinel-data:/app/data
+      - sentinel-logs:/app/logs
+      - sentinel-models:/app/models
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/live"]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 10s
+      start_period: 20s
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["tls"]
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  sentinel-data:
+  sentinel-logs:
+  sentinel-models:
+  caddy-data:
+  caddy-config:

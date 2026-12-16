@@ -1,0 +1,22 @@
+[Unit]
+Description=SentinelGraph forecasting API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sentinelgraph
+Group=sentinelgraph
+WorkingDirectory=/opt/sentinelgraph
+EnvironmentFile=/etc/sentinelgraph/sentinelgraph.env
+ExecStart=/opt/sentinelgraph/.venv/bin/python -m src.api.server 8080
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinelgraph/data /opt/sentinelgraph/logs /opt/sentinelgraph/models
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
