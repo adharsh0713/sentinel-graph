@@ -35,7 +35,7 @@ Suricata EVE (viable later as another flow adapter, not needed now).
 - A flow belongs to the bin containing its **start** timestamp, matching
   offline aggregation. A state is emitted when the watermark
   (max observed ts − allowed lateness, default 5s) passes bin end plus the
-  flow grace period (default 120s, the flow idle/active timeout bound), or
+  flow grace period (default 180s, the flow idle/active timeout bound), or
   on explicit flush. Live forecasts therefore lag real time by
   lateness + grace; that lag is reported in session status, never hidden.
 - Late packets/flows for already-emitted bins are counted
@@ -72,6 +72,62 @@ builder vs the offline pipeline artifacts (states parquet + host feature
    builder bug (fix), semantic gap (document + bound), or coverage gap
    (document; closes with full-coverage capture, ADR-0030).
 
-## Results
+## Results (2026-12-16, reports/live_parity.json)
 
-(Appended after evaluation; criteria above unchanged.)
+Replay day Thursday-15-02-2018, 1,144 offline states, champion risk on
+114 rolling windows. Verdicts against the predeclared criteria:
+
+- **Flow-record path: risk PASS, exactness marginal FAIL.** All 24
+  features r >= 0.99998; 22/24 exactly equal. byte/packet-rate means
+  differ by rel. MAE 0.22-0.23% (criterion 0.1%): the offline chunked
+  merge weights chunk means by total flow count while chunk means skip
+  NaN (inf) rates, a small offline approximation. Live computes the
+  mathematically exact finite mean. Risk |delta| median 0.00010,
+  p95 0.00036. Classified: offline semantic gap, not a builder bug;
+  fixing the offline merge would change training artifacts and needs
+  its own retrain decision.
+- **Packet path, host features: exact except coverage_ratio.**
+  23/24 features r = 1.000 (builder replicates offline semantics).
+  coverage_ratio r = 0.147 because its denominator is the aggregate
+  total_packets_sum: subset-packet aggregate (~11% of full traffic)
+  vs full flow-CSV denominator in training. Risk delta host-only
+  median 0.008, p95 0.019 (PASS).
+- **Combined deployment arm: PASS.** Aggregate from flow records
+  (full coverage) + host from subset packets: host min r ~1.000,
+  risk |delta| median 0.00001, p95 0.00007. This is the scoped-host
+  deployment configuration (`host_scope_cidrs`): full aggregate,
+  host stream scoped to a host set comparable to training captures.
+- **Packet-only aggregate: FAIL, coverage gap.** Median feature
+  r = 0.072, 1/24 >= 0.80; risk |delta| median 0.216. The subset
+  captures see ~11% of packets and a different flow population
+  (short/incomplete flows; syn_rate mean 0.18 vs 0.016 full). This is
+  not a builder defect: with full-interface capture the aggregate
+  population matches training. It closes with full-coverage capture
+  (ADR-0030 streaming) and must be re-proven there. Until then,
+  packet-only live forecasts on subset captures are not parity-proven
+  and the console/API label the source accordingly.
+- **Train/serve skew warning:** champion host features were trained
+  on subset captures. Full-capture host features (distinct hosts,
+  edges, coverage_ratio ~1 vs training mean 0.17) shift distribution.
+  Mitigations: scoped host stream (implemented) or retrain at full
+  coverage when ADR-0030 completes; either needs a gate evaluation.
+
+Bugs found and fixed during parity: CIC flag counts are presence
+indicators (<=1/flow), CIC flow duration capped at 120s (active
+timeout), NaN rates must stay NaN, out-of-order bins before first
+emission, float64 aggregate accumulation.
+
+## Shipped
+
+`src/pipeline/live_ingestion.py` (builder + CIC/Zeek/pcap adapters),
+live session API (`/live/start|ingest|replay|status|forecast|stop`,
+auth/rate-limit/audit), console Live source with real status and
+degraded indicator, 9 new tests (suite 31/31).
+
+## Remaining for real-network deployment
+
+Capture privileges / mirror port, packet bridge into the ingest API
+(or in-process libpcap), internal CIDR configuration per network,
+full-coverage parity re-proof, host-scope vs full-coverage retrain
+decision. Phase 3 (registry/shadow/rollback) can proceed: champion
+contract and live feature contract are both frozen and versioned.

@@ -1,0 +1,790 @@
+{
+  "day": "Thursday-15-02-2018",
+  "criteria_adr": "0032",
+  "flow_path": {
+    "states_aligned": 1144,
+    "offline_states": 1144,
+    "features": {
+      "total_packets_mean": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 11.60030165919057,
+        "live_mean": 11.60030165919057
+      },
+      "total_packets_sum": {
+        "r": 0.9999999999999998,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 10601.04020979021,
+        "live_mean": 10601.04020979021
+      },
+      "total_packets_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 1867.1853146853148,
+        "live_mean": 1867.1853146853148
+      },
+      "total_bytes_mean": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 5507.463271934669,
+        "live_mean": 5507.463271934669
+      },
+      "total_bytes_sum": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 4914104.899475524,
+        "live_mean": 4914104.899475524
+      },
+      "total_bytes_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 2043361.5297202796,
+        "live_mean": 2043361.5297202796
+      },
+      "avg_packet_size_mean": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 82.34208089321643,
+        "live_mean": 82.34208089321643
+      },
+      "avg_packet_size_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 1028.0892477502357,
+        "live_mean": 1028.0892477502357
+      },
+      "fwd_ratio_mean": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.6391725872571652,
+        "live_mean": 0.6391725872571652
+      },
+      "fwd_ratio_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.9993990384615384,
+        "live_mean": 0.9993990384615384
+      },
+      "bwd_ratio_mean": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.3608274120915603,
+        "live_mean": 0.3608274120915603
+      },
+      "bwd_ratio_max": {
+        "r": 0.9999999999999998,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.8285441065689066,
+        "live_mean": 0.8285441065689066
+      },
+      "byte_rate_mean": {
+        "r": 0.9999939721153509,
+        "mae": 931.0663464953016,
+        "rel_mae": 0.0022038236426706924,
+        "offline_mean": 422477.70124064625,
+        "live_mean": 421941.6448783074
+      },
+      "byte_rate_max": {
+        "r": 0.9999999999999998,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 78554198.97398376,
+        "live_mean": 78554198.97398376
+      },
+      "packet_rate_mean": {
+        "r": 0.9999789756847841,
+        "mae": 106.35179468968532,
+        "rel_mae": 0.002337513643613182,
+        "offline_mean": 45497.82842135346,
+        "live_mean": 45409.60674593415
+      },
+      "packet_rate_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 2680478.929280455,
+        "live_mean": 2680478.929280455
+      },
+      "syn_rate_mean": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.0162007654280737,
+        "live_mean": 0.0162007654280737
+      },
+      "syn_rate_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.4774929602414498,
+        "live_mean": 0.4774929602414498
+      },
+      "ack_rate_mean": {
+        "r": 0.9999999999999998,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.1298178315498065,
+        "live_mean": 0.1298178315498065
+      },
+      "ack_rate_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.49934440559440557,
+        "live_mean": 0.49934440559440557
+      },
+      "rst_rate_mean": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.004847528028120098,
+        "live_mean": 0.004847528028120098
+      },
+      "rst_rate_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.18713010666188556,
+        "live_mean": 0.18713010666188556
+      },
+      "flow_duration_mean": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 13850268.260653408,
+        "live_mean": 13850268.260653408
+      },
+      "flow_duration_max": {
+        "r": 0.9999999999999999,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 118957877.80506992,
+        "live_mean": 118957877.80506992
+      }
+    },
+    "min_r": 0.9999789756847841,
+    "max_rel_mae": 0.002337513643613182,
+    "counters": {
+      "flows": 1048575,
+      "states_emitted": 1144
+    },
+    "risk_delta": {
+      "windows": 114,
+      "median_abs_delta": 1.1473894119262695e-05,
+      "p95_abs_delta": 7.411837577819824e-05,
+      "max_abs_delta": 0.00021314620971679688,
+      "per_horizon_median": [
+        9.339302778244019e-06,
+        1.0671094059944153e-05,
+        1.317635178565979e-05,
+        1.5515834093093872e-05
+      ]
+    }
+  },
+  "packet_path": {
+    "states_aligned": 1107,
+    "offline_states": 1144,
+    "pcap_files": 22,
+    "aggregate_features": {
+      "total_packets_mean": {
+        "r": 0.17279689430162062,
+        "mae": 4.026597707036819,
+        "rel_mae": 0.35839327766358353,
+        "offline_mean": 11.235137370005317,
+        "live_mean": 8.828552478697242
+      },
+      "total_packets_sum": {
+        "r": 0.2606481742669564,
+        "mae": 9627.202348690154,
+        "rel_mae": 0.883346339591395,
+        "offline_mean": 10898.559168925023,
+        "live_mean": 1275.4001806684732
+      },
+      "total_packets_max": {
+        "r": 0.03880938310543338,
+        "mae": 1850.9765130984642,
+        "rel_mae": 0.973490945578451,
+        "offline_mean": 1901.3803071364048,
+        "live_mean": 68.79765130984643
+      },
+      "total_bytes_mean": {
+        "r": 0.1518790297677379,
+        "mae": 4876.023365816773,
+        "rel_mae": 0.9581614542293655,
+        "offline_mean": 5088.9370933195005,
+        "live_mean": 2359.0504235368435
+      },
+      "total_bytes_sum": {
+        "r": 0.41360034178024524,
+        "mae": 4747732.995483289,
+        "rel_mae": 0.94297248641656,
+        "offline_mean": 5034858.454381211,
+        "live_mean": 350300.75971093046
+      },
+      "total_bytes_max": {
+        "r": 0.0680999891893522,
+        "mae": 2039901.4652213189,
+        "rel_mae": 0.982465283152192,
+        "offline_mean": 2076308.9548328817,
+        "live_mean": 75255.37940379404
+      },
+      "avg_packet_size_mean": {
+        "r": 0.16286078012789038,
+        "mae": 23.298663104883484,
+        "rel_mae": 0.28386447429261114,
+        "offline_mean": 82.07671341383468,
+        "live_mean": 75.3127865218427
+      },
+      "avg_packet_size_max": {
+        "r": 0.09773552740227406,
+        "mae": 663.8436887029494,
+        "rel_mae": 0.6393158017718938,
+        "offline_mean": 1038.3658387029936,
+        "live_mean": 534.2616381416907
+      },
+      "fwd_ratio_mean": {
+        "r": 0.07239246425323187,
+        "mae": 0.04970144331724448,
+        "rel_mae": 0.07764289543648133,
+        "offline_mean": 0.6401286690538814,
+        "live_mean": 0.6583022972217205
+      },
+      "fwd_ratio_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 1.0,
+        "live_mean": 1.0
+      },
+      "bwd_ratio_mean": {
+        "r": 0.072392495432376,
+        "mae": 0.049701442738427914,
+        "rel_mae": 0.13810892539633687,
+        "offline_mean": 0.35987133051537135,
+        "live_mean": 0.34169770298019225
+      },
+      "bwd_ratio_max": {
+        "r": -0.0517411340741313,
+        "mae": 0.20408982205412468,
+        "rel_mae": 0.24541834326056022,
+        "offline_mean": 0.8315997058029313,
+        "live_mean": 0.6423928038753037
+      },
+      "byte_rate_mean": {
+        "r": -0.012300583820113013,
+        "mae": 342528.423803631,
+        "rel_mae": 0.8257699629346588,
+        "offline_mean": 414798.8412975666,
+        "live_mean": 79221.47216026354
+      },
+      "byte_rate_max": {
+        "r": 0.038922110723113905,
+        "mae": 78449188.90212283,
+        "rel_mae": 0.9787081038080883,
+        "offline_mean": 80155859.13397697,
+        "live_mean": 1776007.3307701324
+      },
+      "packet_rate_mean": {
+        "r": 0.16513657467586568,
+        "mae": 35703.79031762026,
+        "rel_mae": 0.8000464279569931,
+        "offline_mean": 44627.14796289239,
+        "live_mean": 10599.374313879573
+      },
+      "packet_rate_max": {
+        "r": 0.05477380183520659,
+        "mae": 2505715.160201103,
+        "rel_mae": 0.9212032467238053,
+        "offline_mean": 2720045.9498080397,
+        "live_mean": 215752.12893902813
+      },
+      "syn_rate_mean": {
+        "r": -0.03685740414075166,
+        "mae": 0.16438199439975276,
+        "rel_mae": 10.067122851897434,
+        "offline_mean": 0.016328597238561594,
+        "live_mean": 0.1804887420601315
+      },
+      "syn_rate_max": {
+        "r": 0.24451595149026348,
+        "mae": 0.5134533480509725,
+        "rel_mae": 1.060335519737847,
+        "offline_mean": 0.48423667649831875,
+        "live_mean": 0.996545790872169
+      },
+      "ack_rate_mean": {
+        "r": 0.08983094237228746,
+        "mae": 0.07968217408740531,
+        "rel_mae": 0.6102088790838675,
+        "offline_mean": 0.130581800459927,
+        "live_mean": 0.2044988945799576
+      },
+      "ack_rate_max": {
+        "r": 0.0,
+        "mae": 0.5,
+        "rel_mae": 1.0,
+        "offline_mean": 0.5,
+        "live_mean": 1.0
+      },
+      "rst_rate_mean": {
+        "r": -0.058084318025857215,
+        "mae": 0.0842667784573828,
+        "rel_mae": 17.436821851344334,
+        "offline_mean": 0.004832691368632985,
+        "live_mean": 0.08907787303937482
+      },
+      "rst_rate_max": {
+        "r": 0.05852888800475255,
+        "mae": 0.7573173703640942,
+        "rel_mae": 3.9621202738734724,
+        "offline_mean": 0.19113941980961646,
+        "live_mean": 0.9483212887998519
+      },
+      "flow_duration_mean": {
+        "r": 0.5139212487037889,
+        "mae": 7470575.780600723,
+        "rel_mae": 0.5371277904358988,
+        "offline_mean": 13908376.951671183,
+        "live_mean": 17104364.841350496
+      },
+      "flow_duration_max": {
+        "r": -0.020381642163167547,
+        "mae": 24634605.4968383,
+        "rel_mae": 0.20604347956613353,
+        "offline_mean": 119560228.49503161,
+        "live_mean": 95014054.56458898
+      }
+    },
+    "aggregate_median_r": 0.07239247984280393,
+    "aggregate_features_r_ge_0.80": 1,
+    "host_features": {
+      "log_active_src_hosts": {
+        "r": 0.9999999999999999,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 2.9747383189610566,
+        "live_mean": 2.9747383189610566
+      },
+      "log_active_dst_hosts": {
+        "r": 0.9999999999999999,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 3.0199054601285087,
+        "live_mean": 3.0199054601285087
+      },
+      "log_distinct_src_all": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 4.031683471252387,
+        "live_mean": 4.031683471252387
+      },
+      "log_distinct_dst_all": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 3.891938488442508,
+        "live_mean": 3.891938488442508
+      },
+      "log_new_src_hosts": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 2.071297431272112,
+        "live_mean": 2.071297431272112
+      },
+      "new_src_rate": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.13639087979063433,
+        "live_mean": 0.13639087979063433
+      },
+      "log_edge_count": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 3.7116525765464665,
+        "live_mean": 3.7116525765464665
+      },
+      "log_new_edges": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.030958399755414156,
+        "live_mean": 0.030958399755414156
+      },
+      "new_edge_rate": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.0030505774591484906,
+        "live_mean": 0.0030505774591484906
+      },
+      "log_fan_out_max": {
+        "r": 0.9999999999999964,
+        "mae": 1.2060921797369016e-08,
+        "rel_mae": 5.594459010590849e-09,
+        "offline_mean": 2.155869186732181,
+        "live_mean": 2.1558691746712593
+      },
+      "log_fan_in_max": {
+        "r": 0.999999999999995,
+        "mae": 1.8091382696053522e-08,
+        "rel_mae": 8.02851937370263e-09,
+        "offline_mean": 2.2533896792118036,
+        "live_mean": 2.253389661120421
+      },
+      "max_host_packet_share": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.30344259850647176,
+        "live_mean": 0.30344259850647176
+      },
+      "syn_ratio_host_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.16190772567216943,
+        "live_mean": 0.16190772567216943
+      },
+      "rst_ratio_host_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.13731887870297416,
+        "live_mean": 0.13731887870297416
+      },
+      "log_external_peers_max": {
+        "r": 0.9999999999999944,
+        "mae": 1.9168250713675756e-08,
+        "rel_mae": 8.61591254393538e-09,
+        "offline_mean": 2.2247499166142326,
+        "live_mean": 2.224749897445982
+      },
+      "dst_port_entropy": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 3.2707703761830453,
+        "live_mean": 3.2707703761830453
+      },
+      "log_distinct_dst_ports": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 4.767599892810108,
+        "live_mean": 4.767599892810108
+      },
+      "rare_port_packet_frac": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.28997188991788764,
+        "live_mean": 0.28997188991788764
+      },
+      "log_rare_port_hosts": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 2.9725175432611826,
+        "live_mean": 2.9725175432611826
+      },
+      "small_packet_frac": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.6771122052417538,
+        "live_mean": 0.6771122052417538
+      },
+      "burstiness_cv": {
+        "r": 0.9999999999999999,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.7166375025985686,
+        "live_mean": 0.7166375025985686
+      },
+      "syn_noack_frac": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.0900442465275775,
+        "live_mean": 0.0900442465275775
+      },
+      "log_coverage_packets": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 6.869461871313424,
+        "live_mean": 6.869461871313424
+      },
+      "coverage_ratio": {
+        "r": 0.14665620196660673,
+        "mae": 0.8783413723265532,
+        "rel_mae": 5.176014565337136,
+        "offline_mean": 0.16969453258664527,
+        "live_mean": 1.0462203383876487
+      }
+    },
+    "host_min_r": 0.14665620196660673,
+    "counters": {
+      "packets": 1482112,
+      "flows_closed": 155095,
+      "flows": 155095,
+      "duplicate_packets_skipped": 70244,
+      "states_emitted": 1107
+    },
+    "risk_delta_full_live": {
+      "windows": 110,
+      "median_abs_delta": 0.2160283923149109,
+      "p95_abs_delta": 0.366409033536911,
+      "max_abs_delta": 0.5554555058479309,
+      "per_horizon_median": [
+        0.2212694138288498,
+        0.22654350101947784,
+        0.21510818600654602,
+        0.19501429796218872
+      ]
+    },
+    "risk_delta_host_only": {
+      "windows": 110,
+      "median_abs_delta": 0.008133411407470703,
+      "p95_abs_delta": 0.019089411944150925,
+      "max_abs_delta": 0.030117526650428772,
+      "per_horizon_median": [
+        0.005161255598068237,
+        0.007770560681819916,
+        0.009230129420757294,
+        0.009904187172651291
+      ]
+    },
+    "risk_delta_aggregate_only": {
+      "windows": 110,
+      "median_abs_delta": 0.22120289504528046,
+      "p95_abs_delta": 0.38398870825767517,
+      "max_abs_delta": 0.5660974383354187,
+      "per_horizon_median": [
+        0.22450865805149078,
+        0.23211641609668732,
+        0.22115996479988098,
+        0.1993710994720459
+      ]
+    }
+  },
+  "combined_path": {
+    "states_aligned": 1144,
+    "host_features": {
+      "log_active_src_hosts": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 2.8785273768268267,
+        "live_mean": 2.8785273768268267
+      },
+      "log_active_dst_hosts": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 2.9222336926243524,
+        "live_mean": 2.9222336926243524
+      },
+      "log_distinct_src_all": {
+        "r": 0.9999999999999999,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 3.901288114227615,
+        "live_mean": 3.901288114227615
+      },
+      "log_distinct_dst_all": {
+        "r": 0.9999999999999999,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 3.766062855512112,
+        "live_mean": 3.766062855512112
+      },
+      "log_new_src_hosts": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 2.004306168197752,
+        "live_mean": 2.004306168197752
+      },
+      "new_src_rate": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.13197963630090226,
+        "live_mean": 0.13197963630090226
+      },
+      "log_edge_count": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 3.591607869088233,
+        "live_mean": 3.591607869088233
+      },
+      "log_new_edges": {
+        "r": 0.9999999999999999,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.029957122840247787,
+        "live_mean": 0.029957122840247787
+      },
+      "new_edge_rate": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.0029519136776900165,
+        "live_mean": 0.0029519136776900165
+      },
+      "log_fan_out_max": {
+        "r": 0.999999999999999,
+        "mae": 1.1670839536440123e-08,
+        "rel_mae": 5.5944590105908486e-09,
+        "offline_mean": 2.086142648350109,
+        "live_mean": 2.086142636679269
+      },
+      "log_fan_in_max": {
+        "r": 0.9999999999999963,
+        "mae": 1.7506259304660183e-08,
+        "rel_mae": 8.028519373702632e-09,
+        "offline_mean": 2.1805090689575755,
+        "live_mean": 2.1805090514513163
+      },
+      "max_host_packet_share": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.2936284585198114,
+        "live_mean": 0.2936284585198114
+      },
+      "syn_ratio_host_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.1566711995796255,
+        "live_mean": 0.1566711995796255
+      },
+      "rst_ratio_host_max": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.13287762126240593,
+        "live_mean": 0.13287762126240593
+      },
+      "log_external_peers_max": {
+        "r": 0.9999999999999982,
+        "mae": 1.8548298548985195e-08,
+        "rel_mae": 8.61591254393538e-09,
+        "offline_mean": 2.152795592388073,
+        "live_mean": 2.1527955738397746
+      },
+      "dst_port_entropy": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 3.164984970659643,
+        "live_mean": 3.164984970659643
+      },
+      "log_distinct_dst_ports": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 4.613403043130061,
+        "live_mean": 4.613403043130061
+      },
+      "rare_port_packet_frac": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.2805934284432707,
+        "live_mean": 0.2805934284432707
+      },
+      "log_rare_port_hosts": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 2.8763784269144486,
+        "live_mean": 2.8763784269144486
+      },
+      "small_packet_frac": {
+        "r": 0.9999999999999998,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.6552125972050887,
+        "live_mean": 0.6552125972050887
+      },
+      "burstiness_cv": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.6934595414131255,
+        "live_mean": 0.6934595414131255
+      },
+      "syn_noack_frac": {
+        "r": 1.0,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.0871319763164583,
+        "live_mean": 0.0871319763164583
+      },
+      "log_coverage_packets": {
+        "r": 0.9999999999999999,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 6.647285219881084,
+        "live_mean": 6.647285219881084
+      },
+      "coverage_ratio": {
+        "r": 0.9999999999999999,
+        "mae": 0.0,
+        "rel_mae": 0.0,
+        "offline_mean": 0.16420616046627298,
+        "live_mean": 0.16420616046627298
+      }
+    },
+    "host_min_r": 0.9999999999999963,
+    "aggregate_min_r": 0.9999789756847841,
+    "aggregate_max_rel_mae": 0.002337513643613182,
+    "counters": {
+      "packets": 1482112,
+      "flows": 1048575,
+      "states_emitted": 1144
+    },
+    "risk_delta": {
+      "windows": 114,
+      "median_abs_delta": 1.1473894119262695e-05,
+      "p95_abs_delta": 7.411837577819824e-05,
+      "max_abs_delta": 0.00021314620971679688,
+      "per_horizon_median": [
+        9.339302778244019e-06,
+        1.0671094059944153e-05,
+        1.3180077075958252e-05,
+        1.5508383512496948e-05
+      ]
+    }
+  },
+  "verdicts": {
+    "flow_aggregate_exact": false,
+    "flow_risk": true,
+    "packet_host": false,
+    "packet_host_risk": true,
+    "packet_aggregate": false,
+    "combined_host": true,
+    "combined_risk": true,
+    "packet_aggregate_risk": false
+  }
+}
