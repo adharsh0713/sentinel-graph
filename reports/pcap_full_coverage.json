@@ -1,0 +1,85 @@
+{
+  "days": {
+    "Wednesday-14-02-2018": {
+      "partials": 14,
+      "entries_total": 449,
+      "coverage_fraction": 0.031180400890868598,
+      "states": 1086,
+      "grid_offset_states": 56,
+      "packets": 546422,
+      "edges": 31935,
+      "active_nodes": 23
+    },
+    "Thursday-15-02-2018": {
+      "partials": 13,
+      "entries_total": 450,
+      "coverage_fraction": 0.028888888888888888,
+      "states": 1144,
+      "grid_offset_states": 46,
+      "packets": 360840,
+      "edges": 24285,
+      "active_nodes": 22
+    },
+    "Friday-16-02-2018": {
+      "partials": 11,
+      "entries_total": 444,
+      "coverage_fraction": 0.024774774774774775,
+      "states": 645,
+      "grid_offset_states": 53,
+      "packets": 108383,
+      "edges": 6354,
+      "active_nodes": 19
+    },
+    "Thursday-22-02-2018": {
+      "partials": 3,
+      "entries_total": 447,
+      "coverage_fraction": 0.006711409395973154,
+      "states": 1097,
+      "grid_offset_states": 44,
+      "packets": 69139,
+      "edges": 5266,
+      "active_nodes": 8
+    },
+    "Friday-23-02-2018": {
+      "partials": 7,
+      "entries_total": 446,
+      "coverage_fraction": 0.01569506726457399,
+      "states": 1112,
+      "grid_offset_states": 30,
+      "packets": 92044,
+      "edges": 10519,
+      "active_nodes": 12
+    },
+    "Wednesday-28-02-2018": {
+      "partials": 12,
+      "entries_total": 437,
+      "coverage_fraction": 0.02745995423340961,
+      "states": 1138,
+      "grid_offset_states": 43,
+      "packets": 247762,
+      "edges": 16304,
+      "active_nodes": 21
+    },
+    "Thursday-01-03-2018": {
+      "partials": 10,
+      "entries_total": 443,
+      "coverage_fraction": 0.022573363431151242,
+      "states": 1139,
+      "grid_offset_states": 32,
+      "packets": 99836,
+      "edges": 12438,
+      "active_nodes": 12
+    },
+    "Friday-02-03-2018": {
+      "partials": 11,
+      "entries_total": 442,
+      "coverage_fraction": 0.024886877828054297,
+      "states": 1048,
+      "grid_offset_states": 93,
+      "packets": 52259,
+      "edges": 11393,
+      "active_nodes": 13
+    }
+  },
+  "nodes": 46
+}
