@@ -107,8 +107,13 @@ flows (a spreadsheet row cap in the source data).
   into the streaming 30s state builder (aggregate + host streams);
   degraded mode labelled when the host stream is absent
 
-Set `SENTINEL_API_TOKEN` to require `Authorization: Bearer <token>` on
-`/forecast` and `/metrics`. Unset means local demo mode (localhost only).
+Auth (ADR-0034): multi-tenancy with per-tenant API keys (hashed at
+rest, shown once) and RBAC — viewer (read/forecast), operator (+ live
+ingest), admin (+ tenants/keys, promotion/rollback). Create tenants
+with `scripts/manage_tenants.py`; TLS via `SENTINEL_TLS_CERT/KEY` or a
+reverse proxy (see `docs/deployment.md`). Legacy
+`SENTINEL_API_TOKEN` still works as a single admin token. Neither set
+means explicitly labelled local demo mode (localhost only).
 
 ## Repository map
 
