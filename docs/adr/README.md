@@ -49,6 +49,7 @@ Rules:
 | [0026](0026-own-formulation-sentinelnet.md) | Own formulation: SentinelNet dual-stream delta-attention | Accepted |
 | [0027](0027-coverage-feature-retest-predeclared.md) | Coverage-feature ablation retest, predeclared | Accepted |
 | [0028](0028-calibration-regime-predeclared.md) | Calibration regime work, predeclared | Accepted |
+| [0029](0029-cross-dataset-r5.md) | R5 cross-dataset validation on CIC-IDS2017 | Accepted |
 
 ## Template
 

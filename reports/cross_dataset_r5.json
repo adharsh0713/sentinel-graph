@@ -1,0 +1,556 @@
+{
+  "dataset": {
+    "name": "CIC-IDS2017 (Engelen et al. corrected, WTMC2021)",
+    "archive_sha256": "4d535da19795d85376ae1397d161329e3b06fc47d9a5a68cd9be2cd7ecee0f2a",
+    "archive_mib": 319,
+    "licence": "publicly available for researchers (UNB CIC)",
+    "feature_mapping": {
+      "Total Fwd Packet": "Tot Fwd Pkts",
+      "Total Bwd packets": "Tot Bwd Pkts",
+      "Total Length of Fwd Packet": "TotLen Fwd Pkts",
+      "Total Length of Bwd Packet": "TotLen Bwd Pkts",
+      "Flow Bytes/s": "Flow Byts/s",
+      "Flow Packets/s": "Flow Pkts/s",
+      "SYN Flag Count": "SYN Flag Cnt",
+      "ACK Flag Count": "ACK Flag Cnt",
+      "RST Flag Count": "RST Flag Cnt",
+      "FIN Flag Count": "FIN Flag Cnt",
+      "Packet Length Mean": "Pkt Len Mean",
+      "Packet Length Std": "Pkt Len Std"
+    },
+    "mismatches": [
+      "2017 flow features from older CICFlowMeter; same semantics, renamed columns",
+      "timestamps explicit AM/PM, day-first; no 12h correction (hours audited)",
+      "no PCAP host features: SentinelNet host block mean-imputed, mask=0 (degraded)",
+      "attack families differ (port scan, heartbleed present; no 2018-style botnet day)",
+      "capture hours ~08:00-17:00 vs 2018 ~08:00-20:00 AST"
+    ]
+  },
+  "audits": {
+    "Monday": {
+      "day": "Monday",
+      "states": 973,
+      "empty_states": 0,
+      "flows": 371749,
+      "attack_flows": 0,
+      "labels": {
+        "BENIGN": 371749
+      },
+      "hours_present": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "timestamp_min": "2017-07-03 13:55:30",
+      "timestamp_max": "2017-07-03 22:01:30"
+    },
+    "Tuesday": {
+      "day": "Tuesday",
+      "states": 975,
+      "empty_states": 0,
+      "flows": 322003,
+      "attack_flows": 6972,
+      "labels": {
+        "BENIGN": 315031,
+        "FTP-Patator": 3973,
+        "SSH-Patator": 2980,
+        "FTP-Patator - Attempted": 11,
+        "SSH-Patator - Attempted": 8
+      },
+      "hours_present": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "timestamp_min": "2017-07-04 13:53:30",
+      "timestamp_max": "2017-07-04 22:00:30"
+    },
+    "Wednesday": {
+      "day": "Wednesday",
+      "states": 1016,
+      "empty_states": 1,
+      "flows": 496779,
+      "attack_flows": 177563,
+      "labels": {
+        "BENIGN": 319216,
+        "DoS Hulk": 158469,
+        "DoS GoldenEye": 7567,
+        "DoS slowloris": 4001,
+        "DoS Slowhttptest - Attempted": 3369,
+        "DoS Slowhttptest": 1742,
+        "DoS slowloris - Attempted": 1731,
+        "DoS Hulk - Attempted": 593,
+        "DoS GoldenEye - Attempted": 80,
+        "Heartbleed": 11
+      },
+      "hours_present": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "timestamp_min": "2017-07-05 13:42:30",
+      "timestamp_max": "2017-07-05 22:10:00"
+    },
+    "Thursday": {
+      "day": "Thursday",
+      "states": 972,
+      "empty_states": 1,
+      "flows": 362368,
+      "attack_flows": 2104,
+      "labels": {
+        "BENIGN": 360264,
+        "Web Attack - Brute Force - Attempted": 1214,
+        "Web Attack - XSS - Attempted": 652,
+        "Web Attack - Brute Force": 151,
+        "Infiltration": 32,
+        "Web Attack - XSS": 27,
+        "Infiltration - Attempted": 16,
+        "Web Attack - Sql Injection": 12
+      },
+      "hours_present": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "timestamp_min": "2017-07-06 13:59:00",
+      "timestamp_max": "2017-07-06 22:04:30"
+    },
+    "Friday": {
+      "day": "Friday",
+      "states": 967,
+      "empty_states": 1,
+      "flows": 547915,
+      "attack_flows": 256482,
+      "labels": {
+        "BENIGN": 291433,
+        "PortScan": 159151,
+        "DDoS": 95123,
+        "Bot - Attempted": 1470,
+        "Bot": 738
+      },
+      "hours_present": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "timestamp_min": "2017-07-07 13:59:30",
+      "timestamp_max": "2017-07-07 22:02:30"
+    }
+  },
+  "gru_aggregate_zeroshot": {
+    "thresholds_from_2018_val": [
+      0.3596137464046478,
+      0.3659093379974365,
+      0.37570133805274963,
+      0.3961271345615387
+    ],
+    "all_days": {
+      "horizons": {
+        "30s": {
+          "threshold": 0.3596137464046478,
+          "precision": 0.2779552715654952,
+          "recall": 0.29692832764505117,
+          "f1": 0.2871287128712871,
+          "fpr": 0.1725629931280224,
+          "roc_auc": 0.6185929370327871,
+          "pr_auc": 0.241713020700247,
+          "ece": 0.10590842958174015,
+          "per_day_f1": {
+            "Monday": 0.0,
+            "Tuesday": 0.5625,
+            "Wednesday": 0.4264705882352941,
+            "Thursday": 0.07142857142857142,
+            "Friday": 0.2833333333333333
+          }
+        },
+        "60s": {
+          "threshold": 0.3659093379974365,
+          "precision": 0.2780692549842602,
+          "recall": 0.3014789533560865,
+          "f1": 0.2893013100436681,
+          "fpr": 0.17510817001781623,
+          "roc_auc": 0.6127358450957279,
+          "pr_auc": 0.23703624732840703,
+          "ece": 0.11388726688351192,
+          "per_day_f1": {}
+        },
+        "120s": {
+          "threshold": 0.37570133805274963,
+          "precision": 0.26885245901639343,
+          "recall": 0.27986348122866894,
+          "f1": 0.27424749163879597,
+          "fpr": 0.17027233392720795,
+          "roc_auc": 0.6091171479193686,
+          "pr_auc": 0.23252022982906223,
+          "ece": 0.12150393495531428,
+          "per_day_f1": {}
+        },
+        "300s": {
+          "threshold": 0.3961271345615387,
+          "precision": 0.237012987012987,
+          "recall": 0.24914675767918087,
+          "f1": 0.24292845257903495,
+          "fpr": 0.17943497073046577,
+          "roc_auc": 0.5914736284638221,
+          "pr_auc": 0.21714899122341427,
+          "ece": 0.14792816554151242,
+          "per_day_f1": {}
+        }
+      },
+      "mean_f1": 0.27340149178319656,
+      "mean_fpr": 0.17434461695087808,
+      "mean_roc": 0.6079798896279264,
+      "mean_pr": 0.23210462227028264,
+      "mean_ece": 0.12230694924051969,
+      "persistence_f1_h1": 0.825938566552901,
+      "onsets": {
+        "total": 153,
+        "caught": 30
+      },
+      "episodes_h1": 104,
+      "false_episodes_h1": 62,
+      "prevalence_h1": 0.18282030522823334,
+      "windows": 4808
+    },
+    "attack_days_only": {
+      "horizons": {
+        "30s": {
+          "threshold": 0.3596137464046478,
+          "precision": 0.45549738219895286,
+          "recall": 0.29692832764505117,
+          "f1": 0.359504132231405,
+          "fpr": 0.10487394957983193,
+          "roc_auc": 0.6673817649926864,
+          "pr_auc": 0.40895339186042334,
+          "ece": 0.035219124571981356,
+          "per_day_f1": {
+            "Tuesday": 0.5625,
+            "Wednesday": 0.4264705882352941,
+            "Thursday": 0.07142857142857142,
+            "Friday": 0.2833333333333333
+          }
+        },
+        "60s": {
+          "threshold": 0.3659093379974365,
+          "precision": 0.45068027210884354,
+          "recall": 0.3014789533560865,
+          "f1": 0.3612815269256987,
+          "fpr": 0.10857142857142857,
+          "roc_auc": 0.6608288639687957,
+          "pr_auc": 0.3975749962669106,
+          "ece": 0.041168212867426515,
+          "per_day_f1": {}
+        },
+        "120s": {
+          "threshold": 0.37570133805274963,
+          "precision": 0.44244604316546765,
+          "recall": 0.27986348122866894,
+          "f1": 0.34285714285714286,
+          "fpr": 0.10420168067226891,
+          "roc_auc": 0.6572172350168737,
+          "pr_auc": 0.3844031514046364,
+          "ece": 0.05018553716581475,
+          "per_day_f1": {}
+        },
+        "300s": {
+          "threshold": 0.3961271345615387,
+          "precision": 0.38761061946902653,
+          "recall": 0.24914675767918087,
+          "f1": 0.3033240997229917,
+          "fpr": 0.11630252100840337,
+          "roc_auc": 0.6381587174118795,
+          "pr_auc": 0.34228816942764506,
+          "ece": 0.07792099327869717,
+          "per_day_f1": {}
+        }
+      },
+      "mean_f1": 0.3417417254343096,
+      "mean_fpr": 0.1084873949579832,
+      "mean_roc": 0.6558966453475588,
+      "mean_pr": 0.38330492723990384,
+      "mean_ece": 0.05112346697097995,
+      "persistence_f1_h1": 0.825938566552901,
+      "onsets": {
+        "total": 153,
+        "caught": 30
+      },
+      "episodes_h1": 87,
+      "false_episodes_h1": 45,
+      "prevalence_h1": 0.22807472944259644,
+      "windows": 3854
+    }
+  },
+  "sentinelnet_host_imputed_zeroshot": {
+    "thresholds_from_2018_val": [
+      0.3877556324005127,
+      0.4030405580997467,
+      0.43342962861061096,
+      0.4524751603603363
+    ],
+    "all_days": {
+      "horizons": {
+        "30s": {
+          "threshold": 0.3877556324005127,
+          "precision": 0.2820987654320988,
+          "recall": 0.5199089874857793,
+          "f1": 0.36574629851940776,
+          "fpr": 0.29600407228302367,
+          "roc_auc": 0.646183059893311,
+          "pr_auc": 0.2917153992926519,
+          "ece": 0.16985192662027482,
+          "per_day_f1": {
+            "Monday": 0.0,
+            "Tuesday": 0.653125,
+            "Wednesday": 0.4627659574468085,
+            "Thursday": 0.1366120218579235,
+            "Friday": 0.39941262848751835
+          }
+        },
+        "60s": {
+          "threshold": 0.4030405580997467,
+          "precision": 0.28847435043304465,
+          "recall": 0.4926052332195677,
+          "f1": 0.3638655462184874,
+          "fpr": 0.2718248918299822,
+          "roc_auc": 0.6449017848378688,
+          "pr_auc": 0.29063819286624715,
+          "ece": 0.1686785912757953,
+          "per_day_f1": {}
+        },
+        "120s": {
+          "threshold": 0.43342962861061096,
+          "precision": 0.27434257285003555,
+          "recall": 0.4391353811149033,
+          "f1": 0.33770778652668415,
+          "fpr": 0.25986256044795114,
+          "roc_auc": 0.6336644958826914,
+          "pr_auc": 0.2729751521984993,
+          "ece": 0.18968903410795473,
+          "per_day_f1": {}
+        },
+        "300s": {
+          "threshold": 0.4524751603603363,
+          "precision": 0.26223776223776224,
+          "recall": 0.42662116040955633,
+          "f1": 0.32481593763533995,
+          "fpr": 0.26851616187325017,
+          "roc_auc": 0.6144418954068389,
+          "pr_auc": 0.24574503130400818,
+          "ece": 0.216951327629313,
+          "per_day_f1": {}
+        }
+      },
+      "mean_f1": 0.3480338922249798,
+      "mean_fpr": 0.2740519216085518,
+      "mean_roc": 0.6347978090051776,
+      "mean_pr": 0.27526844391535166,
+      "mean_ece": 0.1862927199083345,
+      "persistence_f1_h1": 0.825938566552901,
+      "onsets": {
+        "total": 153,
+        "caught": 70
+      },
+      "episodes_h1": 163,
+      "false_episodes_h1": 109,
+      "prevalence_h1": 0.18282030522823334,
+      "windows": 4808
+    },
+    "attack_days_only": {
+      "horizons": {
+        "30s": {
+          "threshold": 0.3877556324005127,
+          "precision": 0.3859797297297297,
+          "recall": 0.5199089874857793,
+          "f1": 0.44304411051866216,
+          "fpr": 0.24436974789915966,
+          "roc_auc": 0.6848745231881148,
+          "pr_auc": 0.41856409830502017,
+          "ece": 0.10889429836444552,
+          "per_day_f1": {
+            "Tuesday": 0.653125,
+            "Wednesday": 0.4627659574468085,
+            "Thursday": 0.1366120218579235,
+            "Friday": 0.39941262848751835
+          }
+        },
+        "60s": {
+          "threshold": 0.4030405580997467,
+          "precision": 0.39871086556169427,
+          "recall": 0.4926052332195677,
+          "f1": 0.4407124681933842,
+          "fpr": 0.21949579831932772,
+          "roc_auc": 0.6836622976835786,
+          "pr_auc": 0.4119187020775108,
+          "ece": 0.11009534208087583,
+          "per_day_f1": {}
+        },
+        "120s": {
+          "threshold": 0.43342962861061096,
+          "precision": 0.3821782178217822,
+          "recall": 0.4391353811149033,
+          "f1": 0.4086818422445738,
+          "fpr": 0.20974789915966385,
+          "roc_auc": 0.6719840154491831,
+          "pr_auc": 0.3897683125572313,
+          "ece": 0.12973414183041873,
+          "per_day_f1": {}
+        },
+        "300s": {
+          "threshold": 0.4524751603603363,
+          "precision": 0.3647859922178988,
+          "recall": 0.42662116040955633,
+          "f1": 0.3932878867330886,
+          "fpr": 0.21949579831932772,
+          "roc_auc": 0.65173449584612,
+          "pr_auc": 0.34711086800283864,
+          "ece": 0.1585070430540364,
+          "per_day_f1": {}
+        }
+      },
+      "mean_f1": 0.4214315769224272,
+      "mean_fpr": 0.22327731092436975,
+      "mean_roc": 0.6730638330417491,
+      "mean_pr": 0.39184049523565023,
+      "mean_ece": 0.12680770633244412,
+      "persistence_f1_h1": 0.825938566552901,
+      "onsets": {
+        "total": 153,
+        "caught": 70
+      },
+      "episodes_h1": 138,
+      "false_episodes_h1": 84,
+      "prevalence_h1": 0.22807472944259644,
+      "windows": 3854
+    }
+  },
+  "gru_aggregate_indomain_2017": {
+    "split": "train Mon-Wed, val Thu, test Fri",
+    "thresholds_from_2017_val": [
+      0.7937113642692566,
+      0.7941877245903015,
+      0.7840710282325745,
+      0.7897974252700806
+    ],
+    "friday": {
+      "horizons": {
+        "30s": {
+          "threshold": 0.7937113642692566,
+          "precision": 0.7192982456140351,
+          "recall": 0.12576687116564417,
+          "f1": 0.21409921671018275,
+          "fpr": 0.02572347266881029,
+          "roc_auc": 0.5637809954037047,
+          "pr_auc": 0.49189781742816097,
+          "ece": 0.12249410403931693,
+          "per_day_f1": {
+            "Friday": 0.21409921671018275
+          }
+        },
+        "60s": {
+          "threshold": 0.7941877245903015,
+          "precision": 0.6491228070175439,
+          "recall": 0.11349693251533742,
+          "f1": 0.19321148825065274,
+          "fpr": 0.03215434083601286,
+          "roc_auc": 0.5576756159627562,
+          "pr_auc": 0.4741411852222204,
+          "ece": 0.11910046907416877,
+          "per_day_f1": {}
+        },
+        "120s": {
+          "threshold": 0.7840710282325745,
+          "precision": 0.5862068965517241,
+          "recall": 0.10429447852760736,
+          "f1": 0.17708333333333334,
+          "fpr": 0.03858520900321544,
+          "roc_auc": 0.5359270510721401,
+          "pr_auc": 0.44425119146729375,
+          "ece": 0.12478863248279327,
+          "per_day_f1": {}
+        },
+        "300s": {
+          "threshold": 0.7897974252700806,
+          "precision": 0.4482758620689655,
+          "recall": 0.07975460122699386,
+          "f1": 0.13541666666666666,
+          "fpr": 0.05144694533762058,
+          "roc_auc": 0.5023474641469236,
+          "pr_auc": 0.39475127069155236,
+          "ece": 0.15489367864051448,
+          "per_day_f1": {}
+        }
+      },
+      "mean_f1": 0.17995267624020886,
+      "mean_fpr": 0.036977491961414796,
+      "mean_roc": 0.5399327816463811,
+      "mean_pr": 0.45126036620230686,
+      "mean_ece": 0.13031922105919835,
+      "persistence_f1_h1": 0.7085889570552147,
+      "onsets": {
+        "total": 95,
+        "caught": 1
+      },
+      "episodes_h1": 4,
+      "false_episodes_h1": 0,
+      "prevalence_h1": 0.34388184547424316,
+      "windows": 948
+    }
+  },
+  "decision_rows": [
+    {
+      "model": "gru_aggregate_zeroshot",
+      "f1": 0.27340149178319656,
+      "roc": 0.6079798896279264,
+      "val_roc": 0,
+      "quiet": 0,
+      "onsets": "30/153",
+      "ece": 0.12230694924051969,
+      "episodes": 104
+    },
+    {
+      "model": "sentinelnet_host_imputed_zeroshot",
+      "f1": 0.3480338922249798,
+      "roc": 0.6347978090051776,
+      "val_roc": 0,
+      "quiet": 0,
+      "onsets": "70/153",
+      "ece": 0.1862927199083345,
+      "episodes": 163
+    }
+  ]
+}
