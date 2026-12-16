@@ -46,6 +46,7 @@ Rules:
 | [0016](0016-pcap-sample-host-graph-prototype.md) | PCAP sample extraction and host-graph prototype | Accepted |
 | [0024](0024-gru-programme-verdict.md) | GRU programme: ensemble, temporal resolution, capacity | Accepted |
 | [0025](0025-host-programme.md) | Host programme: ablation, coverage, GNN multi-seed | Accepted |
+| [0026](0026-own-formulation-sentinelnet.md) | Own formulation: SentinelNet dual-stream delta-attention | Accepted |
 
 ## Template
 
