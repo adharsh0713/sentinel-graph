@@ -57,10 +57,11 @@ One console, no demo modes (ADR-0010). Live, recorded, and labelled test
 data enter one pipeline; research benchmarks every candidate model
 (LSTM, GRU/RNN, host-graph GNN, latent world model) and production runs
 one champion, with challengers in shadow (ADR-0011). Every forecast is
-explainable: drivers, change vs previous window, calibrated confidence,
+explainable: drivers, change vs previous window, per-regime calibration reporting,
 provenance, audit log. MITRE ATT&CK mapping returns via an attack-family
 classifier with confidence and evidence — never hardcoded labels.
 
+Docs: [docs/README.md](docs/README.md) (quickstart, operator/analyst/admin guides, API reference + OpenAPI, model card) ·
 Full plan: [docs/application-plan.md](docs/application-plan.md) ·
 Decisions: [docs/adr/](docs/adr/README.md) ·
 Frontend spec: [docs/frontend-spec.md](docs/frontend-spec.md)
@@ -87,7 +88,7 @@ python -m src.pipeline.cli inventory     # verify all 10 files
 python -m src.pipeline.cli build         # chunked, low-memory state/sequence build
 python -m src.pipeline.cli audit         # split integrity
 python -m src.training.multi_horizon     # train + thresholds + metrics
-python -m unittest discover -s tests     # test suite
+python -m pytest tests -q     # test suite
 ```
 
 Source: official UNB/CIC CSE-CIC-IDS2018 processed CSVs
@@ -134,8 +135,10 @@ go-live needs an owner-chosen target/domain/tenants.
 
 ## Limitations, stated plainly
 
-- Attack type is not yet predicted; only presence and intensity.
-  MITRE output is `Unassigned` until the evidence-based mapping lands.
+- Attack type is not predicted by the champion; presence and intensity
+  only. MITRE output is candidate + abstention (ADR-0014): family
+  classifier precision/recall 0 on unseen test families, so no
+  technique is assigned.
 - Onset (true early-warning) evidence is thin: 5 onsets in the test split, 0 caught at threshold.
 - Validation-regime threshold transfer is the current weakest link (ADR-0019).
 - Empty 30s bins are treated as zero-traffic states — an explicit

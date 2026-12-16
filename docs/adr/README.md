@@ -78,3 +78,4 @@ What this makes easier, what it makes harder, what we now owe.
 ```
 
 | [0035](0035-deployment-monitoring.md) | Deployment package and monitoring (Phase 5) | Accepted |
+| [0036](0036-docs-packaging-claims-discipline.md) | Documentation, packaging, claims discipline (Phase 6) | Accepted |
