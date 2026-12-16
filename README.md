@@ -28,7 +28,16 @@ evaluates under a locked protocol (ADR-0001/0002):
 variant. Input: 10 consecutive 30-second states × 24 aggregate features
 plus 24 host/packet features and a coverage mask. Aggregate-only
 requests run degraded (host stream train-mean imputed, labelled in the
-response). Rollback: `SENTINEL_MODEL=lstm`.
+response). Rollback: `SENTINEL_MODEL=lstm`, or one audited registry
+switch (`POST /registry/rollback`).
+
+Model registry + shadow (ADR-0033): `models/registry.json` versions the
+champion and challengers with artifact hashes, contracts, metrics, and
+caveats; integrity verified on load. Promotion is gated (integrity,
+contract, F1 and quiet-day at least champion, onsets reported) and never
+automatic. Shadow scoring: `SENTINEL_SHADOW_MODEL=gru10-challenger`
+scores traffic in parallel without affecting forecasts or alerts.
+CLI: `python scripts/model_registry.py list|inspect|verify|gate|promote|rollback`.
 
 Data: CSE-CIC-IDS2018, all 10 days, chronological 5/2/3 split
 (train 14/15/16/20/21 Feb, validation 22/23 Feb, test 28 Feb + 1/2 Mar),

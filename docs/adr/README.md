@@ -53,6 +53,7 @@ Rules:
 | [0030](0030-full-coverage-streaming.md) | Full-coverage host/GNN streaming extraction | In progress |
 | [0031](0031-champion-promotion-sentinelnet.md) | Champion promotion — SentinelNet ensemble | Accepted |
 | [0032](0032-live-ingestion-parity.md) | Live ingestion architecture + predeclared parity criteria | Accepted |
+| [0033](0033-model-registry-shadow-rollback.md) | Model registry, shadow serving, gated promotion/rollback | Accepted |
 
 ## Template
 
