@@ -593,6 +593,15 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
   const bench = extras?.challenger_benchmark as {
     results: { model: string; sequence_length: number; mean_test_f1: number }[];
   } | undefined;
+  const multiseed = extras?.multiseed_benchmark as {
+    seeds: number[];
+    summary: Record<string, {
+      mean_test_f1: { mean: number; sd: number };
+      mean_test_roc_auc: { mean: number; sd: number };
+      mean_val_roc_auc: { mean: number; sd: number };
+      onsets_caught: number[]; onsets_total: number;
+    }>;
+  } | undefined;
   const gnn = extras?.gnn_challenger as {
     coverage: string;
     horizons: Record<string, { test: { f1: number; fpr: number; pr_auc: number } }>;
@@ -708,6 +717,29 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
                     return <td key={len} className="num">{r ? num(r.mean_test_f1) : '—'}</td>;
                   })}
                 </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      {multiseed && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">Multi-seed benchmark (5 seeds, ADR-0021)</h3>
+          <p className="text-earth-muted mb-3">
+            Mean ± sd across seeds {multiseed.seeds.join(', ')}, identical protocol and
+            validation FPR≤5% threshold rule. GRU-10 is the stable operating point;
+            LSTM-30 ranks better but its thresholds swing by seed. Onsets caught 0/5
+            in every run. No promotion without owner approval.
+          </p>
+          <table>
+            <thead><tr><th>Model</th><th>Test F1</th><th>Test ROC-AUC</th><th>Val ROC-AUC</th><th>Onsets</th></tr></thead>
+            <tbody>
+              {Object.entries(multiseed.summary).map(([name, v]) => (
+                <tr key={name}><td className="font-bold">{name.toUpperCase()}</td>
+                  <td className="num">{num(v.mean_test_f1.mean)} ± {num(v.mean_test_f1.sd)}</td>
+                  <td className="num">{num(v.mean_test_roc_auc.mean)} ± {num(v.mean_test_roc_auc.sd)}</td>
+                  <td className="num">{num(v.mean_val_roc_auc.mean)} ± {num(v.mean_val_roc_auc.sd)}</td>
+                  <td className="num">{v.onsets_caught.reduce((a, b) => a + b, 0)}/{v.onsets_total * v.onsets_caught.length}</td></tr>
               ))}
             </tbody>
           </table>
