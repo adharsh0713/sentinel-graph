@@ -23,6 +23,7 @@ _rate_buckets: dict[str, deque] = defaultdict(deque)
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
+from src.pipeline.champion import ChampionEngine
 from src.pipeline.m2_inference import ForecastEngine
 
 PIPELINE = None
@@ -38,6 +39,7 @@ def _audit_forecast(seq, forecast) -> None:
             "input_sha256": hashlib.sha256(np.asarray(seq, dtype=np.float32).tobytes()).hexdigest(),
             "risk_by_horizon": forecast.get("forecast_horizons"),
             "alert": forecast.get("early_warning", {}).get("status"),
+            "model": forecast.get("model"),
         }
         with open(log_dir / "forecast_audit.jsonl", "a", encoding="utf-8") as fh:
             fh.write(json.dumps(entry) + "\n")
@@ -118,9 +120,11 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 "system": "SentinelGraph Attack Forecasting MVP",
                 "device": PIPELINE.device if PIPELINE else "uninitialized",
                 "models_loaded": {
-                    "multi_horizon_lstm": PIPELINE is not None,
+                    "champion_sentinelnet": isinstance(PIPELINE, ChampionEngine),
+                    "rollback_lstm": isinstance(PIPELINE, ForecastEngine),
                     "thresholds_from_validation": PIPELINE is not None,
-                }
+                },
+                "model_version": getattr(PIPELINE, "version", "lstm-10-rollback"),
             })
         elif self.path == "/metrics":
             if not self._authorized():
@@ -129,6 +133,9 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
             report_file = BASE_DIR / "reports/m2_multi_horizon_metrics.json"
             if report_file.exists():
                 payload = {"metrics": json.loads(report_file.read_text())}
+                champ = BASE_DIR / "models/champion/manifest.json"
+                if champ.exists():
+                    payload["champion"] = json.loads(champ.read_text())
                 for key, name in (("calibration_leadtime", "calibration_leadtime.json"),
                                   ("challenger_benchmark", "challenger_benchmark.json"),
                                   ("family_mitre", "family_mitre_metrics.json"),
@@ -212,7 +219,14 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 if not np.isfinite(seq).all():
                     self._send_json(400, {"error": "Sequence contains non-finite values."})
                     return
-                forecast = PIPELINE.predict(seq)
+                host = payload.get("host_features")
+                if isinstance(PIPELINE, ChampionEngine):
+                    forecast = PIPELINE.predict(seq, host)
+                else:
+                    forecast = PIPELINE.predict(seq)
+                    forecast["model"] = {"name": "LSTM-10 rollback",
+                                         "version": "lstm-10-rollback",
+                                         "degraded": False}
                 _audit_forecast(seq, forecast)
                 self._send_json(200, forecast)
             except (ValueError, TypeError, json.JSONDecodeError):
@@ -232,7 +246,13 @@ def run_server(port=8080, host=""):
     host = str(host)
 
     print(f"Initializing SentinelGraph Inference Engine...")
-    PIPELINE = ForecastEngine()
+    # Champion by default; SENTINEL_MODEL=lstm is the tested rollback.
+    if os.environ.get("SENTINEL_MODEL", "champion").lower() == "lstm":
+        PIPELINE = ForecastEngine()
+        print("Serving rollback LSTM-10 (SENTINEL_MODEL=lstm)")
+    else:
+        PIPELINE = ChampionEngine()
+        print(f"Serving champion {PIPELINE.version}")
     server_address = (host, port)
     ThreadingHTTPServer.allow_reuse_address = True
     httpd = ThreadingHTTPServer(server_address, SentinelRequestHandler)
