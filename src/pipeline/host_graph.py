@@ -73,6 +73,60 @@ def iter_packets(path: Path):
             yield (ts, src, dst, sport, dport, proto, incl, flags, seq)
 
 
+def iter_packets_detailed(path: Path):
+    """Like iter_packets plus payload length (CICFlowMeter TotLen semantics).
+
+    Yields (ts, src, dst, sport, dport, proto, frame_len, flags, seq,
+    payload_len). Payload = IP total length - IP header - TCP/UDP header.
+    """
+    import struct as _struct
+    with open(path, "rb") as fh:
+        magic = fh.read(4)
+        if magic not in (b"\xd4\xc3\xb2\xa1", b"\xa1\xb2\xc3\xd4",
+                         b"\x4d\x3c\xb2\xa1", b"\xa1\xb2\x3c\x4d"):
+            fh.seek(0)
+            for pkt in _iter_packets_dpkt(fh):
+                yield pkt + (max(pkt[6] - 54, 0),)
+            return
+        endian = "<" if magic in (b"\xd4\xc3\xb2\xa1", b"\x4d\x3c\xb2\xa1") else ">"
+        nano = magic in (b"\x4d\x3c\xb2\xa1", b"\xa1\xb2\x3c\x4d")
+        fh.read(20)
+        hdr = _struct.Struct(endian + "IIII")
+        while True:
+            raw = fh.read(16)
+            if len(raw) < 16:
+                return
+            sec, frac, incl, _orig = hdr.unpack(raw)
+            buf = fh.read(incl)
+            if len(buf) < incl:
+                return
+            if len(buf) < 34 or buf[12:14] != b"\x08\x00":
+                continue
+            ip = buf[14:]
+            ihl = (ip[0] & 0x0F) * 4
+            if len(ip) < ihl + 4:
+                continue
+            proto = ip[9]
+            total_len = _struct.unpack_from("!H", ip, 2)[0]
+            src = socket.inet_ntoa(ip[12:16]); dst = socket.inet_ntoa(ip[16:20])
+            sport = dport = flags = seq = 0
+            seg = ip[ihl:]
+            if proto in (6, 17) and len(seg) >= 4:
+                sport, dport = _struct.unpack_from("!HH", seg)
+            transport_hlen = 0
+            if proto == 6 and len(seg) >= 14:
+                seq = _struct.unpack_from("!I", seg, 4)[0]
+                flags = seg[13]
+                transport_hlen = (seg[12] >> 4) * 4
+            elif proto == 17:
+                transport_hlen = 8
+            payload = max(total_len - ihl - transport_hlen, 0) \
+                if total_len else max(incl - 14 - ihl - transport_hlen, 0)
+            ts = sec + frac / (1e9 if nano else 1e6)
+            yield (ts, src, dst, sport, dport, proto, incl, flags, seq,
+                   payload)
+
+
 def _iter_packets_dpkt(fh):
     try:
         reader = dpkt.pcap.Reader(fh)
