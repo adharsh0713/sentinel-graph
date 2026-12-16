@@ -40,6 +40,7 @@ Rules:
 | [0020](0020-threshold-rule-investigation.md) | Threshold-rule investigation: both failures, no defensible rule yet | Accepted |
 | [0021](0021-multi-seed-lstm30-gru10.md) | Multi-seed LSTM-30 vs GRU-10: ranking vs stability | Accepted |
 | [0022](0022-challenger-batch2-ensembles-classical-tcn.md) | Challenger batch 2 — ensembles, classical, TCN | Accepted |
+| [0023](0023-quiet-host-packet-features.md) | Quiet-attack host/packet features — quiet moves, onsets don't | Accepted |
 | [0014](0014-r2-family-mitre-negative-result.md) | R2 family classifier — negative result, MITRE assignment off | Accepted |
 | [0015](0015-gru-and-sequence-length-ablation.md) | GRU challenger and sequence-length ablation | Accepted |
 | [0016](0016-pcap-sample-host-graph-prototype.md) | PCAP sample extraction and host-graph prototype | Accepted |
@@ -65,5 +66,3 @@ What else was on the table, and why it lost.
 What this makes easier, what it makes harder, what we now owe.
 ```
 
-| [0017](0017-host-graph-dataset-subset.md) | Host-graph dataset from range-extracted PCAP subset (R3) | Accepted |
-| [0018](0018-gnn-subset-gate-verdict.md) | Temporal GNN subset benchmark — gate verdict | Accepted |

@@ -607,6 +607,16 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       pr: number; quiet_day_h1_f1: number; onsets: string; ece: number | null;
       history_steps: number }[];
   } | undefined;
+  const quiet = extras?.quiet_host_packet as {
+    results: Record<string, {
+      mean_test_f1: { mean: number; sd: number };
+      mean_test_roc_auc: { mean: number };
+      mean_val_roc_auc: { mean: number };
+      quiet_day_h1_f1_mean: { mean: number };
+      mean_test_ece: { mean: number };
+      onsets_caught_per_seed: number[]; onsets_total: number;
+    }>;
+  } | undefined;
   const gnn = extras?.gnn_challenger as {
     coverage: string;
     horizons: Record<string, { test: { f1: number; fpr: number; pr_auc: number } }>;
@@ -771,6 +781,33 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
                   <td className="num">{r.onsets}</td>
                   <td className="num">{r.ece === null ? '—' : num(r.ece)}</td>
                   <td className="num">{r.history_steps} steps</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      {quiet && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">Quiet-attack host/packet features (ADR-0023)</h3>
+          <p className="text-earth-muted mb-3">
+            24 host/packet features from the PCAP subset (~23 of ~440 hosts/day,
+            coverage mask for uncovered train days) added to the 24 aggregate
+            features, full 5/2/3 protocol, 5 seeds. Quiet-day ranking moves
+            (validation ROC above chance for the first time); onsets remain
+            0/5 and seed stability worsens. Evidence only, no promotion.
+          </p>
+          <table>
+            <thead><tr><th>Arm</th><th>Test F1</th><th>Test ROC</th><th>Val ROC</th>
+              <th>Quiet-day h1 F1</th><th>Onsets</th><th>ECE</th></tr></thead>
+            <tbody>
+              {Object.entries(quiet.results).map(([name, r]) => (
+                <tr key={name}><td className="font-bold">{name}</td>
+                  <td className="num">{num(r.mean_test_f1.mean)} ± {num(r.mean_test_f1.sd)}</td>
+                  <td className="num">{num(r.mean_test_roc_auc.mean)}</td>
+                  <td className="num">{num(r.mean_val_roc_auc.mean)}</td>
+                  <td className="num">{num(r.quiet_day_h1_f1_mean.mean)}</td>
+                  <td className="num">{Math.max(...r.onsets_caught_per_seed)}/{r.onsets_total} best seed</td>
+                  <td className="num">{num(r.mean_test_ece.mean)}</td></tr>
               ))}
             </tbody>
           </table>

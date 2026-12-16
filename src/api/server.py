@@ -134,7 +134,8 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                                   ("family_mitre", "family_mitre_metrics.json"),
                                   ("gnn_challenger", "gnn_challenger.json"),
                                   ("multiseed_benchmark", "multiseed_benchmark.json"),
-                                  ("challenger_batch2", "challenger_batch2.json")):
+                                  ("challenger_batch2", "challenger_batch2.json"),
+                                  ("quiet_host_packet", "quiet_host_packet_features.json")):
                     extra = BASE_DIR / "reports" / name
                     if extra.exists():
                         payload[key] = json.loads(extra.read_text())

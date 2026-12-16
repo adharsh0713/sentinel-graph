@@ -104,3 +104,4 @@ data/pcap_inventory_full.json
 data/pcap_hosts/
 data/host_graph/
 data/host_graph_stream/
+data/host_packet_features/
