@@ -44,6 +44,7 @@ Rules:
 | [0014](0014-r2-family-mitre-negative-result.md) | R2 family classifier — negative result, MITRE assignment off | Accepted |
 | [0015](0015-gru-and-sequence-length-ablation.md) | GRU challenger and sequence-length ablation | Accepted |
 | [0016](0016-pcap-sample-host-graph-prototype.md) | PCAP sample extraction and host-graph prototype | Accepted |
+| [0024](0024-gru-programme-verdict.md) | GRU programme: ensemble, temporal resolution, capacity | Accepted |
 
 ## Template
 
@@ -65,4 +66,3 @@ What else was on the table, and why it lost.
 ## Consequences
 What this makes easier, what it makes harder, what we now owe.
 ```
-

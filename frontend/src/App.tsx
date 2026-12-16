@@ -617,6 +617,11 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       onsets_caught_per_seed: number[]; onsets_total: number;
     }>;
   } | undefined;
+  const programme = (['gru_programme', 'host_programme', 'own_formulation'] as const)
+    .map((k) => [k, extras?.[k]] as const).filter(([, v]) => v) as
+    [string, { decision_rows?: { model: string; f1: number; roc: number;
+      val_roc: number; quiet: number; onsets: string; ece: number;
+      episodes: number }[] }][];
   const gnn = extras?.gnn_challenger as {
     coverage: string;
     horizons: Record<string, { test: { f1: number; fpr: number; pr_auc: number } }>;
@@ -813,6 +818,28 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
           </table>
         </section>
       )}
+      {programme.map(([key, prog]) => prog.decision_rows && (
+        <section className="panel p-4" key={key}>
+          <h3 className="font-extrabold mb-1">{key.split('_').join(' ')} — programme results</h3>
+          <p className="text-earth-muted mb-3">
+            Owner programme (GRU → host → own formulation), locked protocol, validation-selected
+            configs, no promotion. Full method and caveats in the ADR for this phase.
+          </p>
+          <table>
+            <thead><tr><th>Model</th><th>F1</th><th>ROC</th><th>Val ROC</th><th>Quiet h1</th>
+              <th>Onsets</th><th>ECE</th><th>Episodes</th></tr></thead>
+            <tbody>
+              {prog.decision_rows.map((r) => (
+                <tr key={r.model}><td className="font-bold">{r.model}</td>
+                  <td className="num">{num(r.f1)}</td><td className="num">{num(r.roc)}</td>
+                  <td className="num">{num(r.val_roc)}</td><td className="num">{num(r.quiet)}</td>
+                  <td className="num">{r.onsets}</td><td className="num">{num(r.ece)}</td>
+                  <td className="num">{r.episodes}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))}
       {gnn && (
         <section className="panel p-4">
           <h3 className="font-extrabold mb-1">Host-graph temporal GNN — subset challenger (R3)</h3>
