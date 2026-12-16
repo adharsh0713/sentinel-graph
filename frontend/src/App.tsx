@@ -1020,6 +1020,7 @@ function ModelsView({ metrics, result, error }: {
   const [registry, setRegistry] = useState<RegistryEntry[] | null>(null);
   const [shadow, setShadow] = useState<ShadowStatus | null>(null);
   const [registryError, setRegistryError] = useState('');
+  const [ops, setOps] = useState<any>(null);
   useEffect(() => {
     fetch('/registry', { headers: authHeaders() }).then(async (r) => {
       if (!r.ok) throw new Error(`registry ${r.status}`);
@@ -1028,6 +1029,9 @@ function ModelsView({ metrics, result, error }: {
     }).catch((e) => setRegistryError(String(e)));
     fetch('/shadow/status', { headers: authHeaders() }).then(async (r) => {
       if (r.ok) setShadow(await r.json() as ShadowStatus);
+    }).catch(() => undefined);
+    fetch('/ops/metrics', { headers: authHeaders() }).then(async (r) => {
+      if (r.ok) setOps(await r.json());
     }).catch(() => undefined);
   }, []);
   const thresholds = result
@@ -1123,6 +1127,27 @@ function ModelsView({ metrics, result, error }: {
           onsets reported) and never automatic; rollback to the previous champion is
           one audited switch. CLI: scripts/model_registry.py.
         </p>
+      </section>
+      <section className="panel p-4">
+        <h3 className="font-extrabold mb-2">Operations (ADR-0035)</h3>
+        {ops ? (
+          <p className="leading-relaxed">
+            Model <b>{ops.model_version ?? '—'}</b>, uptime{' '}
+            <span className="num">{Math.round(ops.uptime_s)}s</span>, requests{' '}
+            <span className="num">{ops.requests_total}</span> (5xx{' '}
+            <span className="num">{ops.errors_5xx}</span>), forecasts{' '}
+            <span className="num">{ops.forecasts}</span>, alert rate{' '}
+            <span className="num">{ops.signals.alert_rate !== null
+              ? num(ops.signals.alert_rate) : '—'}</span>, degraded rate{' '}
+            <span className="num">{ops.signals.degraded_rate !== null
+              ? num(ops.signals.degraded_rate) : '—'}</span>, mean 30s risk{' '}
+            <span className="num">{ops.signals.mean_risk_30s_recent !== null
+              ? num(ops.signals.mean_risk_30s_recent) : '—'}</span>.
+            {ops.active_alert_rules.length
+              ? <> <b>Active alert rules:</b> {ops.active_alert_rules.join(', ')}.</>
+              : ' No alert rules firing.'}
+          </p>
+        ) : <p className="text-earth-muted">Loading operations metrics…</p>}
       </section>
       <section className="panel p-4">
         <h3 className="font-extrabold mb-2">Shadow serving</h3>

@@ -26,6 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
 from src.api.auth import TenantStore
+from src.api.monitoring import OpsMetrics, log_json, validate_startup_config
 from src.pipeline.champion import ChampionEngine
 from src.pipeline.live_ingestion import (
     FlowRecord, LiveStateBuilder, cic_csv_records, merge_sorted_packets)
@@ -41,6 +42,7 @@ SHADOW = ShadowScorer(
 REGISTRY_LOCK = threading.Lock()
 TENANTS = TenantStore()
 TLS_ENABLED = False
+OPS = OpsMetrics()
 
 
 def _reload_pipeline_from_registry():
@@ -149,13 +151,47 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                              "max-age=31536000; includeSubDomains")
 
     def _send_json(self, status_code, data):
+        self._response_status = status_code
         self.send_response(status_code)
         self.send_header("Content-Type", "application/json")
         self._security_headers()
         self.end_headers()
         self.wfile.write(json.dumps(data, indent=2).encode("utf-8"))
 
+    def _endpoint_template(self):
+        path = urlparse(self.path).path
+        if path.startswith("/registry/"):
+            return "/registry/{id}"
+        if path.startswith(("/assets/", "/app/assets/")):
+            return "/assets/{file}"
+        return path
+
+    def _dispatch(self, handler):
+        self._response_status = 500
+        t0 = time.perf_counter()
+        try:
+            handler()
+        except BrokenPipeError:
+            self._response_status = 499
+        except Exception:
+            log_json("request_error", method=self.command,
+                     endpoint=self._endpoint_template())
+            raise
+        finally:
+            principal = getattr(self, "_principal_cache", None)
+            OPS.record_request(
+                self.command, self._endpoint_template(),
+                self._response_status,
+                (time.perf_counter() - t0) * 1000,
+                principal.tenant_id if principal else "anon")
+
     def do_GET(self):
+        self._dispatch(self._do_GET)
+
+    def do_POST(self):
+        self._dispatch(self._do_POST)
+
+    def _do_GET(self):
         if self.path in ["/", "/dashboard"]:
             self.send_response(302)
             self.send_header("Location", "/app/")
@@ -217,6 +253,25 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                     "LOCAL DEMO MODE: auth disabled, localhost only"),
                 "tls": TLS_ENABLED,
             })
+        elif self.path == "/health/live":
+            self._send_json(200, {"status": "alive"})
+        elif self.path == "/health/ready":
+            ready = PIPELINE is not None
+            self._send_json(200 if ready else 503, {
+                "status": "ready" if ready else "not_ready",
+                "model_version": getattr(PIPELINE, "version", None),
+                "tls": TLS_ENABLED,
+                "auth_mode": ("tenancy" if TENANTS.configured else
+                              "legacy" if os.environ.get("SENTINEL_API_TOKEN")
+                              else "demo")})
+        elif self.path == "/ops/metrics":
+            if not self._require("viewer"):
+                return
+            with LIVE_LOCK:
+                sessions = [_live_status(t) for t in list(LIVE_SESSIONS)]
+            self._send_json(200, OPS.snapshot(
+                model_version=getattr(PIPELINE, "version", None),
+                shadow=SHADOW.status(), live_sessions=sessions))
         elif self.path == "/auth/me":
             if not self._require("viewer"):
                 return
@@ -344,6 +399,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                         "version": "lstm-10-rollback",
                         "degraded": host is None})
                 SHADOW.observe(agg, host, forecast)
+                OPS.record_forecast(forecast)
                 forecast["live"] = {"source": _session(tenant_id)["source"],
                                     "host_masks": masks,
                                     "status": _live_status(tenant_id)}
@@ -479,7 +535,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
         except Exception:
             self._send_json(500, {"error": "Internal error."})
 
-    def do_POST(self):
+    def _do_POST(self):
         if self.path.startswith("/admin/"):
             if not self._require("admin"):
                 return
@@ -587,6 +643,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                         "name": "LSTM-10 rollback",
                         "version": "lstm-10-rollback", "degraded": False})
                 SHADOW.observe(seq, host, forecast)
+                OPS.record_forecast(forecast)
                 _audit_forecast(seq, forecast, self._principal().tenant_id)
                 self._send_json(200, forecast)
             except (ValueError, TypeError, json.JSONDecodeError):
@@ -605,6 +662,15 @@ def run_server(port=8080, host=""):
     port = int(port)
     host = str(host)
 
+    problems = validate_startup_config(
+        tenants_configured=TENANTS.configured,
+        tls_cert=os.environ.get("SENTINEL_TLS_CERT", ""),
+        tls_key=os.environ.get("SENTINEL_TLS_KEY", ""), host=host)
+    if problems:
+        for problem in problems:
+            log_json("startup_config_error", problem=problem)
+        raise SystemExit("Refusing to start (fail-closed): "
+                         + "; ".join(problems))
     print(f"Initializing SentinelGraph Inference Engine...")
     # Champion by default; SENTINEL_MODEL=lstm is the tested rollback.
     if os.environ.get("SENTINEL_MODEL", "champion").lower() == "lstm":
@@ -638,6 +704,12 @@ def run_server(port=8080, host=""):
         print("WARNING: serving plain HTTP on a non-localhost bind. "
               "Set SENTINEL_TLS_CERT/SENTINEL_TLS_KEY or use a TLS "
               "reverse proxy (see docs/deployment.md).")
+    log_json("startup", port=port, scheme=scheme,
+             model_version=getattr(PIPELINE, "version", None),
+             env=os.environ.get("SENTINEL_ENV", "demo"),
+             auth_mode=("tenancy" if TENANTS.configured else
+                        "legacy" if os.environ.get("SENTINEL_API_TOKEN")
+                        else "demo"))
     print(f"SentinelGraph REST API Server listening on port {port}...")
     print(f"  Intelligence Platform: {scheme}://localhost:{port}/app/")
     print(f"  Health Check:          {scheme}://localhost:{port}/health")
