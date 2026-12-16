@@ -573,12 +573,12 @@ function IncidentsView({ session, setVerdict }: {
   );
 }
 
-/* Per-day F1 from the 2026-12-15 5/2/3 retrain per-day evaluation
-   (aggregate metrics above come live from GET /metrics). */
+/* Per-day F1 from the 2026-12-16 corrected-ordering retrain (ADR-0019;
+   aggregate metrics above come live from GET /metrics). */
 const PER_DAY_F1: { day: string; note: string; f1: [number, number, number, number] }[] = [
-  { day: '28 Feb 2018', note: 'test', f1: [0.282, 0.333, 0.326, 0.276] },
-  { day: '1 Mar 2018', note: 'test · infiltration', f1: [0.183, 0.211, 0.197, 0.176] },
-  { day: '2 Mar 2018', note: 'test · botnet', f1: [0.956, 0.952, 0.951, 0.945] },
+  { day: '28 Feb 2018', note: 'test', f1: [0.015, 0.007, 0.015, 0.015] },
+  { day: '1 Mar 2018', note: 'test · infiltration', f1: [0.006, 0.0, 0.0, 0.0] },
+  { day: '2 Mar 2018', note: 'test · botnet', f1: [0.395, 0.427, 0.341, 0.503] },
 ];
 
 function EvaluationView({ metrics, extras, error, loading, retry }: {
@@ -651,8 +651,8 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       <section className="panel p-4">
         <h3 className="font-extrabold mb-1">Per-day F1 (test split)</h3>
         <p className="text-earth-muted mb-3">
-          Source: 2026-12-15 retrain per-day evaluation (README). The aggregate is driven by
-          the loud botnet day; quiet infiltration remains the hard case. Only 5 attack onsets
+          Source: 2026-12-16 corrected-ordering retrain (ADR-0019). The aggregate is driven by
+          the loud botnet day; quiet infiltration scores zero at the validation threshold. Only 5 attack onsets
           exist in the test split, so early-warning evidence is still thin.
         </p>
         <table>
@@ -672,8 +672,8 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
         <section className="panel p-4">
           <h3 className="font-extrabold mb-1">Calibration &amp; lead time (R1)</h3>
           <p className="text-earth-muted mb-3">
-            Raw test calibration by horizon; temperature scaling from validation made it
-            worse and is not shipped (ADR-0013). Lead time:{' '}
+            Raw test calibration by horizon on corrected ordering; temperature scaling
+            from validation is mixed and not shipped (ADR-0013/0019). Lead time:{' '}
             <b>{calib.lead_time.onsets_with_alert_at_or_before}/{calib.lead_time.test_onsets} onsets</b>{' '}
             alerted at or before onset; {calib.lead_time.alert_episodes_test} alert episodes,{' '}
             {calib.lead_time.false_alert_episodes_no_attack_within_5min} false. {calib.lead_time.caveat}
@@ -694,8 +694,9 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
         <section className="panel p-4">
           <h3 className="font-extrabold mb-1">Challengers &amp; sequence-length ablation</h3>
           <p className="text-earth-muted mb-3">
-            Mean test F1 across horizons, locked protocol. Champion LSTM at 10 steps remains
-            best; GRU trails at every length (ADR-0015). No promotion without owner approval.
+            Mean test F1 across horizons, corrected ordering (ADR-0019). GRU is stable
+            (~0.67) and beats every LSTM; LSTM-10 collapsed under this protocol.
+            No promotion without owner approval.
           </p>
           <table>
             <thead><tr><th>Model</th><th>5 steps</th><th>10 steps</th><th>20 steps</th><th>30 steps</th></tr></thead>
@@ -717,7 +718,7 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
           <h3 className="font-extrabold mb-1">Host-graph temporal GNN — subset challenger (R3)</h3>
           <p className="text-earth-muted mb-3">
             Real host graph from range-extracted PCAP ({gnn.coverage}). Gate verdict:
-            does not earn promotion; champion unchanged (ADR-0018). Onsets caught{' '}
+            does not earn promotion; champion unchanged (ADR-0018/0019). Onsets caught{' '}
             {gnn.onset_subset_test.caught_at_threshold}/{gnn.onset_subset_test.onsets}.
           </p>
           <table>
@@ -794,7 +795,7 @@ function ModelsView({ metrics, result, error }: {
           <thead><tr><th>Model</th><th>Status</th><th>Promotion gate</th></tr></thead>
           <tbody>
             {[
-              ['GRU / RNN variants', 'research'],
+              ['GRU / RNN variants', 'research · beats LSTM on corrected ordering, promotion pending owner (ADR-0019)'],
               ['Host-graph temporal GNN', 'research · subset benchmark done, gate not passed (ADR-0018)'],
               ['Latent world model', 'research'],
               ['Classical baselines (logistic regression etc.)', 'benchmarked in research layer'],

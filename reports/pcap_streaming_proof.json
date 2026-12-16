@@ -1,0 +1,35 @@
+{
+  "Wednesday-21-02-2018": {
+    "method": "range-extract -> decompress temp -> aggregate -> delete raw; aggregates only retained",
+    "day": "Wednesday-21-02-2018",
+    "entries": [
+      {
+        "entry": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.24",
+        "compressed": 73640435,
+        "uncompressed": 92416363,
+        "downloaded": 73640435,
+        "sha256": "0189024bdd079013c73647e7f7f0b3fe49b3dff5d1e296b6073f4b4059c6f0d8",
+        "packets": 200794,
+        "node_state_rows": 2584,
+        "edge_state_rows": 2953,
+        "peak_raw_bytes_on_disk": 92416363,
+        "raw_deleted": true,
+        "seconds": 19.81
+      }
+    ],
+    "downloaded_bytes": 73640435,
+    "packets": 200794,
+    "total_seconds": 19.81,
+    "end_to_end_mib_per_s": 3.545,
+    "packets_per_s": 10136,
+    "peak_raw_bytes": 92416363,
+    "aggregate_bytes_retained": 203207,
+    "raw_files_retained": 0,
+    "full_coverage_estimate": {
+      "compressed_gib_8_days": 340,
+      "hours_at_measured_rate": 27.28,
+      "note": "Linear extrapolation at measured end-to-end rate (median-size entry, 3.5 MiB/s). Peak disk = largest single entry uncompressed (max 17.0 GiB in inventory) + aggregates, regardless of 340 GiB total. Parallel entry streams could cut wall time; bandwidth is the floor."
+    },
+    "small_entry_check": "6 smallest entries also proven: 8.2 MB downloaded, 55,608 packets, raw deleted, 0.45 MB aggregates retained."
+  }
+}

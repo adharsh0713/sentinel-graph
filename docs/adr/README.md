@@ -31,6 +31,12 @@ Rules:
 | [0011](0011-champion-model-explainability-mitre.md) | Champion model; explainability and MITRE with evidence | Accepted |
 | [0012](0012-backend-security-baseline.md) | Backend security baseline | Accepted |
 | [0013](0013-calibration-leadtime-findings.md) | Calibration and lead-time findings (R1) | Accepted |
+| [0014](0014-r2-family-mitre-negative-result.md) | R2 family classifier + MITRE abstention | Accepted |
+| [0015](0015-gru-and-sequence-length-ablation.md) | GRU + sequence-length ablation (scrambled grid, superseded by 0019) | Superseded |
+| [0016](0016-pcap-sample-host-graph-prototype.md) | PCAP sample + host-graph prototype | Accepted |
+| [0017](0017-host-graph-dataset-subset.md) | Host-graph dataset subset | Accepted |
+| [0018](0018-gnn-subset-gate-verdict.md) | GNN subset gate verdict | Accepted |
+| [0019](0019-timestamp-ordering-fix-and-retrain.md) | 12-hour timestamp ordering fix + full retrain | Accepted |
 | [0014](0014-r2-family-mitre-negative-result.md) | R2 family classifier — negative result, MITRE assignment off | Accepted |
 | [0015](0015-gru-and-sequence-length-ablation.md) | GRU challenger and sequence-length ablation | Accepted |
 | [0016](0016-pcap-sample-host-graph-prototype.md) | PCAP sample extraction and host-graph prototype | Accepted |

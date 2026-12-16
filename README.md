@@ -32,10 +32,20 @@ for 30/60/120/300s horizons; gradient-times-input attributions.
 Data: CSE-CIC-IDS2018, all 10 days, chronological 5/2/3 split
 (train 14/15/16/20/21 Feb, validation 22/23 Feb, test 28 Feb + 1/2 Mar).
 
-Aggregate test: **F1 0.709 / 0.714 / 0.711 / 0.697** (30/60/120/300s),
-FPR 2.2–2.7%, intensity MAE ≈ 0.107. Per-day F1 at 60s: 2 Mar botnet 0.95,
-28 Feb 0.33, 1 Mar infiltration 0.21 — quiet attacks remain the hard case,
-and we report that rather than hiding behind the aggregate.
+**Timestamp correction (2026-12-16, ADR-0019):** the processed CSVs record
+afternoon on a 12-hour clock (01:00–07:59 is really 13:00–19:59 AST). All
+results below are after fixing the state ordering and retraining; earlier
+headline numbers measured on the scrambled grid are retired.
+
+Aggregate test (corrected LSTM-10): **F1 0.238 / 0.258 / 0.203 / 0.311**
+(30/60/120/300s), FPR 0.5–1.1%, ROC-AUC ≈ 0.81, intensity MAE ≈ 0.175.
+Per-day F1 at 60s: 2 Mar botnet 0.43, 28 Feb 0.01, 1 Mar infiltration
+0.00. The validation web-attack days are near-random for this model, so
+the FPR-capped threshold lands high and recall collapses — a
+threshold/calibration failure we report rather than hide. GRU challenger
+on the same corrected protocol: mean F1 0.67 at every sequence length,
+stable where LSTM is not; promotion is an owner decision (ADR-0019).
+Onsets caught: 0/5 — sustained-risk forecasting, not proven early warning.
 
 Holdout evidence (previous 8-day checkpoint, untouched, on the two days it
 had never seen): 1 Mar infiltration F1 0.20–0.33 at <1% FPR (too
@@ -114,7 +124,8 @@ Set `SENTINEL_API_TOKEN` to require `Authorization: Bearer <token>` on
 
 - Attack type is not yet predicted; only presence and intensity.
   MITRE output is `Unassigned` until the evidence-based mapping lands.
-- Onset (true early-warning) evidence is thin: 5 onsets in the test split.
+- Onset (true early-warning) evidence is thin: 5 onsets in the test split, 0 caught at threshold.
+- Validation-regime threshold transfer is the current weakest link (ADR-0019).
 - Empty 30s bins are treated as zero-traffic states — an explicit
   assumption; the CSVs do not prove capture was alive in those bins.
 - Live capture/PCAP ingestion is in progress; today the real input is a
