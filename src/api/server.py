@@ -14,6 +14,7 @@ from collections import defaultdict, deque
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 import sys
+import ssl
 import threading
 import numpy as np
 
@@ -24,6 +25,7 @@ _rate_buckets: dict[str, deque] = defaultdict(deque)
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
+from src.api.auth import TenantStore
 from src.pipeline.champion import ChampionEngine
 from src.pipeline.live_ingestion import (
     FlowRecord, LiveStateBuilder, cic_csv_records, merge_sorted_packets)
@@ -37,6 +39,8 @@ SHADOW = ShadowScorer(
     os.environ.get("SENTINEL_SHADOW_MODEL") or None,
     float(os.environ.get("SENTINEL_SHADOW_SAMPLE_RATE", "1.0")))
 REGISTRY_LOCK = threading.Lock()
+TENANTS = TenantStore()
+TLS_ENABLED = False
 
 
 def _reload_pipeline_from_registry():
@@ -50,8 +54,9 @@ def _reload_pipeline_from_registry():
 
 PIPELINE = None
 
-# Single live session (multi-tenancy is Phase 4). Guarded by lock.
-LIVE = {"builder": None, "source": None, "started_at": None}
+# Per-tenant live sessions (Phase 4). Guarded by lock; a tenant can
+# only ever see/touch its own session.
+LIVE_SESSIONS: dict[str, dict] = {}
 LIVE_LOCK = threading.Lock()
 MAX_INGEST_ITEMS = 5000
 LIVE_REPLAY_DAYS = {"Wednesday-28-02-2018", "Thursday-01-03-2018",
@@ -59,15 +64,22 @@ LIVE_REPLAY_DAYS = {"Wednesday-28-02-2018", "Thursday-01-03-2018",
                     "Thursday-22-02-2018", "Friday-23-02-2018"}
 
 
-def _live_status() -> dict:
-    builder = LIVE["builder"]
+def _session(tenant_id: str) -> dict:
+    return LIVE_SESSIONS.setdefault(
+        tenant_id, {"builder": None, "source": None, "started_at": None})
+
+
+def _live_status(tenant_id: str) -> dict:
+    session = _session(tenant_id)
+    builder = session["builder"]
     if builder is None:
-        return {"active": False}
+        return {"active": False, "tenant_id": tenant_id}
     status = builder.status()
     window = builder.window()
     degraded = window is None or window[1] is None
-    return {"active": True, "source": LIVE["source"],
-            "started_at": LIVE["started_at"],
+    return {"active": True, "tenant_id": tenant_id,
+            "source": session["source"],
+            "started_at": session["started_at"],
             "degraded": degraded,
             "degraded_reason": ("host stream absent in window; forecast "
                                 "runs aggregate-only" if degraded else None),
@@ -75,17 +87,17 @@ def _live_status() -> dict:
 
 
 
-def _audit_forecast(seq, forecast) -> None:
+def _audit_forecast(seq, forecast, tenant_id="demo") -> None:
     """Append-only forecast audit log: input hash + outcome, never raw traffic."""
     try:
-        log_dir = BASE_DIR / "logs"
-        log_dir.mkdir(exist_ok=True)
+        log_dir = BASE_DIR / "logs" / tenant_id
+        log_dir.mkdir(parents=True, exist_ok=True)
         entry = {
             "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "input_sha256": hashlib.sha256(np.asarray(seq, dtype=np.float32).tobytes()).hexdigest(),
             "risk_by_horizon": forecast.get("forecast_horizons"),
             "alert": forecast.get("early_warning", {}).get("status"),
-            "model": forecast.get("model"),
+            "model": forecast.get("model"), "tenant_id": tenant_id,
         }
         with open(log_dir / "forecast_audit.jsonl", "a", encoding="utf-8") as fh:
             fh.write(json.dumps(entry) + "\n")
@@ -94,26 +106,52 @@ def _audit_forecast(seq, forecast) -> None:
 
 
 class SentinelRequestHandler(BaseHTTPRequestHandler):
-    def _authorized(self) -> bool:
-        token = os.environ.get("SENTINEL_API_TOKEN", "")
-        if not token:
-            return True  # local demo mode; set SENTINEL_API_TOKEN to require auth
-        supplied = self.headers.get("Authorization", "")
-        return hmac.compare_digest(supplied, f"Bearer {token}")
+    def _principal(self):
+        if not hasattr(self, "_principal_cache"):
+            self._principal_cache = TENANTS.authenticate(
+                self.headers.get("Authorization", ""))
+        return self._principal_cache
+
+    def _require(self, role: str = "viewer") -> bool:
+        """Enforce authentication + RBAC. Sends 401/403 and returns False."""
+        principal = self._principal()
+        if principal is None:
+            self._send_json(401, {"error": "Unauthorized."})
+            return False
+        if not principal.can(role):
+            self._send_json(403, {"error": f"Requires {role} role.",
+                                  "your_role": principal.role})
+            return False
+        return True
+
+    def _authorized(self) -> bool:  # legacy shim
+        return self._principal() is not None
 
     def _rate_limited(self) -> bool:
+        principal = self._principal()
+        tenant_id = principal.tenant_id if principal else "anon"
+        limit, _ = TENANTS.limits(tenant_id)
         now = time.monotonic()
-        bucket = _rate_buckets[self.client_address[0]]
+        bucket = _rate_buckets[f"{tenant_id}:{self.client_address[0]}"]
         while bucket and now - bucket[0] > 60:
             bucket.popleft()
-        if len(bucket) >= RATE_LIMIT_PER_MINUTE:
+        if len(bucket) >= limit:
             return True
         bucket.append(now)
         return False
 
+    def _security_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        if TLS_ENABLED:
+            self.send_header("Strict-Transport-Security",
+                             "max-age=31536000; includeSubDomains")
+
     def _send_json(self, status_code, data):
         self.send_response(status_code)
         self.send_header("Content-Type", "application/json")
+        self._security_headers()
         self.end_headers()
         self.wfile.write(json.dumps(data, indent=2).encode("utf-8"))
 
@@ -171,10 +209,24 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                     "thresholds_from_validation": PIPELINE is not None,
                 },
                 "model_version": getattr(PIPELINE, "version", "lstm-10-rollback"),
+                "auth_mode": ("tenancy" if TENANTS.configured else
+                              "legacy" if os.environ.get("SENTINEL_API_TOKEN")
+                              else "demo"),
+                "demo_mode_warning": (None if TENANTS.configured or
+                    os.environ.get("SENTINEL_API_TOKEN") else
+                    "LOCAL DEMO MODE: auth disabled, localhost only"),
+                "tls": TLS_ENABLED,
             })
+        elif self.path == "/auth/me":
+            if not self._require("viewer"):
+                return
+            self._send_json(200, self._principal().public())
+        elif self.path == "/admin/tenants":
+            if not self._require("admin"):
+                return
+            self._send_json(200, {"tenants": TENANTS.list_tenants()})
         elif self.path == "/metrics":
-            if not self._authorized():
-                self._send_json(401, {"error": "Unauthorized."})
+            if not self._require("viewer"):
                 return
             report_file = BASE_DIR / "reports/m2_multi_horizon_metrics.json"
             if report_file.exists():
@@ -203,8 +255,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
             else:
                 self._send_json(404, {"error": "Metrics not found."})
         elif urlparse(self.path).path == "/replay":
-            if not self._authorized():
-                self._send_json(401, {"error": "Unauthorized."})
+            if not self._require("viewer"):
                 return
             qs = parse_qs(urlparse(self.path).query)
             day = qs.get("day", [""])[0]
@@ -234,8 +285,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 "timestamps": [str(v) for v in ts],
             })
         elif self.path == "/registry":
-            if not self._authorized():
-                self._send_json(401, {"error": "Unauthorized."})
+            if not self._require("viewer"):
                 return
             self._send_json(200, {
                 "champion_id": REGISTRY.data["champion_id"],
@@ -244,8 +294,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 "entries": [{**e, "integrity": REGISTRY.verify(e)}
                             for e in REGISTRY.list_entries()]})
         elif self.path.startswith("/registry/"):
-            if not self._authorized():
-                self._send_json(401, {"error": "Unauthorized."})
+            if not self._require("viewer"):
                 return
             model_id = self.path[len("/registry/"):]
             try:
@@ -257,32 +306,33 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
             except RegistryError as exc:
                 self._send_json(404, {"error": str(exc)})
         elif self.path == "/shadow/status":
-            if not self._authorized():
-                self._send_json(401, {"error": "Unauthorized."})
+            if not self._require("viewer"):
                 return
             self._send_json(200, SHADOW.status())
         elif self.path == "/live/status":
-            if not self._authorized():
-                self._send_json(401, {"error": "Unauthorized."})
+            if not self._require("viewer"):
                 return
             with LIVE_LOCK:
-                self._send_json(200, _live_status())
+                self._send_json(200, _live_status(self._principal().tenant_id))
         elif self.path == "/live/forecast":
-            if not self._authorized():
-                self._send_json(401, {"error": "Unauthorized."})
+            if not self._require("viewer"):
                 return
             if self._rate_limited():
                 self._send_json(429, {"error": "Rate limit exceeded."})
                 return
+            tenant_id = self._principal().tenant_id
+            if not TENANTS.consume_forecast_quota(tenant_id):
+                self._send_json(429, {"error": "Daily forecast quota exceeded."})
+                return
             with LIVE_LOCK:
-                builder = LIVE["builder"]
+                builder = _session(tenant_id)["builder"]
                 if builder is None:
                     self._send_json(409, {"error": "No live session. POST /live/start first."})
                     return
                 window = builder.window()
                 if window is None:
                     self._send_json(409, {"error": "Window not full yet (need 10 states).",
-                                          "status": _live_status()})
+                                          "status": _live_status(tenant_id)})
                     return
                 agg, host, masks = window
                 try:
@@ -294,10 +344,10 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                         "version": "lstm-10-rollback",
                         "degraded": host is None})
                 SHADOW.observe(agg, host, forecast)
-                forecast["live"] = {"source": LIVE["source"],
+                forecast["live"] = {"source": _session(tenant_id)["source"],
                                     "host_masks": masks,
-                                    "status": _live_status()}
-                _audit_forecast(agg, forecast)
+                                    "status": _live_status(tenant_id)}
+                _audit_forecast(agg, forecast, tenant_id)
                 self._send_json(200, forecast)
         else:
             self._send_json(404, {"error": "Endpoint not found."})
@@ -315,9 +365,10 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
             return None, (400, {"error": "Invalid JSON body."})
 
     def _live_post(self):
-        if not self._authorized():
-            self._send_json(401, {"error": "Unauthorized."})
+        if not self._require("operator"):
             return
+        tenant_id = self._principal().tenant_id
+        session = _session(tenant_id)
         if self._rate_limited():
             self._send_json(429, {"error": "Rate limit exceeded."})
             return
@@ -332,27 +383,27 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                     if source not in ("packets", "flows", "zeek", "cic"):
                         self._send_json(400, {"error": "source must be packets|flows|zeek|cic"})
                         return
-                    LIVE["builder"] = LiveStateBuilder(
+                    session["builder"] = LiveStateBuilder(
                         internal_cidrs=payload.get(
                             "internal_cidrs", ["172.31.0.0/16"]),
                         host_scope_cidrs=payload.get("host_scope_cidrs"),
                         aggregate_from_packets=payload.get(
                             "aggregate_from_packets", True),
                         host_stream_expected=source in ("packets", "zeek"))
-                    LIVE["source"] = source
-                    LIVE["started_at"] = time.strftime(
+                    session["source"] = source
+                    session["started_at"] = time.strftime(
                         "%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-                    self._send_json(200, _live_status())
+                    self._send_json(200, _live_status(tenant_id))
                 elif self.path == "/live/stop":
-                    builder = LIVE["builder"]
+                    builder = session["builder"]
                     if builder is not None:
                         builder.flush()
-                    status = _live_status()
-                    LIVE["builder"] = None
-                    LIVE["source"] = None
+                    status = _live_status(tenant_id)
+                    session["builder"] = None
+                    session["source"] = None
                     self._send_json(200, {"stopped": True, "final": status})
                 elif self.path == "/live/ingest":
-                    builder = LIVE["builder"]
+                    builder = session["builder"]
                     if builder is None:
                         self._send_json(409, {"error": "No live session."})
                         return
@@ -375,9 +426,9 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                             if k in FlowRecord.__dataclass_fields__}))
                     if payload.get("flush"):
                         builder.flush()
-                    self._send_json(200, _live_status())
+                    self._send_json(200, _live_status(tenant_id))
                 elif self.path == "/live/replay":
-                    builder = LIVE["builder"]
+                    builder = session["builder"]
                     if builder is None:
                         self._send_json(409, {"error": "No live session."})
                         return
@@ -420,7 +471,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                         return
                     if payload.get("flush", True):
                         builder.flush()
-                    self._send_json(200, _live_status())
+                    self._send_json(200, _live_status(tenant_id))
                 else:
                     self._send_json(404, {"error": "Endpoint not found."})
         except (ValueError, TypeError, KeyError) as exc:
@@ -429,9 +480,36 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
             self._send_json(500, {"error": "Internal error."})
 
     def do_POST(self):
-        if self.path.startswith("/registry/") or self.path == "/shadow/config":
-            if not self._authorized():
-                self._send_json(401, {"error": "Unauthorized."})
+        if self.path.startswith("/admin/"):
+            if not self._require("admin"):
+                return
+            if self._rate_limited():
+                self._send_json(429, {"error": "Rate limit exceeded."})
+                return
+            payload, err = self._read_json_body()
+            if err:
+                self._send_json(*err)
+                return
+            try:
+                if self.path == "/admin/tenants":
+                    self._send_json(201, TENANTS.create_tenant(
+                        payload["tenant_id"], payload.get("name", ""),
+                        payload.get("rate_per_minute", 120),
+                        payload.get("daily_forecast_quota", 100000)))
+                elif self.path == "/admin/keys":
+                    self._send_json(201, TENANTS.create_key(
+                        payload["tenant_id"], payload["role"],
+                        payload.get("label", "")))
+                elif self.path == "/admin/keys/revoke":
+                    self._send_json(200, TENANTS.revoke_key(
+                        payload["tenant_id"], payload["prefix"]))
+                else:
+                    self._send_json(404, {"error": "Endpoint not found."})
+            except (KeyError, ValueError) as exc:
+                self._send_json(400, {"error": str(exc)})
+        elif self.path.startswith("/registry/") or self.path == "/shadow/config":
+            role = "operator" if self.path == "/shadow/config" else "admin"
+            if not self._require(role):
                 return
             if self._rate_limited():
                 self._send_json(429, {"error": "Rate limit exceeded."})
@@ -445,13 +523,13 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                     if self.path == "/registry/promote":
                         result = REGISTRY.promote(
                             payload["model_id"],
-                            actor=payload.get("actor", "api"),
+                            actor=f"{self._principal().tenant_id}:{self._principal().role}",
                             reason=payload.get("reason", ""))
                         _reload_pipeline_from_registry()
                         self._send_json(200, result)
                     elif self.path == "/registry/rollback":
                         result = REGISTRY.rollback(
-                            actor=payload.get("actor", "api"),
+                            actor=f"{self._principal().tenant_id}:{self._principal().role}",
                             reason=payload.get("reason", ""))
                         _reload_pipeline_from_registry()
                         self._send_json(200, result)
@@ -470,8 +548,10 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
         elif self.path.startswith("/live/"):
             self._live_post()
         elif self.path == "/forecast":
-            if not self._authorized():
-                self._send_json(401, {"error": "Unauthorized."})
+            if not self._require("viewer"):
+                return
+            if not TENANTS.consume_forecast_quota(self._principal().tenant_id):
+                self._send_json(429, {"error": "Daily forecast quota exceeded."})
                 return
             if self._rate_limited():
                 self._send_json(429, {"error": "Rate limit exceeded."})
@@ -507,7 +587,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                         "name": "LSTM-10 rollback",
                         "version": "lstm-10-rollback", "degraded": False})
                 SHADOW.observe(seq, host, forecast)
-                _audit_forecast(seq, forecast)
+                _audit_forecast(seq, forecast, self._principal().tenant_id)
                 self._send_json(200, forecast)
             except (ValueError, TypeError, json.JSONDecodeError):
                 self._send_json(400, {"error": "Invalid request body."})
@@ -537,12 +617,30 @@ def run_server(port=8080, host=""):
         print(f"Shadow scoring: {SHADOW.model_id} "
               f"sample_rate={SHADOW.sample_rate} "
               f"enabled={SHADOW.status()['enabled']}")
+    global TLS_ENABLED
+    cert = os.environ.get("SENTINEL_TLS_CERT", "")
+    key = os.environ.get("SENTINEL_TLS_KEY", "")
+    if not TENANTS.configured and not os.environ.get("SENTINEL_API_TOKEN"):
+        print("WARNING: LOCAL DEMO MODE - auth disabled, localhost only. "
+              "Create tenants (scripts/manage_tenants.py) for real use.")
     server_address = (host, port)
     ThreadingHTTPServer.allow_reuse_address = True
     httpd = ThreadingHTTPServer(server_address, SentinelRequestHandler)
+    scheme = "http"
+    if cert and key:
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+        ctx.load_cert_chain(cert, key)
+        httpd.socket = ctx.wrap_socket(httpd.socket, server_side=True)
+        TLS_ENABLED = True
+        scheme = "https"
+    elif host not in ("", "127.0.0.1", "localhost"):
+        print("WARNING: serving plain HTTP on a non-localhost bind. "
+              "Set SENTINEL_TLS_CERT/SENTINEL_TLS_KEY or use a TLS "
+              "reverse proxy (see docs/deployment.md).")
     print(f"SentinelGraph REST API Server listening on port {port}...")
-    print(f"  Intelligence Platform: http://localhost:{port}/app/")
-    print(f"  Health Check:          http://localhost:{port}/health")
+    print(f"  Intelligence Platform: {scheme}://localhost:{port}/app/")
+    print(f"  Health Check:          {scheme}://localhost:{port}/health")
     print(f"  Forecast Endpoint:     POST http://localhost:{port}/forecast")
     print(f"  Metrics Endpoint:      http://localhost:{port}/metrics")
     httpd.serve_forever()

@@ -108,3 +108,8 @@ data/host_packet_features/
 data/host_graph_full/
 data/states_cic2017/
 data/programme_cache/
+
+# Phase 4 tenancy/TLS (secrets never in repo)
+data/tenants.json
+data/tls/
+*.pem
