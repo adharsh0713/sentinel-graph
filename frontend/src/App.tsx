@@ -965,9 +965,36 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
   );
 }
 
+interface RegistryEntry {
+  id: string; version: string; kind: string; status: string; role?: string;
+  metrics?: { mean_test_f1?: number; quiet_day_h1_f1_mean?: number };
+  integrity?: { ok: boolean; problems: string[] };
+  caveats?: string[];
+}
+interface ShadowStatus {
+  enabled: boolean; model_id: string | null; sample_rate: number;
+  load_error: string | null;
+  counters: { scored: number; sampled_out: number; errors: number;
+              alert_agree: number; alert_disagree: number };
+  mean_abs_risk_delta_30s: number | null;
+}
+
 function ModelsView({ metrics, result, error }: {
   metrics: Metrics | null; result: ForecastResponse | null; error: string;
 }) {
+  const [registry, setRegistry] = useState<RegistryEntry[] | null>(null);
+  const [shadow, setShadow] = useState<ShadowStatus | null>(null);
+  const [registryError, setRegistryError] = useState('');
+  useEffect(() => {
+    fetch('/registry').then(async (r) => {
+      if (!r.ok) throw new Error(`registry ${r.status}`);
+      const body = await r.json();
+      setRegistry(body.entries as RegistryEntry[]);
+    }).catch((e) => setRegistryError(String(e)));
+    fetch('/shadow/status').then(async (r) => {
+      if (r.ok) setShadow(await r.json() as ShadowStatus);
+    }).catch(() => undefined);
+  }, []);
   const thresholds = result
     ? HORIZONS.map((h) => ({ h, v: result.thresholds_by_horizon[`${h}s_ahead`] }))
     : metrics
@@ -1026,6 +1053,60 @@ function ModelsView({ metrics, result, error }: {
           Production runs exactly one champion (ADR-0011). No challenger forecast is shown
           in this console until it is promoted with a recorded evaluation.
         </p>
+      </section>
+      <section className="panel p-4">
+        <h3 className="font-extrabold mb-2">Model registry (ADR-0033)</h3>
+        {registry ? (
+          <table>
+            <thead><tr><th>Model</th><th>Kind</th><th>Status</th><th>Test F1</th>
+              <th>Quiet h1</th><th>Integrity</th></tr></thead>
+            <tbody>
+              {registry.map((e) => (
+                <tr key={e.id}>
+                  <td><b>{e.id}</b></td><td>{e.kind}</td>
+                  <td><span className="chip" style={{
+                    color: e.status === 'champion' ? 'var(--healthy)'
+                      : e.status === 'shadow' ? 'var(--risk)' : 'var(--muted)' }}>
+                    {e.status}{e.role ? ` · ${e.role}` : ''}</span></td>
+                  <td className="num">{e.metrics?.mean_test_f1 !== undefined
+                    ? num(e.metrics.mean_test_f1) : '—'}</td>
+                  <td className="num">{e.metrics?.quiet_day_h1_f1_mean !== undefined
+                    ? num(e.metrics.quiet_day_h1_f1_mean) : '—'}</td>
+                  <td>{e.integrity?.ok ? 'verified'
+                    : `failed: ${e.integrity?.problems.join('; ')}`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="text-earth-muted">
+            {registryError ? `Registry unavailable: ${registryError}` : 'Loading registry…'}
+          </p>
+        )}
+        <p className="text-earth-muted mt-3 text-[12px]">
+          Promotion is gated (integrity, contract, F1 and quiet-day at least champion,
+          onsets reported) and never automatic; rollback to the previous champion is
+          one audited switch. CLI: scripts/model_registry.py.
+        </p>
+      </section>
+      <section className="panel p-4">
+        <h3 className="font-extrabold mb-2">Shadow serving</h3>
+        {shadow ? (
+          <p className="leading-relaxed">
+            {shadow.enabled
+              ? <>Scoring live traffic in parallel with <b>{shadow.model_id}</b> at
+                  sample rate {shadow.sample_rate}. Scored {shadow.counters.scored},
+                  sampled out {shadow.counters.sampled_out}, errors {shadow.counters.errors},
+                  alert agreement {shadow.counters.alert_agree}/
+                  {shadow.counters.alert_agree + shadow.counters.alert_disagree}
+                  {shadow.mean_abs_risk_delta_30s !== null
+                    ? `, mean |risk delta 30s| ${num(shadow.mean_abs_risk_delta_30s)}` : ''}.
+                  Shadow output never affects forecasts or alerts.</>
+              : <>No shadow model enabled
+                  {shadow.load_error ? ` (load error: ${shadow.load_error})` : ''}.
+                  Enable via SENTINEL_SHADOW_MODEL or POST /shadow/config.</>}
+          </p>
+        ) : <p className="text-earth-muted">Loading shadow status…</p>}
       </section>
     </div>
   );

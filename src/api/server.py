@@ -28,6 +28,25 @@ from src.pipeline.champion import ChampionEngine
 from src.pipeline.live_ingestion import (
     FlowRecord, LiveStateBuilder, cic_csv_records, merge_sorted_packets)
 from src.pipeline.m2_inference import ForecastEngine
+from src.pipeline.registry import (ModelRegistry, RegistryError,
+                                   ShadowScorer, make_serving_engine)
+
+REGISTRY = ModelRegistry()
+SHADOW = ShadowScorer(
+    REGISTRY,
+    os.environ.get("SENTINEL_SHADOW_MODEL") or None,
+    float(os.environ.get("SENTINEL_SHADOW_SAMPLE_RATE", "1.0")))
+REGISTRY_LOCK = threading.Lock()
+
+
+def _reload_pipeline_from_registry():
+    global PIPELINE
+    entry = REGISTRY.champion()
+    integrity = REGISTRY.verify(entry)
+    if not integrity["ok"]:
+        raise RegistryError(f"champion integrity: {integrity['problems']}")
+    PIPELINE = make_serving_engine(entry)
+    return entry
 
 PIPELINE = None
 
@@ -214,6 +233,34 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                 "truth_attack_30s": [int(v) for v in y],
                 "timestamps": [str(v) for v in ts],
             })
+        elif self.path == "/registry":
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized."})
+                return
+            self._send_json(200, {
+                "champion_id": REGISTRY.data["champion_id"],
+                "previous_champion_id": REGISTRY.data.get(
+                    "previous_champion_id"),
+                "entries": [{**e, "integrity": REGISTRY.verify(e)}
+                            for e in REGISTRY.list_entries()]})
+        elif self.path.startswith("/registry/"):
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized."})
+                return
+            model_id = self.path[len("/registry/"):]
+            try:
+                entry = REGISTRY.get(model_id)
+                self._send_json(200, {**entry,
+                                      "integrity": REGISTRY.verify(entry),
+                                      "promotion_gate":
+                                          REGISTRY.promotion_gate(entry)})
+            except RegistryError as exc:
+                self._send_json(404, {"error": str(exc)})
+        elif self.path == "/shadow/status":
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized."})
+                return
+            self._send_json(200, SHADOW.status())
         elif self.path == "/live/status":
             if not self._authorized():
                 self._send_json(401, {"error": "Unauthorized."})
@@ -238,13 +285,15 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                                           "status": _live_status()})
                     return
                 agg, host, masks = window
-                if isinstance(PIPELINE, ChampionEngine):
+                try:
                     forecast = PIPELINE.predict(agg, host)
-                else:
+                except TypeError:
                     forecast = PIPELINE.predict(agg)
-                    forecast["model"] = {"name": "LSTM-10 rollback",
-                                         "version": "lstm-10-rollback",
-                                         "degraded": host is None}
+                    forecast.setdefault("model", {
+                        "name": "LSTM-10 rollback",
+                        "version": "lstm-10-rollback",
+                        "degraded": host is None})
+                SHADOW.observe(agg, host, forecast)
                 forecast["live"] = {"source": LIVE["source"],
                                     "host_masks": masks,
                                     "status": _live_status()}
@@ -380,7 +429,45 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
             self._send_json(500, {"error": "Internal error."})
 
     def do_POST(self):
-        if self.path.startswith("/live/"):
+        if self.path.startswith("/registry/") or self.path == "/shadow/config":
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized."})
+                return
+            if self._rate_limited():
+                self._send_json(429, {"error": "Rate limit exceeded."})
+                return
+            payload, err = self._read_json_body()
+            if err:
+                self._send_json(*err)
+                return
+            try:
+                with REGISTRY_LOCK:
+                    if self.path == "/registry/promote":
+                        result = REGISTRY.promote(
+                            payload["model_id"],
+                            actor=payload.get("actor", "api"),
+                            reason=payload.get("reason", ""))
+                        _reload_pipeline_from_registry()
+                        self._send_json(200, result)
+                    elif self.path == "/registry/rollback":
+                        result = REGISTRY.rollback(
+                            actor=payload.get("actor", "api"),
+                            reason=payload.get("reason", ""))
+                        _reload_pipeline_from_registry()
+                        self._send_json(200, result)
+                    elif self.path == "/registry/register":
+                        self._send_json(200, REGISTRY.register(payload))
+                    elif self.path == "/shadow/config":
+                        self._send_json(200, SHADOW.configure(
+                            payload.get("model_id"),
+                            payload.get("sample_rate", 1.0)))
+                    else:
+                        self._send_json(404, {"error": "Endpoint not found."})
+            except RegistryError as exc:
+                self._send_json(409, {"error": str(exc)})
+            except (KeyError, TypeError, ValueError) as exc:
+                self._send_json(400, {"error": f"Invalid request: {exc}"})
+        elif self.path.startswith("/live/"):
             self._live_post()
         elif self.path == "/forecast":
             if not self._authorized():
@@ -412,13 +499,14 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                     self._send_json(400, {"error": "Sequence contains non-finite values."})
                     return
                 host = payload.get("host_features")
-                if isinstance(PIPELINE, ChampionEngine):
+                try:
                     forecast = PIPELINE.predict(seq, host)
-                else:
+                except TypeError:
                     forecast = PIPELINE.predict(seq)
-                    forecast["model"] = {"name": "LSTM-10 rollback",
-                                         "version": "lstm-10-rollback",
-                                         "degraded": False}
+                    forecast.setdefault("model", {
+                        "name": "LSTM-10 rollback",
+                        "version": "lstm-10-rollback", "degraded": False})
+                SHADOW.observe(seq, host, forecast)
                 _audit_forecast(seq, forecast)
                 self._send_json(200, forecast)
             except (ValueError, TypeError, json.JSONDecodeError):
@@ -443,8 +531,12 @@ def run_server(port=8080, host=""):
         PIPELINE = ForecastEngine()
         print("Serving rollback LSTM-10 (SENTINEL_MODEL=lstm)")
     else:
-        PIPELINE = ChampionEngine()
-        print(f"Serving champion {PIPELINE.version}")
+        entry = _reload_pipeline_from_registry()
+        print(f"Serving champion {entry['id']} ({PIPELINE.version})")
+    if SHADOW.model_id:
+        print(f"Shadow scoring: {SHADOW.model_id} "
+              f"sample_rate={SHADOW.sample_rate} "
+              f"enabled={SHADOW.status()['enabled']}")
     server_address = (host, port)
     ThreadingHTTPServer.allow_reuse_address = True
     httpd = ThreadingHTTPServer(server_address, SentinelRequestHandler)
