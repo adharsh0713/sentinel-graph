@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "champion_id": "sentinelnet-ens5-v1",
+  "previous_champion_id": "lstm10-rollback",
+  "entries": [
+    {
+      "id": "sentinelnet-ens5-v1",
+      "version": "sentinelnet-ens5-v1",
+      "kind": "sentinelnet_ensemble",
+      "status": "champion",
+      "artifacts": [
+        {
+          "path": "models/champion/member_seed42.pt",
+          "sha256": "b84246658af62c7c104e13771f6191d358c91f141875e3bf0481e32584b43171",
+          "exists": true
+        },
+        {
+          "path": "models/champion/member_seed1.pt",
+          "sha256": "0d4f7458ebb402c54d3c570d3912f50f535c072c9eb8ceff39aee40c96ba2a92",
+          "exists": true
+        },
+        {
+          "path": "models/champion/member_seed7.pt",
+          "sha256": "7901812e4b58e152989abde89cf81cfff4a41645353d3f7a865ac2e20177296b",
+          "exists": true
+        },
+        {
+          "path": "models/champion/member_seed123.pt",
+          "sha256": "cc3cc1b2a1cb7e0c55d71c18f8d73f2e3d2f730e8d5cab4b54651ca623e2a695",
+          "exists": true
+        },
+        {
+          "path": "models/champion/member_seed2024.pt",
+          "sha256": "0299d7c9e7ebbb58264d8c99bde245b78a63ec830866141a7268dbb3917a183f",
+          "exists": true
+        },
+        {
+          "path": "models/champion/manifest.json",
+          "sha256": "815dde4a8c3de100e9048ddeec044d532e07c3e85ba72e7f2bdcf3180230b15c",
+          "exists": true
+        }
+      ],
+      "contract": {
+        "sequence_length": 10,
+        "state_seconds": 30,
+        "aggregate_features": 24,
+        "host_features": 24,
+        "horizons_seconds": [
+          30,
+          60,
+          120,
+          300
+        ],
+        "degraded_mode": "aggregate-only, host imputed, labelled"
+      },
+      "thresholds_by_horizon_seconds": {
+        "30": 0.3877556324005127,
+        "60": 0.4030405580997467,
+        "120": 0.43342962861061096,
+        "300": 0.4524751603603363
+      },
+      "metrics": {
+        "mean_test_f1": 0.7068131086009506,
+        "mean_test_fpr": 0.011205179282868526,
+        "mean_test_roc_auc": 0.8315385284259786,
+        "mean_test_pr_auc": 0.8328145316333245,
+        "mean_val_roc_auc": 0.5971672639386615,
+        "mean_test_ece": 0.14301475140093994,
+        "quiet_day_h1_f1_mean": 0.21345677643493366,
+        "alert_episodes_test_h1": 16,
+        "false_alert_episodes_h1": 4,
+        "per_day_h1_f1": {
+          "Wednesday-28-02-2018": 0.2315112540192926,
+          "Thursday-01-03-2018": 0.19540229885057472,
+          "Friday-02-03-2018": 0.9662921348314607
+        },
+        "onsets": {
+          "total": 5,
+          "caught_at_or_before": 0
+        }
+      },
+      "caveats": [
+        "Onsets 0/5: sustained-risk forecasting, not early warning",
+        "Quiet-day signal partial (host subset coverage)",
+        "Cross-dataset operating point does not transfer (ADR-0029)",
+        "ECE ~0.14; raw probabilities, per-regime calibration (ADR-0028)"
+      ],
+      "provenance": {
+        "adr": [
+          "0026",
+          "0031"
+        ],
+        "training": {
+          "split": "chronological 5/2/3",
+          "days": {
+            "train": [
+              "Wednesday-14-02-2018",
+              "Thursday-15-02-2018",
+              "Friday-16-02-2018",
+              "Tuesday-20-02-2018",
+              "Wednesday-21-02-2018"
+            ],
+            "val": [
+              "Thursday-22-02-2018",
+              "Friday-23-02-2018"
+            ],
+            "test": [
+              "Wednesday-28-02-2018",
+              "Thursday-01-03-2018",
+              "Friday-02-03-2018"
+            ]
+          },
+          "seeds": [
+            42,
+            1,
+            7,
+            123,
+            2024
+          ],
+          "epochs": 20,
+          "loss": "class-weighted BCE + 2*L1 intensity, no onset weight"
+        }
+      }
+    },
+    {
+      "id": "lstm10-rollback",
+      "version": "lstm-10-rollback",
+      "kind": "lstm",
+      "status": "retired",
+      "artifacts": [
+        {
+          "path": "models/multi_horizon/model.pt",
+          "sha256": "e1f39610f41ef90ae31e2455c85523ac16d05de58d8b44e74ff5f43c49c9e21d",
+          "exists": true
+        }
+      ],
+      "contract": {
+        "sequence_length": 10,
+        "state_seconds": 30,
+        "aggregate_features": 24,
+        "host_features": 0,
+        "horizons_seconds": [
+          30,
+          60,
+          120,
+          300
+        ]
+      },
+      "metrics": {
+        "mean_test_f1": 0.253,
+        "seed": 42,
+        "note": "corrected-protocol seed-42; multi-seed 0.573\u00b10.183 (ADR-0021)"
+      },
+      "caveats": [
+        "Worst seed of five; retained only as rollback"
+      ],
+      "provenance": {
+        "adr": [
+          "0019",
+          "0021",
+          "0031"
+        ]
+      },
+      "role": "rollback"
+    },
+    {
+      "id": "gru10-challenger",
+      "version": "gru-10-seed42",
+      "kind": "gru",
+      "status": "shadow",
+      "artifacts": [
+        {
+          "path": "models/gru_challenger/model.pt",
+          "sha256": "3099d327702f9b6dcbfe5fabf6ed60ce77ab3c9eca668dc291ac4a75798bcff1",
+          "exists": true
+        }
+      ],
+      "contract": {
+        "sequence_length": 10,
+        "state_seconds": 30,
+        "aggregate_features": 24,
+        "host_features": 0,
+        "horizons_seconds": [
+          30,
+          60,
+          120,
+          300
+        ]
+      },
+      "metrics": {
+        "mean_test_f1": 0.67,
+        "multiseed_mean_test_f1": 0.668,
+        "multiseed_sd": 0.004,
+        "quiet_day_h1_f1_mean": 0.0,
+        "onsets": {
+          "total": 5,
+          "caught_at_or_before": 0
+        }
+      },
+      "caveats": [
+        "Botnet-driven aggregate; quiet days 0.000",
+        "Validation ranking below chance (ADR-0021)"
+      ],
+      "provenance": {
+        "adr": [
+          "0015",
+          "0021",
+          "0024"
+        ]
+      }
+    },
+    {
+      "id": "lstm30-challenger",
+      "version": "lstm-30-seed42",
+      "kind": "lstm",
+      "status": "candidate",
+      "artifacts": [
+        {
+          "path": "models/lstm30_challenger/model.pt",
+          "sha256": "c9ebcabc6b557b550575fc52ccf8c1abe91ec56799fdb50c16003b3cbfccb888",
+          "exists": true
+        }
+      ],
+      "contract": {
+        "sequence_length": 30,
+        "state_seconds": 30,
+        "aggregate_features": 24,
+        "host_features": 0,
+        "horizons_seconds": [
+          30,
+          60,
+          120,
+          300
+        ]
+      },
+      "metrics": {
+        "mean_test_f1": 0.652,
+        "multiseed_mean_test_f1": 0.604,
+        "multiseed_sd": 0.082,
+        "note": "best ranking; threshold swing by seed"
+      },
+      "caveats": [
+        "15-minute history contract: not shadow-scorable on 10-step serving traffic without an adapter"
+      ],
+      "provenance": {
+        "adr": [
+          "0020",
+          "0021",
+          "0022"
+        ]
+      }
+    },
+    {
+      "id": "gnn-subset",
+      "version": "gnn-subset-v1",
+      "kind": "gnn",
+      "status": "retired",
+      "artifacts": [
+        {
+          "path": "models/gnn_challenger.pt",
+          "sha256": "4ca403ce21c8b043ac617c24fb0c8a6c315ca2ddc732c5ac3df2b46ba0251d97",
+          "exists": true
+        }
+      ],
+      "contract": {
+        "sequence_length": 10,
+        "state_seconds": 30,
+        "aggregate_features": 0,
+        "host_features": 0,
+        "input": "host interaction graph per state",
+        "horizons_seconds": [
+          30,
+          60,
+          120,
+          300
+        ]
+      },
+      "metrics": {
+        "mean_test_f1": 0.161,
+        "quiet_day_h1_f1_mean": 0.265,
+        "note": "5-seed subset ensemble; gate not passed"
+      },
+      "caveats": [
+        "Subset host coverage (~23/440 hosts/day)",
+        "Full-coverage retrain pending (ADR-0030)"
+      ],
+      "provenance": {
+        "adr": [
+          "0018",
+          "0025"
+        ]
+      }
+    },
+    {
+      "id": "tcn10-benchmark",
+      "version": "tcn-10-benchmark",
+      "kind": "tcn",
+      "status": "retired",
+      "artifacts": [],
+      "contract": {
+        "sequence_length": 10,
+        "state_seconds": 30,
+        "aggregate_features": 24,
+        "host_features": 0,
+        "horizons_seconds": [
+          30,
+          60,
+          120,
+          300
+        ]
+      },
+      "metrics": {
+        "mean_test_f1": 0.66,
+        "multiseed_sd": 0.025,
+        "quiet_day_h1_f1_mean": 0.075
+      },
+      "caveats": [
+        "No checkpoint retained; benchmark record only, not servable or shadow-scorable"
+      ],
+      "provenance": {
+        "adr": [
+          "0022"
+        ]
+      }
+    }
+  ]
+}
