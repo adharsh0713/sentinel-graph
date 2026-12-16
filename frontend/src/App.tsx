@@ -602,6 +602,11 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       onsets_caught: number[]; onsets_total: number;
     }>;
   } | undefined;
+  const batch2 = extras?.challenger_batch2 as {
+    decision_matrix: { model: string; f1_mean: number; f1_sd: number; roc: number;
+      pr: number; quiet_day_h1_f1: number; onsets: string; ece: number | null;
+      history_steps: number }[];
+  } | undefined;
   const gnn = extras?.gnn_challenger as {
     coverage: string;
     horizons: Record<string, { test: { f1: number; fpr: number; pr_auc: number } }>;
@@ -740,6 +745,32 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
                   <td className="num">{num(v.mean_test_roc_auc.mean)} ± {num(v.mean_test_roc_auc.sd)}</td>
                   <td className="num">{num(v.mean_val_roc_auc.mean)} ± {num(v.mean_val_roc_auc.sd)}</td>
                   <td className="num">{v.onsets_caught.reduce((a, b) => a + b, 0)}/{v.onsets_total * v.onsets_caught.length}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      {batch2 && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">Challenger batch 2 — decision matrix (ADR-0022)</h3>
+          <p className="text-earth-muted mb-3">
+            Seed-ensembles, classical models and TCN under the same corrected protocol
+            and validation FPR≤5% threshold rule. Evidence table only — no champion
+            swap or promotion without owner approval.
+          </p>
+          <table>
+            <thead><tr><th>Model</th><th>Test F1</th><th>ROC-AUC</th><th>PR-AUC</th>
+              <th>Quiet-day h1 F1</th><th>Onsets</th><th>ECE</th><th>History</th></tr></thead>
+            <tbody>
+              {batch2.decision_matrix.map((r) => (
+                <tr key={r.model}><td className="font-bold">{r.model}</td>
+                  <td className="num">{num(r.f1_mean)} ± {num(r.f1_sd)}</td>
+                  <td className="num">{num(r.roc)}</td>
+                  <td className="num">{num(r.pr)}</td>
+                  <td className="num">{num(r.quiet_day_h1_f1)}</td>
+                  <td className="num">{r.onsets}</td>
+                  <td className="num">{r.ece === null ? '—' : num(r.ece)}</td>
+                  <td className="num">{r.history_steps} steps</td></tr>
               ))}
             </tbody>
           </table>
