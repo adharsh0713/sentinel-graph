@@ -76,3 +76,5 @@ What else was on the table, and why it lost.
 ## Consequences
 What this makes easier, what it makes harder, what we now owe.
 ```
+
+| [0035](0035-deployment-monitoring.md) | Deployment package and monitoring (Phase 5) | Accepted |

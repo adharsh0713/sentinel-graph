@@ -98,7 +98,8 @@ flows (a spreadsheet row cap in the source data).
 
 ## API
 
-- `GET /health` — service and model status
+- `GET /health`, `/health/live`, `/health/ready` — status, liveness, readiness
+- `GET /ops/metrics` — operational metrics (requests, latency, degraded/alert rates, shadow agreement; ADR-0035)
 - `GET /metrics` — canonical metrics report
 - `POST /forecast` — body `{"sequence": [[24 numbers] × 10]}`; returns
   per-horizon risk vs threshold, intensity, attributions, alert state
@@ -114,6 +115,10 @@ with `scripts/manage_tenants.py`; TLS via `SENTINEL_TLS_CERT/KEY` or a
 reverse proxy (see `docs/deployment.md`). Legacy
 `SENTINEL_API_TOKEN` still works as a single admin token. Neither set
 means explicitly labelled local demo mode (localhost only).
+Deployment package (ADR-0035): non-root pinned Docker image, compose
+with optional Caddy TLS profile, systemd unit, fail-closed production
+mode, backup/restore script — see `docs/deployment.md`. Not deployed;
+go-live needs an owner-chosen target/domain/tenants.
 
 ## Repository map
 
