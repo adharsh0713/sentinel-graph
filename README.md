@@ -77,8 +77,10 @@ python src/api/server.py 8080
 # open http://localhost:8080/app/ and upload samples/dashboard_attack_true_positive.csv
 ```
 
-Demo samples with known expected outputs are in `samples/`
-(true/false positive/negative, with manifest).
+Demo samples are in `samples/` (true/false positive/negative, with
+manifest). Manifest labels are ground truth from the selecting model;
+aggregate-only samples run degraded under the champion, so record
+actual champion outputs before external demos (docs/demo-walkthrough.md).
 
 ## Retrain from scratch
 
