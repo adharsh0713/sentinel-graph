@@ -52,6 +52,7 @@ Rules:
 | [0029](0029-cross-dataset-r5.md) | R5 cross-dataset validation on CIC-IDS2017 | Accepted |
 | [0030](0030-full-coverage-streaming.md) | Full-coverage host/GNN streaming extraction | In progress |
 | [0031](0031-champion-promotion-sentinelnet.md) | Champion promotion — SentinelNet ensemble | Accepted |
+| [0032](0032-live-ingestion-parity.md) | Live ingestion architecture + predeclared parity criteria | Accepted |
 
 ## Template
 

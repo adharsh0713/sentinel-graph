@@ -1,7 +1,7 @@
 # ADR-0009: Live-data ingestion path
 
 Date: 2026-12-15
-Status: Proposed (open)
+Status: Resolved by ADR-0032 (2026-12-16)
 
 ## Context
 Today the only real input is a prepared 10x24 state CSV uploaded by hand.
@@ -25,11 +25,9 @@ the fixed point; everything upstream of it is open.
    real interface.
 
 ## Decision
-Not yet. Direction to be decided with the owner after the as-is run-through
-and the 10-day holdout/retrain. Whatever is chosen must prove feature parity
-with training (same 24 features, same aggregation, same empty-window policy)
-and include security design: auth, rate limits, input validation, safe
-checkpoint loading, audit log of forecasts.
+Resolved in ADR-0032: in-process packet ingestion primary, Zeek conn.log
+adapter second, CICFlowMeter CSV adapter for compatibility, with
+predeclared feature-parity criteria.
 
 ## Consequences
 Until this lands, claims stay scoped: offline forecasting on prepared
