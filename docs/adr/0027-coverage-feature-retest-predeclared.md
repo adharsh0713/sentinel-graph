@@ -1,8 +1,7 @@
 # ADR-0027: Coverage-feature ablation retest — predeclared hypothesis
 
 Date: 2026-12-16
-Status: Predeclared before evaluation (results appended after the run;
-this section committed first)
+Status: Accepted (findings; hypothesis not adopted)
 
 ## Hypothesis (from ADR-0025 test-ablation observation)
 
@@ -41,3 +40,25 @@ if ALL hold, per model family, ensemble metrics:
 If criteria are not met, full host block is retained and the ADR-0025
 observation is recorded as not replicated under predeclared test.
 No champion promotion either way; owner decides.
+
+## Results (5-seed ensembles, reports/coverage_feature_retest.json)
+
+| Arm | F1 | Quiet h1 | ECE | Episodes | Val ROC | Onsets |
+|---|---|---|---|---|---|---|
+| GRU+host full | 0.687 | 0.221 | 0.149 | 40 | 0.569 | 0/5 |
+| GRU+host −cov group | 0.628 | 0.074 | 0.173 | 20 | 0.537 | 0/5 |
+| SentinelNet full | 0.707 | 0.214 | 0.143 | 16 | 0.597 | 0/5 |
+| SentinelNet −cov group | 0.711 | 0.218 | 0.124 | 16 | 0.532 | 0/5 |
+
+Full arms reproduce ADR-0024/0026 exactly. Criteria: F1 gain ≥+0.02
+in one family — failed (best +0.004); no family worse than −0.01 —
+failed (GRU −0.059); quiet drop ≤0.03 — failed (GRU −0.146); ECE and
+episode criteria passed; val ROC drop ≤0.02 — failed (both families).
+
+## Verdict
+
+**Not adopted.** The ADR-0025 observation (0.733/0.422 for h32+host
+minus group, 3 seeds) does not replicate for h64 GRU or SentinelNet
+under predeclared criteria; for GRU the group is load-bearing for
+quiet-day signal. Full host block retained. This is the predeclared
+process working as intended: a test-ablation fluke was not promoted.
