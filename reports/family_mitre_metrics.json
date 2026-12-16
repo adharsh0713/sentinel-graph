@@ -47,18 +47,18 @@
     }
   },
   "abstention_threshold_from_validation": 0.95,
-  "validation_macro_f1_covered": 0.1345332684719745,
+  "validation_macro_f1_covered": 0.13142857142857142,
   "test": {
-    "n": 4263,
-    "coverage": 0.9068730940652123,
-    "coverage_true_attack": 0.693795326349718,
-    "accuracy_covered": 0.7772891877909984,
+    "n": 3268,
+    "coverage": 0.897796817625459,
+    "coverage_true_attack": 0.7666666666666667,
+    "accuracy_covered": 0.6697341513292433,
     "per_family": {
       "benign": {
-        "precision": 0.7715891670924885,
-        "recall": 0.99933818663137,
-        "f1-score": 0.8708189158016147,
-        "support": 3022.0
+        "precision": 0.7235507246376811,
+        "recall": 0.9945219123505976,
+        "f1-score": 0.8376677852348994,
+        "support": 2008.0
       },
       "brute_force": {
         "precision": 0.0,
@@ -94,28 +94,28 @@
         "precision": 0.0,
         "recall": 0.0,
         "f1-score": 0.0,
-        "support": 665.0
+        "support": 684.0
       },
-      "accuracy": 0.7084212995543044,
+      "accuracy": 0.6110771113831089,
       "macro avg": {
-        "precision": 0.1102270238703555,
-        "recall": 0.1427625980901957,
-        "f1-score": 0.12440270225737353,
-        "support": 4263.0
+        "precision": 0.10336438923395444,
+        "recall": 0.14207455890722823,
+        "f1-score": 0.11966682646212848,
+        "support": 3268.0
       },
       "weighted avg": {
-        "precision": 0.5469721939839316,
-        "recall": 0.7084212995543044,
-        "f1-score": 0.6173152154709077,
-        "support": 4263.0
+        "precision": 0.4445807390062618,
+        "recall": 0.6110771113831089,
+        "f1-score": 0.5146991777085917,
+        "support": 3268.0
       }
     },
     "per_family_covered_only": {
       "benign": {
-        "precision": 0.8091007000538503,
-        "recall": 1.0,
-        "f1-score": 0.8944783449918142,
-        "support": 3005.0
+        "precision": 0.7566422795533307,
+        "recall": 0.9984756097560976,
+        "f1-score": 0.8608981380065718,
+        "support": 1968.0
       },
       "brute_force": {
         "precision": 0.0,
@@ -145,43 +145,34 @@
         "precision": 0.0,
         "recall": 0.0,
         "f1-score": 0.0,
-        "support": 571.0
+        "support": 564.0
       },
       "botnet": {
         "precision": 0.0,
         "recall": 0.0,
         "f1-score": 0.0,
-        "support": 290.0
+        "support": 402.0
       },
-      "accuracy": 0.7772891877909984,
+      "accuracy": 0.6697341513292433,
       "macro avg": {
-        "precision": 0.11558581429340718,
-        "recall": 0.14285714285714285,
-        "f1-score": 0.12778262071311633,
-        "support": 3866.0
+        "precision": 0.1080917542219044,
+        "recall": 0.14263937282229966,
+        "f1-score": 0.12298544828665312,
+        "support": 2934.0
       },
       "weighted avg": {
-        "precision": 0.6289052259859855,
-        "recall": 0.7772891877909984,
-        "f1-score": 0.6952683462753237,
-        "support": 3866.0
+        "precision": 0.5075228378190031,
+        "recall": 0.6697341513292433,
+        "f1-score": 0.5774531477835492,
+        "support": 2934.0
       }
     },
     "confusion_matrix_rows_true_cols_pred": [
       [
-        3020,
+        1997,
         0,
         0,
-        2,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
+        11,
         0,
         0,
         0
@@ -214,8 +205,8 @@
         0
       ],
       [
-        575,
-        1,
+        0,
+        0,
         0,
         0,
         0,
@@ -223,26 +214,35 @@
         0
       ],
       [
-        319,
+        576,
         0,
         0,
-        346,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        187,
+        0,
+        0,
+        497,
         0,
         0,
         0
       ]
     ],
     "per_day_accuracy_covered": {
-      "Wednesday-28-02-2018": 0.8128113879003559,
-      "Thursday-01-03-2018": 0.7829457364341085,
-      "Friday-02-03-2018": 0.7216890595009597
+      "Wednesday-28-02-2018": 0.7598533455545371,
+      "Thursday-01-03-2018": 0.7274368231046932,
+      "Friday-02-03-2018": 0.4489795918367347
     }
   },
   "train_family_counts": {
-    "benign": 5922,
+    "benign": 4164,
     "brute_force": 380,
-    "dos": 219,
-    "ddos": 196,
+    "dos": 211,
+    "ddos": 187,
     "web": 0,
     "infiltration": 0,
     "botnet": 0

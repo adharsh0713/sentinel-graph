@@ -23,6 +23,7 @@ MODEL_PATH = ROOT / "models" / "multi_horizon" / "model.pt"
 SEQUENCE_DIR = ROOT / "data" / "sequences_unified"
 TEST_DAYS = [
     "Wednesday-28-02-2018",
+    "Thursday-01-03-2018",
     "Friday-02-03-2018",
 ]
 
@@ -143,10 +144,10 @@ def main() -> None:
         print(f"  30s: truth={item['true_attack_label_by_horizon']['30s']}  risk={item['predicted_risk_by_horizon']['30s']:.4f}  threshold={thresholds[1]:.4f}  => {item['classification_at_30s']}")
         print(f"  60s/120s/300s risks: {[round(item['predicted_risk_by_horizon'][f'{h * 30}s'], 4) for h in HORIZONS[1:]]}")
 
-    (ROOT / "samples" / "demo_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (ROOT / "samples" / "dashboard_demo_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     if created < 2:
         raise RuntimeError("Could not create both correctly classified demo classes. Inspect test labels, thresholds and model behavior.")
-    print(f"\nCreated {created} sample(s) and samples/demo_manifest.json")
+    print(f"\nCreated {created} sample(s) and samples/dashboard_demo_manifest.json")
     print("Use the TP and TN files for the main live demo. Use FN/FP files to discuss limitations when available.")
 
 

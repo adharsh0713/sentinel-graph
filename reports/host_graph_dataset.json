@@ -2,75 +2,75 @@
   "days": {
     "Wednesday-14-02-2018": {
       "packets_observed": 5773138,
-      "states": 1440,
-      "edges": 48653,
+      "states": 1086,
+      "edges": 48477,
       "attack_states": 380,
       "offset_seconds": -14400.0,
-      "offset_correlation": 0.9435961284680657,
-      "active_node_states": 23572
+      "offset_correlation": 0.5441633059307242,
+      "active_node_states": 23479
     },
     "Thursday-15-02-2018": {
       "packets_observed": 1482112,
-      "states": 1440,
+      "states": 1144,
       "edges": 45259,
       "attack_states": 118,
       "offset_seconds": -14400.0,
-      "offset_correlation": 0.9304629593335332,
+      "offset_correlation": 0.4972615022227443,
       "active_node_states": 23102
     },
     "Friday-16-02-2018": {
       "packets_observed": 20055221,
-      "states": 1436,
-      "edges": 44967,
+      "states": 645,
+      "edges": 25907,
       "attack_states": 101,
       "offset_seconds": -14400.0,
-      "offset_correlation": 0.3008354927936272,
-      "active_node_states": 22897
+      "offset_correlation": 0.48009028289030176,
+      "active_node_states": 13294
     },
     "Thursday-22-02-2018": {
       "packets_observed": 1764138,
-      "states": 1440,
-      "edges": 46611,
+      "states": 1097,
+      "edges": 46526,
       "attack_states": 129,
       "offset_seconds": -14400.0,
-      "offset_correlation": 0.9688476026329657,
-      "active_node_states": 23048
+      "offset_correlation": 0.18828920766064836,
+      "active_node_states": 22994
     },
     "Friday-23-02-2018": {
       "packets_observed": 1386933,
-      "states": 1440,
-      "edges": 48660,
+      "states": 1112,
+      "edges": 47366,
       "attack_states": 196,
       "offset_seconds": -14400.0,
-      "offset_correlation": 0.9312721888654942,
-      "active_node_states": 24539
+      "offset_correlation": -0.026603248847833938,
+      "active_node_states": 23651
     },
     "Wednesday-28-02-2018": {
       "packets_observed": 1444898,
-      "states": 1440,
-      "edges": 44834,
+      "states": 1138,
+      "edges": 44813,
       "attack_states": 266,
       "offset_seconds": -14400.0,
-      "offset_correlation": 0.9523339052077902,
-      "active_node_states": 22143
+      "offset_correlation": 0.4568341897326257,
+      "active_node_states": 22133
     },
     "Thursday-01-03-2018": {
       "packets_observed": 1803717,
-      "states": 1440,
-      "edges": 47646,
+      "states": 1139,
+      "edges": 47629,
       "attack_states": 310,
       "offset_seconds": -14400.0,
-      "offset_correlation": 0.9702986445873937,
-      "active_node_states": 23553
+      "offset_correlation": 0.5523784693777916,
+      "active_node_states": 23546
     },
     "Friday-02-03-2018": {
       "packets_observed": 1875586,
-      "states": 1440,
-      "edges": 43515,
+      "states": 1048,
+      "edges": 43363,
       "attack_states": 684,
       "offset_seconds": -14400.0,
-      "offset_correlation": 0.9700307115676912,
-      "active_node_states": 21397
+      "offset_correlation": 0.003304849829385512,
+      "active_node_states": 21316
     }
   },
   "nodes": 32

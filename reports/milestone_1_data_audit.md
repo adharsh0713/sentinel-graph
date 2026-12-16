@@ -28,16 +28,16 @@
 
 | day                                            |   flow_rows |   state_windows |   empty_windows |   attack_windows |   sequences |   h1_attack_targets |   h1_onsets |
 |:-----------------------------------------------|------------:|----------------:|----------------:|-----------------:|------------:|--------------------:|------------:|
-| Wednesday-14-02-2018_TrafficForML_CICFlowMeter |     1048570 |            1440 |             354 |              380 |        1421 |                 380 |           2 |
-| Thursday-15-02-2018_TrafficForML_CICFlowMeter  |     1048575 |            1440 |             296 |              118 |        1421 |                 118 |           5 |
-| Friday-16-02-2018_TrafficForML_CICFlowMeter    |     1048574 |            1436 |            1171 |              101 |        1417 |                 101 |           2 |
+| Wednesday-14-02-2018_TrafficForML_CICFlowMeter |     1048570 |            1086 |               0 |              380 |        1067 |                 380 |           2 |
+| Thursday-15-02-2018_TrafficForML_CICFlowMeter  |     1048575 |            1144 |               0 |              118 |        1125 |                 118 |           5 |
+| Friday-16-02-2018_TrafficForML_CICFlowMeter    |     1048574 |             645 |             380 |              101 |         626 |                  93 |           1 |
 | Tuesday-20-02-2018_TrafficForML_CICFlowMeter   |     7948748 |            1440 |               0 |              151 |        1421 |                 151 |           9 |
-| Wednesday-21-02-2018_TrafficForML_CICFlowMeter |     1048575 |            1056 |             748 |              115 |        1037 |                 106 |           2 |
-| Thursday-22-02-2018_TrafficForML_CICFlowMeter  |     1048566 |            1440 |             343 |              129 |        1421 |                 129 |         103 |
-| Friday-23-02-2018_TrafficForML_CICFlowMeter    |     1048575 |            1440 |             328 |              196 |        1421 |                 191 |          86 |
-| Wednesday-28-02-2018_TrafficForML_CICFlowMeter |      613071 |            1440 |             302 |              266 |        1421 |                 266 |           2 |
-| Thursday-01-03-2018_TrafficForML_CICFlowMeter  |      331100 |            1440 |             301 |              310 |        1421 |                 310 |           2 |
-| Friday-02-03-2018_TrafficForML_CICFlowMeter    |     1048575 |            1440 |             392 |              684 |        1421 |                 665 |           1 |
+| Wednesday-21-02-2018_TrafficForML_CICFlowMeter |     1048575 |             722 |             414 |              115 |         703 |                 106 |           2 |
+| Thursday-22-02-2018_TrafficForML_CICFlowMeter  |     1048566 |            1097 |               0 |              129 |        1078 |                 129 |         103 |
+| Friday-23-02-2018_TrafficForML_CICFlowMeter    |     1048575 |            1112 |               0 |              196 |        1093 |                 196 |          90 |
+| Wednesday-28-02-2018_TrafficForML_CICFlowMeter |      613071 |            1138 |               0 |              266 |        1119 |                 266 |           2 |
+| Thursday-01-03-2018_TrafficForML_CICFlowMeter  |      331100 |            1139 |               0 |              310 |        1120 |                 310 |           2 |
+| Friday-02-03-2018_TrafficForML_CICFlowMeter    |     1048575 |            1048 |               0 |              684 |        1029 |                 684 |           1 |
 
 ## Day-level split assignment
 
@@ -54,6 +54,7 @@
 5. Missing values in populated flow windows are preserved for training-only imputation.
 6. Empty bins between the first and last observed flow timestamps are encoded as zero-traffic states.
 7. Imputers and scalers are fitted only on the training split by the benchmark runner.
+8. Recorded 01:00-07:59 timestamps are corrected to 13:00-19:59 (12-hour clock, ADR-0019).
 
 ## Interpretation caveat
 
