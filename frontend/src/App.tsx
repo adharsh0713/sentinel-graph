@@ -71,8 +71,16 @@ function parseCsv(text: string): number[][] {
   });
 }
 
+function authHeaders(): Record<string, string> {
+  try {
+    const key = localStorage.getItem('sentinel-api-key');
+    return key ? { Authorization: `Bearer ${key}` } : {};
+  } catch { return {}; }
+}
+
 async function apiJson(path: string, init?: RequestInit): Promise<unknown> {
-  const res = await fetch(path, init);
+  const res = await fetch(path, {
+    ...init, headers: { ...authHeaders(), ...(init?.headers ?? {}) } });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     const msg = (body as { error?: string }).error;
@@ -93,6 +101,13 @@ export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() =>
     (document.documentElement.dataset.theme as 'light' | 'dark') || 'light');
   const [health, setHealth] = useState<{ ok: boolean; device?: string } | null>(null);
+  const [me, setMe] = useState<{ tenant_id: string; role: string; auth_mode: string; demo_mode: boolean } | null>(null);
+  const [keyInput, setKeyInput] = useState('');
+  const refreshMe = useCallback(() => {
+    apiJson('/auth/me').then((b) => setMe(b as typeof me)).catch(() => setMe(null));
+  }, []);
+  useEffect(() => { refreshMe(); }, [refreshMe]);
+  const canOperate = !me || me.role === 'operator' || me.role === 'admin';
   const [sequence, setSequence] = useState<number[][] | null>(null);
   const [seqLabel, setSeqLabel] = useState('');
   const [result, setResult] = useState<ForecastResponse | null>(null);
@@ -229,6 +244,25 @@ export default function App() {
             <span style={{ color: health?.ok ? 'var(--healthy)' : 'var(--critical)' }}>●</span>{' '}
             {health === null ? 'checking…' : health.ok ? 'API healthy' : 'API unreachable'}
           </span>
+          {me && (
+            <span className="chip" title={me.demo_mode
+              ? 'Local demo mode: auth disabled, localhost only (ADR-0034). Create tenants for real use.'
+              : `Authenticated as ${me.role} in tenant ${me.tenant_id} (${me.auth_mode} mode)`}
+              style={me.demo_mode ? { color: 'var(--critical)', borderColor: 'var(--critical)' } : undefined}>
+              {me.demo_mode ? 'DEMO MODE — auth off' : `${me.tenant_id} · ${me.role}`}
+            </span>
+          )}
+          <input type="password" value={keyInput} placeholder="API key"
+            aria-label="API key" className="btn" style={{ width: 110 }}
+            onChange={(e) => setKeyInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter') return;
+              try {
+                if (keyInput.trim()) localStorage.setItem('sentinel-api-key', keyInput.trim());
+                else localStorage.removeItem('sentinel-api-key');
+              } catch { /* private mode */ }
+              setKeyInput(''); refreshMe(); loadMetrics();
+            }} />
           <button className="btn" aria-label="Toggle light/dark theme"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
@@ -257,7 +291,7 @@ export default function App() {
               sequence={sequence} seqLabel={seqLabel} session={session}
               attrHorizon={attrHorizon} setAttrHorizon={setAttrHorizon}
               fileRef={fileRef} onFile={onFile}
-              onExample={(seq, label) => runForecast(seq, label)} replay={replay} setReplay={setReplay} startReplay={startReplay} liveStatus={liveStatus} liveAction={liveAction} />
+              onExample={(seq, label) => runForecast(seq, label)} replay={replay} setReplay={setReplay} startReplay={startReplay} liveStatus={liveStatus} liveAction={liveAction} canOperate={canOperate} />
           )}
           {view === 'hosts' && <HostsView />}
           {view === 'incidents' && (
@@ -292,6 +326,7 @@ function ForecastView(props: {
   startReplay: (day: string) => void;
   liveStatus: Record<string, unknown> | null;
   liveAction: (path: string, body?: unknown) => void;
+  canOperate: boolean;
 }) {
   const { result, sequence, session } = props;
   const attrs = result?.attributions_by_horizon.find((a) => a.horizon_seconds === props.attrHorizon)?.features
@@ -346,17 +381,17 @@ function ForecastView(props: {
         ) : props.source === 'live' ? (
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <button className="btn btn-primary" disabled={props.busy}
+              <button className="btn btn-primary" disabled={props.busy || !props.canOperate} title={props.canOperate ? undefined : "Requires operator role"}
                 onClick={() => props.liveAction('/live/start', { source: 'packets' })}>Start live session</button>
-              <button className="btn" disabled={props.busy}
+              <button className="btn" disabled={props.busy || !props.canOperate} title={props.canOperate ? undefined : "Requires operator role"}
                 onClick={() => props.liveAction('/live/replay', { kind: 'pcap_sample' })}>Replay sample PCAP</button>
-              <button className="btn" disabled={props.busy}
+              <button className="btn" disabled={props.busy || !props.canOperate} title={props.canOperate ? undefined : "Requires operator role"}
                 onClick={() => props.liveAction('/live/replay', { kind: 'cic_day', day: 'Thursday-15-02-2018', max_flows: 200000 })}>Replay flow day (degraded)</button>
               <button className="btn" disabled={props.busy}
                 onClick={() => props.liveAction('/live/forecast')}>Forecast live window</button>
               <button className="btn" disabled={props.busy}
                 onClick={() => props.liveAction('/live/status')}>Refresh status</button>
-              <button className="btn" disabled={props.busy}
+              <button className="btn" disabled={props.busy || !props.canOperate} title={props.canOperate ? undefined : "Requires operator role"}
                 onClick={() => props.liveAction('/live/stop', {})}>Stop</button>
             </div>
             <p className="text-earth-muted text-[12px]">
@@ -378,7 +413,7 @@ function ForecastView(props: {
           <div className="flex flex-wrap items-center gap-2">
             <input ref={props.fileRef} type="file" accept=".csv,text/csv" className="hidden"
               onChange={(e) => { const f = e.target.files?.[0]; if (f) props.onFile(f); e.target.value = ''; }} />
-            <button className="btn btn-primary" disabled={props.busy} onClick={() => props.fileRef.current?.click()}>
+            <button className="btn btn-primary" disabled={props.busy || !props.canOperate} title={props.canOperate ? undefined : "Requires operator role"} onClick={() => props.fileRef.current?.click()}>
               <span className="inline-flex items-center gap-1.5"><FileUp size={15} /> Upload prepared-state CSV</span>
             </button>
             <span className="text-earth-muted text-[12px]">
@@ -986,12 +1021,12 @@ function ModelsView({ metrics, result, error }: {
   const [shadow, setShadow] = useState<ShadowStatus | null>(null);
   const [registryError, setRegistryError] = useState('');
   useEffect(() => {
-    fetch('/registry').then(async (r) => {
+    fetch('/registry', { headers: authHeaders() }).then(async (r) => {
       if (!r.ok) throw new Error(`registry ${r.status}`);
       const body = await r.json();
       setRegistry(body.entries as RegistryEntry[]);
     }).catch((e) => setRegistryError(String(e)));
-    fetch('/shadow/status').then(async (r) => {
+    fetch('/shadow/status', { headers: authHeaders() }).then(async (r) => {
       if (r.ok) setShadow(await r.json() as ShadowStatus);
     }).catch(() => undefined);
   }, []);
