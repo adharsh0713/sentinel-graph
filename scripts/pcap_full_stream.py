@@ -123,7 +123,13 @@ def process_one(args):
         # no partial is written, so the next resumable run retries it
         Path(worker_tmp).unlink(missing_ok=True)
         return day, name, "failed", 0, 0, f"{type(err).__name__}: {err}"
-    agg = aggregate_partial(Path(worker_tmp))
+    try:
+        agg = aggregate_partial(Path(worker_tmp))
+    except Exception as err:  # CRC-verified entry can still be unreadable
+        # upstream (e.g. invalid pcap/pcapng header); defer it like a
+        # download failure instead of killing the whole pool (2026-12-17)
+        Path(worker_tmp).unlink(missing_ok=True)
+        return day, name, "failed", 0, 0, f"aggregate {type(err).__name__}: {err}"
     Path(worker_tmp).unlink()
     partial.parent.mkdir(parents=True, exist_ok=True)
     tmp_pkl = partial.with_suffix(".tmp")
@@ -139,28 +145,70 @@ def main():
     ap.add_argument("--days", nargs="*", default=DAYS)
     ap.add_argument("--max-gib", type=float, default=0.0)
     ap.add_argument("--time-budget-min", type=float, default=0.0)
-    ap.add_argument("--smallest-first", action="store_true")
+    ap.add_argument("--smallest-first", action="store_true",
+                    help="default; kept for compatibility")
+    ap.add_argument("--largest-first", action="store_true",
+                    help="opt-in only: largest-first let repeatedly "
+                         "truncating large entries starve the queue "
+                         "(2026-12-17 stall at 181/3558)")
     args = ap.parse_args()
     inv = json.loads((ROOT / "data/pcap_inventory_full.json").read_text())
     OUT.mkdir(parents=True, exist_ok=True)
+    # Single instance only: a manual run overlapping the hourly keeper
+    # chunk shared tmp filenames and manifest writes, crashing the pool
+    # and losing counts (2026-12-17). Second instance exits cleanly.
+    import fcntl
+    import os
+    lock_fh = open(OUT / ".stream.lock", "w")
+    try:
+        fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("another pcap_full_stream instance is running; exiting",
+              flush=True)
+        return
     manifest_path = OUT / "manifest.json"
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    # Per-entry failure counts persist across runs: an entry that failed
+    # before is deferred behind every never-failed entry, so a bad entry
+    # cannot starve progress run after run.
+    failures_path = OUT / "failures.json"
+    fail_counts = (json.loads(failures_path.read_text())
+                   if failures_path.exists() else {})
     jobs = []
     for day in args.days:
         files = [f for f in inv[day]["files"]
                  if f["name"].split("/")[-1] and f["compressed"] > 0
                  and not f["name"].endswith(".lnk")]
-        files.sort(key=lambda f: -f["compressed"])  # largest first: bound tail
         manifest.setdefault(day, {"entries_total": len(files),
                                   "compressed_total": sum(f["compressed"] for f in files),
                                   "entries_done": 0, "downloaded_done": 0,
                                   "packets_done": 0})
-        for i, f in enumerate(files):
-            jobs.append((day, f, str(OUT / f"_tmp_{day}_{f['name'].split('/')[-1]}.pcap")))
-    # interleave days so partial progress covers all days evenly
-    jobs.sort(key=lambda j: j[1]["compressed"] if args.smallest_first else -j[1]["compressed"])
+        # Self-heal reporting counts from partials (ground truth) in
+        # case a previous overlap/kill lost manifest increments.
+        done_names = {p.name[:-4] for p in (OUT / "partials" / day).glob("*.pkl")} \
+            if (OUT / "partials" / day).exists() else set()
+        m = manifest[day]
+        healed = (len(done_names),
+                  sum(f["compressed"] for f in files
+                      if f["name"].split("/")[-1] in done_names))
+        if (m["entries_done"], m["downloaded_done"]) != healed:
+            m["entries_done"], m["downloaded_done"] = healed
+        for f in files:
+            name = f["name"].split("/")[-1]
+            if name in done_names:
+                continue  # already done; resumable state lives in partials
+            jobs.append((day, f, str(OUT / f"_tmp_{day}_{name}.{os.getpid()}.pcap")))
+    # Smallest first by default (fast, steady progress; the few giant
+    # entries go last and rely on range-resume), previously-failed last.
+    sign = -1 if args.largest_first else 1
+    jobs.sort(key=lambda j: (1 if fail_counts.get(f"{j[0]}/{j[1]['name'].split('/')[-1]}") else 0,
+                             sign * j[1]["compressed"]))
     total_comp = sum(m["compressed_total"] for m in manifest.values())
-    print(f"jobs {len(jobs)} total {total_comp/1024**3:.1f} GiB compressed", flush=True)
+    print(f"jobs {len(jobs)} remaining of "
+          f"{sum(m['entries_total'] for m in manifest.values())} "
+          f"total {total_comp/1024**3:.1f} GiB compressed; "
+          f"{len(fail_counts)} entries deferred after prior failures",
+          flush=True)
 
     import multiprocessing as mp
     t0 = time.time()
@@ -171,10 +219,16 @@ def main():
             day, name, status, downloaded, packets = result[:5]
             if status == "failed":
                 failures.append((day, name, result[5] if len(result) > 5 else ""))
+                key = f"{day}/{name}"
+                fail_counts[key] = fail_counts.get(key, 0) + 1
+                failures_path.write_text(json.dumps(fail_counts, indent=2))
                 print(f"FAILED {day} {name}: {failures[-1][2]} "
-                      f"({len(failures)} failures; entry left for next run)",
+                      f"({len(failures)} failures; entry deferred to end "
+                      f"of queue on next run, count {fail_counts[key]})",
                       flush=True)
             if status == "done":
+                if fail_counts.pop(f"{day}/{name}", None) is not None:
+                    failures_path.write_text(json.dumps(fail_counts, indent=2))
                 downloaded_run += downloaded
                 m = manifest[day]
                 m["entries_done"] += 1
@@ -188,14 +242,17 @@ def main():
                       f"| run {downloaded_run/1024**3:.2f}GiB {rate:.1f}MiB/s "
                       f"overall {done_comp/total_comp:.1%} ETA {eta_h:.1f}h", flush=True)
                 manifest_path.write_text(json.dumps(manifest, indent=2))
-                if args.max_gib and downloaded_run >= args.max_gib * 1024**3:
-                    print("max-gib reached, stopping cleanly", flush=True)
-                    pool.terminate()
-                    break
-                if args.time_budget_min and elapsed >= args.time_budget_min * 60:
-                    print("time budget reached, stopping cleanly", flush=True)
-                    pool.terminate()
-                    break
+            # Budget checks run on EVERY result, not only successes:
+            # an all-failure chunk previously ignored its time budget.
+            elapsed = time.time() - t0
+            if args.max_gib and downloaded_run >= args.max_gib * 1024**3:
+                print("max-gib reached, stopping cleanly", flush=True)
+                pool.terminate()
+                break
+            if args.time_budget_min and elapsed >= args.time_budget_min * 60:
+                print("time budget reached, stopping cleanly", flush=True)
+                pool.terminate()
+                break
     manifest_path.write_text(json.dumps(manifest, indent=2))
     if failures:
         print(f"{len(failures)} entries failed and remain for the next "

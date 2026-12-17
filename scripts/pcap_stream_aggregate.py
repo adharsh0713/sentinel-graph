@@ -41,64 +41,102 @@ def fetch_range(url: str, start: int, end: int) -> bytes:
 def stream_entry(url: str, entry: dict, tmp: Path, attempts: int = 5) -> dict:
     """Range-fetch + decompress one entry to tmp; verify size + CRC32.
 
-    A truncated download (connection drop mid-entry) is retried from
-    scratch: at full-coverage scale a single drop must not abort the
-    whole run. Raises IOError after ``attempts`` failed tries; the
-    caller leaves the entry without a partial so a later resumable
-    run retries it. Verification is never relaxed on retry.
+    A truncated download (connection drop mid-entry) is RESUMED with a
+    follow-up Range request from the byte offset already received,
+    feeding the same decompressor: observed drops land ~5 MiB short of
+    complete on ~350 MiB entries, so restarting from scratch re-fails
+    at the same place and starves the queue. ``attempts`` bounds
+    consecutive segments that make no progress; a segment that adds
+    bytes resets the counter. If the server ignores Range (200 instead
+    of 206) or the deflate stream errors, state resets and the entry
+    restarts from scratch, consuming an attempt. Raises IOError when
+    attempts are exhausted; the caller leaves the entry without a
+    partial so a later resumable run retries it. Verification (total
+    compressed bytes, uncompressed size, CRC32) is never relaxed.
     """
+    import http.client
+
     off = entry["local_header_offset"]
     header = fetch_range(url, off, off + 29)
     assert header[:4] == b"PK\x03\x04", entry["name"]
     nlen, elen = struct.unpack_from("<HH", header, 26)
     data_start = off + 30 + nlen + elen
     total = entry["compressed"]
+
+    def fresh_state():
+        return (zlib.decompressobj(-15) if entry["method"] == 8 else None,
+                0, 0, 0, hashlib.sha256())  # decomp, crc, written, downloaded, sha
+
+    decomp, crc, written, downloaded, sha = fresh_state()
+    segments = 0
+    stalls = 0
     last_err: Exception | None = None
-    for attempt in range(1, attempts + 1):
-        req = urllib.request.Request(
-            url, headers={"Range": f"bytes={data_start}-{data_start + total - 1}"})
-        decomp = zlib.decompressobj(-15) if entry["method"] == 8 else None
-        crc, written, downloaded = 0, 0, 0
-        sha = hashlib.sha256()
-        try:
-            with urllib.request.urlopen(req, timeout=300) as resp, open(tmp, "wb") as fh:
-                while True:
-                    chunk = resp.read(1 << 20)
-                    if not chunk:
-                        break
-                    downloaded += len(chunk)
-                    raw = decomp.decompress(chunk) if decomp else chunk
-                    if raw:
-                        fh.write(raw)
-                        crc = zlib.crc32(raw, crc)
-                        sha.update(raw)
-                        written += len(raw)
-                if decomp:
-                    tail = decomp.flush()
-                    if tail:
-                        fh.write(tail)
-                        crc = zlib.crc32(tail, crc)
-                        sha.update(tail)
-                        written += len(tail)
-            if downloaded != total:
+    with open(tmp, "wb") as fh:
+        while downloaded < total:
+            segments += 1
+            if segments > 64:  # hard cap: pathological drip-feed
                 raise IOError(
-                    f"{entry['name']}: truncated download "
+                    f"{entry['name']}: exceeded 64 range segments at "
                     f"{downloaded}/{total} compressed bytes")
-            if written != entry["uncompressed"]:
-                raise IOError(
-                    f"{entry['name']}: written {written} != "
-                    f"uncompressed {entry['uncompressed']}")
-            if crc & 0xFFFFFFFF != entry["crc32"]:
-                raise IOError(f"{entry['name']}: crc32 mismatch")
-            return {"downloaded": downloaded, "written": written,
-                    "sha256": sha.hexdigest(), "attempts": attempt}
-        except (IOError, OSError, zlib.error) as err:
-            last_err = err
-            if attempt < attempts:
-                print(f"retry {attempt}/{attempts - 1} {entry['name']}: {err}",
-                      flush=True)
-                time.sleep(5 * attempt)
-    raise IOError(f"{entry['name']}: failed after {attempts} attempts: {last_err}")
+            start = data_start + downloaded
+            req = urllib.request.Request(
+                url, headers={"Range": f"bytes={start}-{data_start + total - 1}"})
+            seg_start = downloaded
+            try:
+                with urllib.request.urlopen(req, timeout=300) as resp:
+                    if downloaded and getattr(resp, "status", 206) != 206:
+                        raise IOError(
+                            f"{entry['name']}: server ignored Range on resume "
+                            f"(status {resp.status}); restarting entry")
+                    while downloaded < total:
+                        chunk = resp.read(min(1 << 20, total - downloaded))
+                        if not chunk:
+                            break
+                        downloaded += len(chunk)
+                        raw = decomp.decompress(chunk) if decomp else chunk
+                        if raw:
+                            fh.write(raw)
+                            crc = zlib.crc32(raw, crc)
+                            sha.update(raw)
+                            written += len(raw)
+                if downloaded < total:
+                    raise IOError(
+                        f"{entry['name']}: truncated download "
+                        f"{downloaded}/{total} compressed bytes")
+            except (IOError, OSError, zlib.error,
+                    http.client.HTTPException) as err:
+                last_err = err
+                if isinstance(err, zlib.error) or "ignored Range" in str(err):
+                    # decompressor/file state no longer trustworthy
+                    decomp, crc, written, downloaded, sha = fresh_state()
+                    fh.seek(0)
+                    fh.truncate()
+                if downloaded > seg_start:
+                    stalls = 0  # progress made; resume is working
+                else:
+                    stalls += 1
+                    if stalls >= attempts:
+                        raise IOError(
+                            f"{entry['name']}: failed after {attempts} "
+                            f"no-progress attempts: {last_err}")
+                    time.sleep(5 * stalls)
+                print(f"retry segment {segments} {entry['name']}: {err} "
+                      f"(resuming at {downloaded}/{total})", flush=True)
+        if decomp:
+            tail = decomp.flush()
+            if tail:
+                fh.write(tail)
+                crc = zlib.crc32(tail, crc)
+                sha.update(tail)
+                written += len(tail)
+    if written != entry["uncompressed"]:
+        raise IOError(
+            f"{entry['name']}: written {written} != "
+            f"uncompressed {entry['uncompressed']}")
+    if crc & 0xFFFFFFFF != entry["crc32"]:
+        raise IOError(f"{entry['name']}: crc32 mismatch")
+    return {"downloaded": downloaded, "written": written,
+            "sha256": sha.hexdigest(), "attempts": segments}
 
 
 def aggregate_entry(path: Path) -> dict:

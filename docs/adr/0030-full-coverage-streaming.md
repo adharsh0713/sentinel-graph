@@ -32,3 +32,15 @@ counting (no dedup), consistent with ADR-0017/0023.
   entries; merge validated on partials (coverage fractions reported
   correctly). Streaming relaunched after a service restart killed
   the first attempt; partials made resume lossless.
+- 2026-12-17: stall at 181/3,558 — largest-first scheduling retried
+  the same truncating ~350 MiB entries first every chunk (drops land
+  ~5 MiB short of complete; restart-from-scratch re-failed at the
+  same place), and the time-budget check only fired on successes, so
+  all-failure chunks burned their whole budget. Fix: smallest-first
+  by default, per-entry failure counts persisted in
+  `data/host_graph_full/failures.json` deferring previously-failed
+  entries to the end of the queue, HTTP Range resume inside
+  `stream_entry` (same decompressor, CRC/size verification
+  unchanged), budget checks on every result, single-instance lock,
+  manifest counts self-healed from partials at startup. Progress
+  resumed immediately (181 -> 287+ partials within the hour).
