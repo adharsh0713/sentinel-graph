@@ -42,6 +42,23 @@ OUT = ROOT / "data/host_graph_full"
 GRID_START = 8 * 3600  # states grid starts 08:00 AST (checked per day in merge)
 
 
+def read_json(path: Path, default):
+    """Tolerate a missing/empty/corrupt state file (a kill mid-write
+    truncated failures.json to 0 bytes on 2026-12-18 and every later
+    keeper run crashed on load). Manifest counts self-heal from
+    partials; failure counts are rebuilt by future failures."""
+    try:
+        return json.loads(path.read_text()) if path.exists() else default
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return default
+
+
+def write_json_atomic(path: Path, obj) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=2))
+    tmp.rename(path)
+
+
 def aggregate_partial(path: Path) -> dict:
     agg = {
         "packets": Counter(), "small": Counter(), "rare": Counter(),
@@ -167,13 +184,12 @@ def main():
               flush=True)
         return
     manifest_path = OUT / "manifest.json"
-    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    manifest = read_json(manifest_path, {})
     # Per-entry failure counts persist across runs: an entry that failed
     # before is deferred behind every never-failed entry, so a bad entry
     # cannot starve progress run after run.
     failures_path = OUT / "failures.json"
-    fail_counts = (json.loads(failures_path.read_text())
-                   if failures_path.exists() else {})
+    fail_counts = read_json(failures_path, {})
     jobs = []
     for day in args.days:
         files = [f for f in inv[day]["files"]
@@ -221,14 +237,14 @@ def main():
                 failures.append((day, name, result[5] if len(result) > 5 else ""))
                 key = f"{day}/{name}"
                 fail_counts[key] = fail_counts.get(key, 0) + 1
-                failures_path.write_text(json.dumps(fail_counts, indent=2))
+                write_json_atomic(failures_path, fail_counts)
                 print(f"FAILED {day} {name}: {failures[-1][2]} "
                       f"({len(failures)} failures; entry deferred to end "
                       f"of queue on next run, count {fail_counts[key]})",
                       flush=True)
             if status == "done":
                 if fail_counts.pop(f"{day}/{name}", None) is not None:
-                    failures_path.write_text(json.dumps(fail_counts, indent=2))
+                    write_json_atomic(failures_path, fail_counts)
                 downloaded_run += downloaded
                 m = manifest[day]
                 m["entries_done"] += 1
@@ -241,7 +257,7 @@ def main():
                 print(f"{day} {name} {downloaded/1024**2:.0f}MiB {packets}pkts "
                       f"| run {downloaded_run/1024**3:.2f}GiB {rate:.1f}MiB/s "
                       f"overall {done_comp/total_comp:.1%} ETA {eta_h:.1f}h", flush=True)
-                manifest_path.write_text(json.dumps(manifest, indent=2))
+                write_json_atomic(manifest_path, manifest)
             # Budget checks run on EVERY result, not only successes:
             # an all-failure chunk previously ignored its time budget.
             elapsed = time.time() - t0
@@ -253,7 +269,7 @@ def main():
                 print("time budget reached, stopping cleanly", flush=True)
                 pool.terminate()
                 break
-    manifest_path.write_text(json.dumps(manifest, indent=2))
+    write_json_atomic(manifest_path, manifest)
     if failures:
         print(f"{len(failures)} entries failed and remain for the next "
               f"resumable run: {failures}", flush=True)
