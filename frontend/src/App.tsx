@@ -717,11 +717,19 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       onsets_caught_per_seed: number[]; onsets_total: number;
     }>;
   } | undefined;
-  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain'] as const)
+  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain', 'world_model_w2'] as const)
     .map((k) => [k, extras?.[k]] as const).filter(([, v]) => v) as
     [string, { decision_rows?: { model: string; f1: number; roc: number;
       val_roc: number; quiet: number; onsets: string; ece: number;
       episodes: number }[] }][];
+  const worldModel = extras?.world_model_w2 as {
+    dynamics_state_mae_test: Record<string, { world_model_mae: number;
+      persistence_mae: number; beats_persistence: boolean }>;
+    attribution_example: { window_day: string; method: string;
+      risk_timeline_10_steps: number[];
+      horizons: Record<string, { risk: number;
+        top_features: { feature: string; attribution: number }[] }> };
+  } | undefined;
   const gnn = extras?.gnn_challenger as {
     coverage: string;
     horizons: Record<string, { test: { f1: number; fpr: number; pr_auc: number } }>;
@@ -959,6 +967,47 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
           </table>
         </section>
       ))}
+      {worldModel && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">World model rollout (W2) — research / challenger, not promoted</h3>
+          <p className="text-earth-muted mb-3">
+            RSSM latent dynamics with K-step prior rollout; risk read off the simulated
+            trajectory (ADR-0039/0040). Predeclared dynamics criterion <b>failed</b>: decoded
+            rollout states are worse than persistence at every step, so the latent carries
+            risk signal, not faithful state content. Champion unchanged.
+          </p>
+          <table>
+            <thead><tr><th>Rollout step</th><th>World-model state MAE</th>
+              <th>Persistence MAE</th><th>Beats persistence</th></tr></thead>
+            <tbody>
+              {Object.entries(worldModel.dynamics_state_mae_test).map(([step, v]) => (
+                <tr key={step}><td className="font-bold">{step.replace('_', ' ')}</td>
+                  <td className="num">{num(v.world_model_mae)}</td>
+                  <td className="num">{num(v.persistence_mae)}</td>
+                  <td className="num" style={{ color: v.beats_persistence ? 'var(--healthy)' : 'var(--critical)' }}>
+                    {v.beats_persistence ? 'yes' : 'no'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <h4 className="font-bold mt-4 mb-1">
+            Example rollout risk timeline — {worldModel.attribution_example.window_day} infiltration window
+          </h4>
+          <p className="text-earth-muted mb-2">
+            Attribution: {worldModel.attribution_example.method}; top 30s driver{' '}
+            <span className="num">{worldModel.attribution_example.horizons['30s']?.top_features[0]?.feature}</span>.
+          </p>
+          <div className="flex items-end gap-1" style={{ height: 72 }}>
+            {worldModel.attribution_example.risk_timeline_10_steps.map((r, i) => (
+              <div key={i} className="flex flex-col items-center gap-1" style={{ flex: 1 }}>
+                <span className="num" style={{ fontSize: 10 }}>{num(r, 2)}</span>
+                <div style={{ width: '100%', height: Math.max(3, r * 52),
+                  background: 'var(--risk)', borderRadius: 3 }} />
+                <span className="text-earth-muted" style={{ fontSize: 10 }}>{(i + 1) * 30}s</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       {gnn && (
         <section className="panel p-4">
           <h3 className="font-extrabold mb-1">Host-graph temporal GNN — subset challenger (R3)</h3>
