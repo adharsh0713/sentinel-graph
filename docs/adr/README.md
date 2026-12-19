@@ -81,3 +81,4 @@ What this makes easier, what it makes harder, what we now owe.
 | [0036](0036-docs-packaging-claims-discipline.md) | Documentation, packaging, claims discipline (Phase 6) | Accepted |
 | [0037](0037-full-coverage-retrain-results.md) | Full-coverage retrain results — host features win, GNN does not | Accepted |
 | [0038](0038-packet-level-features-w1-predeclared.md) | Phase W1 packet-level features — definitions predeclared | Accepted |
+| [0039](0039-world-model-w2-predeclared.md) | Phase W2 world model — architecture and evaluation predeclared | Accepted |
