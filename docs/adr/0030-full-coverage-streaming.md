@@ -1,7 +1,7 @@
 # ADR-0030: Full-coverage host/GNN streaming extraction
 
 Date: 2026-12-16
-Status: In progress (resumable runner live; results appended on completion)
+Status: Completed 2026-12-19 (3,558/3,558 entries, coverage 1.0 all 8 days; retrain results in ADR-0037)
 
 ## Plan
 
@@ -44,3 +44,8 @@ counting (no dedup), consistent with ADR-0017/0023.
   unchanged), budget checks on every result, single-instance lock,
   manifest counts self-healed from partials at startup. Progress
   resumed immediately (181 -> 287+ partials within the hour).
+- 2026-12-19: streaming completed (3,558/3,558, failures empty).
+  Merge rewritten to exact sufficient statistics after the dict-merge
+  OOM-killed at full coverage (6 GiB); coverage 1.0 every day,
+  475 nodes. Full-coverage retrains (GRU+host, SentinelNet, temporal
+  GNN; locked protocol) recorded in ADR-0037; keeper cron removed.

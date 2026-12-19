@@ -19,7 +19,7 @@ does not generalise zero-shot to a new network (see model card).
 ## Reference
 - [API reference](api-reference.md) — every endpoint, auth/role, verified examples
 - [OpenAPI spec](openapi.yaml) — OpenAPI 3.0.3, 30 paths
-- [Architecture decisions](adr/README.md) — ADR-0001…0036
+- [Architecture decisions](adr/README.md) — ADR-0001…0037
 - [Application plan](application-plan.md) · [Frontend spec](frontend-spec.md)
 
 ## Release & packaging

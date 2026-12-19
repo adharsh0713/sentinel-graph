@@ -51,6 +51,13 @@ sustained-risk forecasting, not proven early warning. Cross-dataset
 operating point does not transfer (ADR-0029); a new network needs
 local labelled data. Full evidence: ADR-0021–0031, Evaluation view.
 
+Full-coverage challengers (ADR-0037, 2026-12-19; all 3,558 PCAP
+entries, locked protocol, not promoted): GRU+host ensemble F1 0.757,
+quiet-day h1 0.674, onsets 1/5, 39 episodes; SentinelNet F1 0.739,
+quiet 0.623, 1/5, 42 episodes; temporal GNN F1 0.134, 0/5 — full
+coverage did not rescue the GNN. Champion unchanged pending an
+owner promotion decision through the registry gate.
+
 ## Product direction
 
 One console, no demo modes (ADR-0010). Live, recorded, and labelled test

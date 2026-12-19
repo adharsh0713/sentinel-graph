@@ -310,6 +310,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                                   ("coverage_feature_retest", "coverage_feature_retest.json"),
                                   ("calibration_regime", "calibration_regime.json"),
                                   ("cross_dataset_r5", "cross_dataset_r5.json"),
+                                  ("full_coverage_retrain", "full_coverage_retrain.json"),
                                   ("live_parity", "live_parity.json")):
                     extra = BASE_DIR / "reports" / name
                     if extra.exists():

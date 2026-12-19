@@ -50,7 +50,7 @@ Rules:
 | [0027](0027-coverage-feature-retest-predeclared.md) | Coverage-feature ablation retest, predeclared | Accepted |
 | [0028](0028-calibration-regime-predeclared.md) | Calibration regime work, predeclared | Accepted |
 | [0029](0029-cross-dataset-r5.md) | R5 cross-dataset validation on CIC-IDS2017 | Accepted |
-| [0030](0030-full-coverage-streaming.md) | Full-coverage host/GNN streaming extraction | In progress |
+| [0030](0030-full-coverage-streaming.md) | Full-coverage host/GNN streaming extraction | Completed |
 | [0031](0031-champion-promotion-sentinelnet.md) | Champion promotion — SentinelNet ensemble | Accepted |
 | [0032](0032-live-ingestion-parity.md) | Live ingestion architecture + predeclared parity criteria | Accepted |
 | [0033](0033-model-registry-shadow-rollback.md) | Model registry, shadow serving, gated promotion/rollback | Accepted |
@@ -79,3 +79,4 @@ What this makes easier, what it makes harder, what we now owe.
 
 | [0035](0035-deployment-monitoring.md) | Deployment package and monitoring (Phase 5) | Accepted |
 | [0036](0036-docs-packaging-claims-discipline.md) | Documentation, packaging, claims discipline (Phase 6) | Accepted |
+| [0037](0037-full-coverage-retrain-results.md) | Full-coverage retrain results — host features win, GNN does not | Accepted |

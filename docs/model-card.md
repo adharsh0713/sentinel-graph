@@ -184,9 +184,11 @@ threshold/calibration setting and likely retraining.
 ## Limitations and risks, stated plainly
 
 - Quiet-attack signal is partial (quiet-day h1 F1 0.213) and depends on
-  host features built from PCAP **subset** coverage; full-coverage
-  streaming (ADR-0030) may change this and would enter as a challenger
-  through the registry gate, not by silent replacement.
+  host features built from PCAP **subset** coverage. Full-coverage
+  retrains (ADR-0037) lift quiet-day h1 to 0.62–0.67 and onsets to
+  1/5, but at 39–42 alert episodes vs the champion's 16; they enter
+  only as challengers through the registry gate, not by silent
+  replacement, and are not promoted yet.
 - Validation ranking is weak (val ROC 0.597) and threshold transfer across
   regimes is the weakest link (ADR-0020).
 - Probabilities are miscalibrated under regime shift (above); alert-rate

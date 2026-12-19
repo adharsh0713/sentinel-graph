@@ -10,6 +10,16 @@ are load-bearing for the claims in `docs/model-card.md`.
 correction (2026-12-16) were computed on scrambled ordering and must not be
 quoted. Everything below that cites metrics uses the corrected ordering.
 
+## [Unreleased] — Full-coverage retrain (ADR-0037)
+
+### Added
+- Full-coverage PCAP extraction completed (3,558/3,558 entries,
+  coverage 1.0 all 8 days, ADR-0030) and locked-protocol retrains:
+  GRU+host F1 0.757 / quiet 0.674 / onsets 1/5; SentinelNet F1 0.739 /
+  quiet 0.623 / 1/5; temporal GNN F1 0.134 / 0/5 (full coverage did
+  not rescue the GNN). No champion promotion; Evaluation view serves
+  `reports/full_coverage_retrain.json`.
+
 ## [Unreleased] — Phase 6: model card and packaging docs
 
 ### Added
