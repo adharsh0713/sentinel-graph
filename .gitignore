@@ -117,3 +117,6 @@ data/tls/
 backups/
 !deploy/.env.example
 data/packet_features_full/
+
+data/world_model_cache/
+!models/world_model_w2/normalisation.npz
