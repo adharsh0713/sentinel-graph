@@ -93,8 +93,17 @@ def state_labels(arrays: dict, split: str) -> tuple[np.ndarray, np.ndarray]:
     return np.concatenate(ys), np.concatenate(rs)
 
 
+CACHE = ROOT / "data/world_model_cache"
+
+
 def train_one(args) -> dict:
     seed, rollout_weight, data = args
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cache_path = CACHE / f"rw{rollout_weight}_seed{seed}.pkl"
+    if cache_path.exists():
+        import pickle
+        print("cache hit", cache_path.name, flush=True)
+        return pickle.loads(cache_path.read_bytes())
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -133,6 +142,8 @@ def train_one(args) -> dict:
                     parts[k] = parts.get(k, 0.0) + v
             score = float(np.mean(vlosses))
         history.append({"epoch": epoch, "val_loss": score})
+        print("rw", rollout_weight, "seed", seed, "epoch", epoch,
+              "val", round(score, 4), flush=True)
         if score < best:
             best = score
             best_state = {k: v.clone() for k, v in model.state_dict().items()}
@@ -152,12 +163,17 @@ def train_one(args) -> dict:
         }
 
     pv, pt = predict(xv), predict(xe)
-    return {"seed": seed, "rollout_weight": rollout_weight,
+    result = {"seed": seed, "rollout_weight": rollout_weight,
             "best_val_loss": best, "history": history,
             "state_dict": {k: v.numpy() for k, v in best_state.items()},
             "pv": pv["horizon_risk"], "pt": pt["horizon_risk"],
             "test_timeline": pt["risk_timeline"],
             "test_predicted_states": pt["predicted_states"]}
+    import pickle
+    tmp = cache_path.with_suffix(".tmp")
+    tmp.write_bytes(pickle.dumps(result))
+    tmp.replace(cache_path)
+    return result
 
 
 def dynamics_mae(results: list[dict], test: dict, mean, std) -> dict:
@@ -229,7 +245,7 @@ def main() -> None:
     import multiprocessing as mp
     arms = {}
     for name, rw in (("world_model", 1.0), ("world_model_no_rollout_loss", 0.0)):
-        with mp.get_context("fork").Pool(4) as pool:
+        with mp.get_context("fork").Pool(2) as pool:
             results = pool.map(train_one, [(s, rw, data) for s in SEEDS])
         runs = [prog.evaluate(r["pv"], r["pt"], splits["val"], splits["test"])
                 for r in results]
