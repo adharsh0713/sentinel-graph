@@ -116,3 +116,4 @@ data/tls/
 .env
 backups/
 !deploy/.env.example
+data/packet_features_full/
