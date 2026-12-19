@@ -1,85 +1,85 @@
 {
   "days": {
     "Wednesday-14-02-2018": {
-      "partials": 14,
+      "partials": 449,
       "entries_total": 449,
-      "coverage_fraction": 0.031180400890868598,
+      "coverage_fraction": 1.0,
       "states": 1086,
       "grid_offset_states": 56,
-      "packets": 546422,
-      "edges": 31935,
-      "active_nodes": 23
+      "packets": 84418944,
+      "edges": 1187329,
+      "active_nodes": 465
     },
     "Thursday-15-02-2018": {
-      "partials": 13,
+      "partials": 450,
       "entries_total": 450,
-      "coverage_fraction": 0.028888888888888888,
+      "coverage_fraction": 1.0,
       "states": 1144,
       "grid_offset_states": 46,
-      "packets": 360840,
-      "edges": 24285,
-      "active_nodes": 22
+      "packets": 81330990,
+      "edges": 1209683,
+      "active_nodes": 464
     },
     "Friday-16-02-2018": {
-      "partials": 11,
+      "partials": 444,
       "entries_total": 444,
-      "coverage_fraction": 0.024774774774774775,
+      "coverage_fraction": 1.0,
       "states": 645,
       "grid_offset_states": 53,
-      "packets": 108383,
-      "edges": 6354,
-      "active_nodes": 19
+      "packets": 98190633,
+      "edges": 688012,
+      "active_nodes": 457
     },
     "Thursday-22-02-2018": {
-      "partials": 3,
+      "partials": 447,
       "entries_total": 447,
-      "coverage_fraction": 0.006711409395973154,
+      "coverage_fraction": 1.0,
       "states": 1097,
       "grid_offset_states": 44,
-      "packets": 69139,
-      "edges": 5266,
-      "active_nodes": 8
+      "packets": 105777042,
+      "edges": 1266582,
+      "active_nodes": 467
     },
     "Friday-23-02-2018": {
-      "partials": 7,
+      "partials": 446,
       "entries_total": 446,
-      "coverage_fraction": 0.01569506726457399,
+      "coverage_fraction": 1.0,
       "states": 1112,
       "grid_offset_states": 30,
-      "packets": 92044,
-      "edges": 10519,
-      "active_nodes": 12
+      "packets": 110985804,
+      "edges": 1240156,
+      "active_nodes": 461
     },
     "Wednesday-28-02-2018": {
-      "partials": 12,
+      "partials": 437,
       "entries_total": 437,
-      "coverage_fraction": 0.02745995423340961,
+      "coverage_fraction": 1.0,
       "states": 1138,
       "grid_offset_states": 43,
-      "packets": 247762,
-      "edges": 16304,
-      "active_nodes": 21
+      "packets": 116256624,
+      "edges": 1252012,
+      "active_nodes": 453
     },
     "Thursday-01-03-2018": {
-      "partials": 10,
+      "partials": 443,
       "entries_total": 443,
-      "coverage_fraction": 0.022573363431151242,
+      "coverage_fraction": 1.0,
       "states": 1139,
       "grid_offset_states": 32,
-      "packets": 99836,
-      "edges": 12438,
-      "active_nodes": 12
+      "packets": 116801732,
+      "edges": 1238888,
+      "active_nodes": 460
     },
     "Friday-02-03-2018": {
-      "partials": 11,
+      "partials": 442,
       "entries_total": 442,
-      "coverage_fraction": 0.024886877828054297,
+      "coverage_fraction": 1.0,
       "states": 1048,
       "grid_offset_states": 93,
-      "packets": 52259,
-      "edges": 11393,
-      "active_nodes": 13
+      "packets": 105910966,
+      "edges": 1170714,
+      "active_nodes": 452
     }
   },
-  "nodes": 46
+  "nodes": 475
 }
