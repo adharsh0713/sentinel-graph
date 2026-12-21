@@ -83,3 +83,4 @@ What this makes easier, what it makes harder, what we now owe.
 | [0038](0038-packet-level-features-w1-predeclared.md) | Phase W1 packet-level features — definitions predeclared | Accepted |
 | [0039](0039-world-model-w2-predeclared.md) | Phase W2 world model — architecture and evaluation predeclared | Accepted |
 | [0040](0040-world-model-w2-results.md) | Phase W2 world-model results — partial/negative, dynamics criterion failed | Accepted |
+| [0041](0041-world-model-v2-predeclared.md) | World model v2 — revised design predeclared, train when W1 lands | Accepted |
