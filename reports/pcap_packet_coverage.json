@@ -1,0 +1,102 @@
+{
+  "features": [
+    "ttl_mean",
+    "ttl_std",
+    "log_ttl_distinct",
+    "ttl_low_frac",
+    "win_log_mean",
+    "win_log_std",
+    "zero_window_frac",
+    "log_window_max",
+    "frag_frac",
+    "frag_mf_frac",
+    "log_frag_count",
+    "payload_mean",
+    "payload_std",
+    "payload_zero_frac",
+    "payload_large_frac",
+    "payload_size_entropy",
+    "log_max_dst_ports_per_src",
+    "log_scan_srcs",
+    "scan_src_frac",
+    "seq_port_frac",
+    "retrans_frac",
+    "log_retrans_count",
+    "tcp_frac",
+    "udp_frac"
+  ],
+  "days": {
+    "Wednesday-14-02-2018": {
+      "partials": 449,
+      "entries_total": 449,
+      "coverage_fraction": 1.0,
+      "states": 1086,
+      "grid_offset_states": 56,
+      "packets": 84418944,
+      "nonzero_states": 1086
+    },
+    "Thursday-15-02-2018": {
+      "partials": 450,
+      "entries_total": 450,
+      "coverage_fraction": 1.0,
+      "states": 1144,
+      "grid_offset_states": 46,
+      "packets": 81330990,
+      "nonzero_states": 1144
+    },
+    "Friday-16-02-2018": {
+      "partials": 444,
+      "entries_total": 444,
+      "coverage_fraction": 1.0,
+      "states": 645,
+      "grid_offset_states": 53,
+      "packets": 98190633,
+      "nonzero_states": 640
+    },
+    "Thursday-22-02-2018": {
+      "partials": 447,
+      "entries_total": 447,
+      "coverage_fraction": 1.0,
+      "states": 1097,
+      "grid_offset_states": 44,
+      "packets": 105777042,
+      "nonzero_states": 1097
+    },
+    "Friday-23-02-2018": {
+      "partials": 446,
+      "entries_total": 446,
+      "coverage_fraction": 1.0,
+      "states": 1112,
+      "grid_offset_states": 30,
+      "packets": 110985804,
+      "nonzero_states": 1112
+    },
+    "Wednesday-28-02-2018": {
+      "partials": 437,
+      "entries_total": 437,
+      "coverage_fraction": 1.0,
+      "states": 1138,
+      "grid_offset_states": 43,
+      "packets": 116256624,
+      "nonzero_states": 1138
+    },
+    "Thursday-01-03-2018": {
+      "partials": 443,
+      "entries_total": 443,
+      "coverage_fraction": 1.0,
+      "states": 1139,
+      "grid_offset_states": 32,
+      "packets": 116801732,
+      "nonzero_states": 1139
+    },
+    "Friday-02-03-2018": {
+      "partials": 442,
+      "entries_total": 442,
+      "coverage_fraction": 1.0,
+      "states": 1048,
+      "grid_offset_states": 93,
+      "packets": 105910966,
+      "nonzero_states": 1048
+    }
+  }
+}
