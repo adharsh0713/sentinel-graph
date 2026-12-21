@@ -100,6 +100,12 @@ def main():
                                             "onsets": "0/5", "episodes": 16},
         },
         "decision_matrix": [decision_row(k, v) for k, v in arms.items()],
+        "decision_rows": [
+            decision_row("GRU+host+packet full-coverage ensemble",
+                         arms["gru_host_packet_full_coverage"]),
+            decision_row("SentinelNet+packet full-coverage ensemble",
+                         arms["sentinelnet_packet_full_coverage"]),
+        ],
         "arms": arms,
     }
     (ROOT / "reports/packet_feature_retrain.json").write_text(
