@@ -1,0 +1,285 @@
+{
+ "adr": "0058 predeclared / 0059 results",
+ "protocol": "V6-shrunk LOFO operating curves, train-only alarm-rate thresholds; spent test re-reported as operating curve; no DANN; no promotion",
+ "decision_rows": [
+  {
+   "model": "world_model_v6_shrunk_lofo",
+   "f1": 0.2226107226107226,
+   "roc": 0.7858255781965399,
+   "val_roc": 0.0,
+   "quiet": 0.0,
+   "onsets": "0/19",
+   "ece": 0.0,
+   "episodes": 0,
+   "verdict": "FAIL_CALIBRATION_ONLY"
+  }
+ ],
+ "determinism": {
+  "identical_scores": true,
+  "score_sha256": [
+   "1d3cd6287ab207b3c167babec42088116693911236d6c67a3c01c15f67ebcdfa",
+   "1d3cd6287ab207b3c167babec42088116693911236d6c67a3c01c15f67ebcdfa"
+  ],
+  "mean_score": [
+   0.5013376474380493,
+   0.5013376474380493
+  ],
+  "setup": "v6 shrunk, 2 epochs, 1024 windows, seed 42, CPU, torch deterministic algorithms, seeded DataLoader generator, 1 thread",
+  "remaining_nondeterminism": "none observed on CPU short run; full-length multi-worker LOFO retrains were not rerun (existing scores reused per ADR-0058); GPU not used. PYTHONHASHSEED set in-process does not affect already-started interpreter hash seed."
+ },
+ "lofo_v6_shrunk": {
+  "per_fold": {
+   "brute_force": {
+    "n_held": 1067,
+    "positives_h1": 380,
+    "prevalence_h1": 0.3561387062072754,
+    "roc_h1": 0.8780740059756378,
+    "onset_auc": 0.6356807511737089,
+    "onsets_total": 2,
+    "operating_curve": {
+     "alarm_1pct": {
+      "threshold": 0.9996336102485657,
+      "f1_h1": 0.025974025974025976,
+      "alarm_rate_h1": 0.004686035613870665,
+      "onsets_caught": 0,
+      "onsets_total": 2,
+      "onset_recall": 0.0
+     },
+     "alarm_5pct": {
+      "threshold": 0.997258722782135,
+      "f1_h1": 0.6678321678321678,
+      "alarm_rate_h1": 0.17994376757263356,
+      "onsets_caught": 0,
+      "onsets_total": 2,
+      "onset_recall": 0.0
+     },
+     "alarm_10pct": {
+      "threshold": 0.9811018109321594,
+      "f1_h1": 0.6747826086956522,
+      "alarm_rate_h1": 0.18275538894095594,
+      "onsets_caught": 0,
+      "onsets_total": 2,
+      "onset_recall": 0.0
+     }
+    },
+    "matched_alarm_diagnostic": {
+     "alarm_1pct": {
+      "threshold": 0.999602198600769,
+      "f1_h1": 0.056265984654731455,
+      "alarm_rate_h1": 0.010309278350515464,
+      "onsets_caught": 0,
+      "onsets_total": 2,
+      "onset_recall": 0.0
+     },
+     "alarm_5pct": {
+      "threshold": 0.9995172619819641,
+      "f1_h1": 0.2488479262672811,
+      "alarm_rate_h1": 0.05060918462980318,
+      "onsets_caught": 0,
+      "onsets_total": 2,
+      "onset_recall": 0.0
+     },
+     "alarm_10pct": {
+      "threshold": 0.9994056224822998,
+      "f1_h1": 0.4394250513347023,
+      "alarm_rate_h1": 0.10028116213683223,
+      "onsets_caught": 0,
+      "onsets_total": 2,
+      "onset_recall": 0.0
+     }
+    }
+   },
+   "dos": {
+    "n_held": 1751,
+    "positives_h1": 211,
+    "prevalence_h1": 0.12050256878137589,
+    "roc_h1": 0.9340616729242321,
+    "onset_auc": 0.512893982808023,
+    "onsets_total": 6,
+    "operating_curve": {
+     "alarm_1pct": {
+      "threshold": 0.9997206330299377,
+      "f1_h1": 0.0,
+      "alarm_rate_h1": 0.0,
+      "onsets_caught": 0,
+      "onsets_total": 6,
+      "onset_recall": 0.0
+     },
+     "alarm_5pct": {
+      "threshold": 0.9993048906326294,
+      "f1_h1": 0.0,
+      "alarm_rate_h1": 0.0,
+      "onsets_caught": 0,
+      "onsets_total": 6,
+      "onset_recall": 0.0
+     },
+     "alarm_10pct": {
+      "threshold": 0.9975671768188477,
+      "f1_h1": 0.0,
+      "alarm_rate_h1": 0.0,
+      "onsets_caught": 0,
+      "onsets_total": 6,
+      "onset_recall": 0.0
+     }
+    },
+    "matched_alarm_diagnostic": {
+     "alarm_1pct": {
+      "threshold": 0.9952005743980408,
+      "f1_h1": 0.1572052401746725,
+      "alarm_rate_h1": 0.010279840091376356,
+      "onsets_caught": 0,
+      "onsets_total": 6,
+      "onset_recall": 0.0
+     },
+     "alarm_5pct": {
+      "threshold": 0.8948342800140381,
+      "f1_h1": 0.5551839464882943,
+      "alarm_rate_h1": 0.05025699600228441,
+      "onsets_caught": 0,
+      "onsets_total": 6,
+      "onset_recall": 0.0
+     },
+     "alarm_10pct": {
+      "threshold": 0.3844313621520996,
+      "f1_h1": 0.7028423772609819,
+      "alarm_rate_h1": 0.10051399200456881,
+      "onsets_caught": 0,
+      "onsets_total": 6,
+      "onset_recall": 0.0
+     }
+    }
+   },
+   "ddos": {
+    "n_held": 2124,
+    "positives_h1": 257,
+    "prevalence_h1": 0.12099811434745789,
+    "roc_h1": 0.5453410556897497,
+    "onset_auc": 0.8408983349825754,
+    "onsets_total": 11,
+    "operating_curve": {
+     "alarm_1pct": {
+      "threshold": 0.9985499978065491,
+      "f1_h1": 0.0,
+      "alarm_rate_h1": 0.0,
+      "onsets_caught": 0,
+      "onsets_total": 11,
+      "onset_recall": 0.0
+     },
+     "alarm_5pct": {
+      "threshold": 0.9973374605178833,
+      "f1_h1": 0.0,
+      "alarm_rate_h1": 0.0,
+      "onsets_caught": 0,
+      "onsets_total": 11,
+      "onset_recall": 0.0
+     },
+     "alarm_10pct": {
+      "threshold": 0.99488365650177,
+      "f1_h1": 0.0,
+      "alarm_rate_h1": 0.0,
+      "onsets_caught": 0,
+      "onsets_total": 11,
+      "onset_recall": 0.0
+     }
+    },
+    "matched_alarm_diagnostic": {
+     "alarm_1pct": {
+      "threshold": 0.9816843867301941,
+      "f1_h1": 0.10752688172043011,
+      "alarm_rate_h1": 0.010357815442561206,
+      "onsets_caught": 0,
+      "onsets_total": 11,
+      "onset_recall": 0.0
+     },
+     "alarm_5pct": {
+      "threshold": 0.6279265284538269,
+      "f1_h1": 0.12637362637362637,
+      "alarm_rate_h1": 0.05037664783427495,
+      "onsets_caught": 7,
+      "onsets_total": 11,
+      "onset_recall": 0.6363636363636364
+     },
+     "alarm_10pct": {
+      "threshold": 0.38176679611206055,
+      "f1_h1": 0.09787234042553192,
+      "alarm_rate_h1": 0.10028248587570622,
+      "onsets_caught": 7,
+      "onsets_total": 11,
+      "onset_recall": 0.6363636363636364
+     }
+    },
+    "roc_ci": {
+     "window_bootstrap_95ci": [
+      0.5129007312696228,
+      0.5786617630305247
+     ],
+     "n_boot": 10000,
+     "day_bootstrap_95ci": [
+      0.3604213380612192,
+      0.8656331974337095
+     ],
+     "days": [
+      "Tuesday-20-02-2018",
+      "Wednesday-21-02-2018"
+     ]
+    }
+   }
+  },
+  "mean_f1_h1": {
+   "alarm_1pct": 0.008658008658008658,
+   "alarm_5pct": 0.2226107226107226,
+   "alarm_10pct": 0.22492753623188408
+  },
+  "verdict": "FAIL_CALIBRATION_ONLY",
+  "pass_criteria": {
+   "mean_f1_alarm5_gt_0.5": false,
+   "ddos_f1_alarm5_gt_0.5": false,
+   "ddos_roc_ci_excludes_0.5": true
+  }
+ },
+ "test_operating_curve": {
+  "model": "world_model_v6_final_base_spent_test",
+  "roc_h1": 0.876447780307342,
+  "onset_auc": 0.5205638982531413,
+  "onsets_total": 5,
+  "operating_curve": {
+   "alarm_1pct": {
+    "threshold": 0.9996321201324463,
+    "f1_h1": 0.015748031496062992,
+    "alarm_rate_h1": 0.0030599755201958386,
+    "onsets_caught": 0,
+    "onsets_total": 5,
+    "onset_recall": 0.0,
+    "day_bootstrap_95ci_f1": [
+     0.0,
+     0.058394160583941604
+    ]
+   },
+   "alarm_5pct": {
+    "threshold": 0.9985969066619873,
+    "f1_h1": 0.13165680473372782,
+    "alarm_rate_h1": 0.028151774785801713,
+    "onsets_caught": 0,
+    "onsets_total": 5,
+    "onset_recall": 0.0,
+    "day_bootstrap_95ci_f1": [
+     0.0,
+     0.36085626911314983
+    ]
+   },
+   "alarm_10pct": {
+    "threshold": 0.9965760707855225,
+    "f1_h1": 0.24027777777777778,
+    "alarm_rate_h1": 0.05507955936352509,
+    "onsets_caught": 0,
+    "onsets_total": 5,
+    "onset_recall": 0.0,
+    "day_bootstrap_95ci_f1": [
+     0.0,
+     0.5729442970822282
+    ]
+   }
+  }
+ },
+ "runtime_seconds": 127.61561489105225
+}

@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import random
 import sys
 import time
 from pathlib import Path
@@ -52,6 +54,23 @@ LOFO_SEEDS = (42, 1, 7)
 CACHE = ROOT / "data/lofo_v6_cache"
 CACHE.mkdir(parents=True, exist_ok=True)
 
+
+
+def seed_everything(seed: int) -> torch.Generator:
+    """ADR-0058 determinism: seed all RNGs, deterministic CPU ops.
+
+    Returns a seeded generator for DataLoader shuffling so batch
+    order does not depend on global RNG state / worker scheduling.
+    """
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.use_deterministic_algorithms(True)
+    torch.set_num_threads(1)
+    g = torch.Generator()
+    g.manual_seed(seed)
+    return g
 
 # ------------------------------------------------------------------ data
 def windows(arrays: dict, days: list[str]) -> dict:
@@ -140,7 +159,7 @@ def predict_scores(model, x: torch.Tensor, kind: str) -> np.ndarray:
 
 
 def train_classifier(kind, xtr, ytr, rtr, seed, epochs=20):
-    torch.manual_seed(seed); np.random.seed(seed)
+    gen = seed_everything(seed)
     if kind == "sentinelnet":
         model = SentinelNet()
     else:
@@ -151,7 +170,7 @@ def train_classifier(kind, xtr, ytr, rtr, seed, epochs=20):
         dtype=torch.float32)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
     dl = DataLoader(TensorDataset(xtr, torch.tensor(ytr), torch.tensor(rtr)),
-                    batch_size=256, shuffle=True)
+                    batch_size=256, shuffle=True, generator=gen)
     for _ in range(epochs):
         model.train()
         for x, y, r in dl:
@@ -166,14 +185,14 @@ def train_classifier(kind, xtr, ytr, rtr, seed, epochs=20):
 
 
 def train_wm_v2(xtr, y20, r20, seed, epochs=60):
-    torch.manual_seed(seed); np.random.seed(seed)
+    gen = seed_everything(seed)
     model = WorldModelV2()
     pw = torch.tensor(pos_weight_of(y20), dtype=torch.float32)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(
         opt, T_max=epochs, eta_min=1e-4)
     dl = DataLoader(TensorDataset(xtr, torch.tensor(y20), torch.tensor(r20)),
-                    batch_size=256, shuffle=True)
+                    batch_size=256, shuffle=True, generator=gen)
     for _ in range(epochs):
         model.train()
         for x, y, r in dl:
@@ -188,7 +207,7 @@ def train_wm_v2(xtr, y20, r20, seed, epochs=60):
 
 def train_v6(xtr, y20, r20, seed, taus, epochs=40,
              eread_hidden=64, eread_dropout=0.2):
-    torch.manual_seed(seed); np.random.seed(seed)
+    gen = seed_everything(seed)
     model = WorldModelV6(eread_hidden=eread_hidden,
                          eread_dropout=eread_dropout)
     pw = torch.tensor(pos_weight_of(y20), dtype=torch.float32)
@@ -201,7 +220,7 @@ def train_v6(xtr, y20, r20, seed, taus, epochs=40,
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(
         opt, T_max=epochs, eta_min=1e-4)
     dl = DataLoader(TensorDataset(xtr, torch.tensor(y20), torch.tensor(r20)),
-                    batch_size=256, shuffle=True)
+                    batch_size=256, shuffle=True, generator=gen)
     grad_log = []
     for epoch in range(epochs):
         model.train()
