@@ -321,6 +321,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                                   ("operating_point_fix", "operating_point_fix.json"),
                                   ("lofo_detached_v6", "lofo_detached_v6.json"),
                                   ("lofo_operating_curve", "lofo_operating_curve.json"),
+                                  ("threshold_crossfit", "threshold_crossfit.json"),
                                   ("protocol_audit", "protocol_audit.json"),
                                   ("live_parity", "live_parity.json")):
                     extra = BASE_DIR / "reports" / name
