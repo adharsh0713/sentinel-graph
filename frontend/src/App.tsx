@@ -717,7 +717,7 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       onsets_caught_per_seed: number[]; onsets_total: number;
     }>;
   } | undefined;
-  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain', 'packet_feature_retrain', 'world_model_w2', 'world_model_v2', 'world_model_v3'] as const)
+  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain', 'packet_feature_retrain', 'world_model_w2', 'world_model_v2', 'world_model_v3', 'world_model_v4'] as const)
     .map((k) => [k, extras?.[k]] as const).filter(([, v]) => v) as
     [string, { decision_rows?: { model: string; f1: number; roc: number;
       val_roc: number; quiet: number; onsets: string; ece: number;
@@ -738,6 +738,13 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
     dynamics_state_mae_test: Record<string, { transition_world_model_mae: number;
       transition_persistence_mae: number; transition_damped_persistence_mae: number;
       transition_beats_persistence: boolean } | boolean>;
+  } | undefined;
+  const worldModelV4 = extras?.world_model_v4 as {
+    dynamics_state_mae_test: Record<string, { transition_world_model_mae: number;
+      transition_persistence_mae: number; transition_damped_persistence_mae: number;
+      transition_beats_persistence: boolean;
+      transition_beats_damped_persistence: boolean;
+      world_model_mae: number; persistence_mae: number } | boolean>;
   } | undefined;
   const gnn = extras?.gnn_challenger as {
     coverage: string;
@@ -1017,6 +1024,38 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
           </div>
         </section>
       )}
+      {worldModelV4 && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">World model v4 rollout — research / challenger, not promoted</h3>
+          <p className="text-earth-muted mb-3">
+            RSSM v4 (ADR-0046/0047): two-stage dynamics-first training, checkpoint selected on
+            validation transition MAE, live KL, anchor-conditioned decoder. Ensemble F1 0.566,
+            onsets 1/5, 69 alert episodes — forecasting regressed. The predeclared dynamics
+            criterion <b>passed</b> on transition steps: rollout MAE beats both persistence and
+            damped persistence (mean reversion) at steps 1/2/4/10. Overall MAE still fails on
+            quiet steps. Sustained-risk signal, not early warning. Champion unchanged.
+          </p>
+          <table>
+            <thead><tr><th>Rollout step</th><th>Transition MAE (world model)</th>
+              <th>Persistence</th><th>Damped persistence</th><th>Beats both</th>
+              <th>Overall MAE vs persistence</th></tr></thead>
+            <tbody>
+              {Object.entries(worldModelV4.dynamics_state_mae_test)
+                .filter(([step]) => step.startsWith('step_'))
+                .map(([step, v]) => typeof v === 'object' && (
+                <tr key={step}><td className="font-bold">{step.replace('_', ' ')}</td>
+                  <td className="num">{num(v.transition_world_model_mae)}</td>
+                  <td className="num">{num(v.transition_persistence_mae)}</td>
+                  <td className="num">{num(v.transition_damped_persistence_mae)}</td>
+                  <td className="num" style={{ color: v.transition_beats_persistence && v.transition_beats_damped_persistence ? 'var(--healthy)' : 'var(--critical)' }}>
+                    {v.transition_beats_persistence && v.transition_beats_damped_persistence ? 'yes' : 'no'}</td>
+                  <td className="num">{num(v.world_model_mae)} vs {num(v.persistence_mae)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
       {worldModelV2 && (
         <section className="panel p-4">
           <h3 className="font-extrabold mb-1">World model v2 rollout — research / challenger, not promoted</h3>
