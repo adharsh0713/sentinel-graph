@@ -717,7 +717,7 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       onsets_caught_per_seed: number[]; onsets_total: number;
     }>;
   } | undefined;
-  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain', 'packet_feature_retrain', 'world_model_w2'] as const)
+  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain', 'packet_feature_retrain', 'world_model_w2', 'world_model_v2'] as const)
     .map((k) => [k, extras?.[k]] as const).filter(([, v]) => v) as
     [string, { decision_rows?: { model: string; f1: number; roc: number;
       val_roc: number; quiet: number; onsets: string; ece: number;
@@ -729,6 +729,10 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       risk_timeline_10_steps: number[];
       horizons: Record<string, { risk: number;
         top_features: { feature: string; attribution: number }[] }> };
+  } | undefined;
+  const worldModelV2 = extras?.world_model_v2 as {
+    dynamics_state_mae_test: Record<string, { world_model_mae: number;
+      persistence_mae: number; beats_persistence: boolean } | boolean>;
   } | undefined;
   const gnn = extras?.gnn_challenger as {
     coverage: string;
@@ -1006,6 +1010,33 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
               </div>
             ))}
           </div>
+        </section>
+      )}
+      {worldModelV2 && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">World model v2 rollout — research / challenger, not promoted</h3>
+          <p className="text-earth-muted mb-3">
+            RSSM v2 (ADR-0041/0043): residual delta decoder, rollout state loss, packet block.
+            Ensemble F1 0.732 beats the champion (0.707) and both W1 packet arms, but the
+            predeclared dynamics criterion <b>failed</b>: rollout state MAE is worse than
+            persistence at every step, and 61 alert episodes exceed the 42-episode bar.
+            Onsets 1/5 — sustained-risk signal, not early warning. Champion unchanged.
+          </p>
+          <table>
+            <thead><tr><th>Rollout step</th><th>World-model state MAE</th>
+              <th>Persistence MAE</th><th>Beats persistence</th></tr></thead>
+            <tbody>
+              {Object.entries(worldModelV2.dynamics_state_mae_test)
+                .filter(([step]) => step.startsWith('step_'))
+                .map(([step, v]) => typeof v === 'object' && (
+                <tr key={step}><td className="font-bold">{step.replace('_', ' ')}</td>
+                  <td className="num">{num(v.world_model_mae)}</td>
+                  <td className="num">{num(v.persistence_mae)}</td>
+                  <td className="num" style={{ color: v.beats_persistence ? 'var(--healthy)' : 'var(--critical)' }}>
+                    {v.beats_persistence ? 'yes' : 'no'}</td></tr>
+              ))}
+            </tbody>
+          </table>
         </section>
       )}
       {gnn && (
