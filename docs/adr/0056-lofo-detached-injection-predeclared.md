@@ -135,3 +135,11 @@ src/pipeline/world_model_v6.py, scripts/lofo_detached_v6.py,
 tests incl. stopgrad gradient tests, reports/lofo_detached_v6.json,
 results ADR-0057, Evaluation /metrics wiring, frontend build +
 API smoke, issue comment, commit+push as owner. No promotion.
+
+## Amendment 2026-12-22 (compute, before wm_v2/v6 LOFO results)
+
+WM v2 LOFO epochs 60 -> 20. Rationale: historical v2 best
+validation epoch was 1-2 for all 5 seeds, so final-epoch-60 was
+never the historical model; 20 fixed epochs exceeds that by
+10x while keeping LOFO compute feasible (~12 min/run at 60).
+Candidate v6 epochs unchanged at 40 (v4 stage-A best 14-37).
