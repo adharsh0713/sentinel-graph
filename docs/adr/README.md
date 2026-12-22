@@ -85,3 +85,4 @@ What this makes easier, what it makes harder, what we now owe.
 | [0040](0040-world-model-w2-results.md) | Phase W2 world-model results — partial/negative, dynamics criterion failed | Accepted |
 | [0041](0041-world-model-v2-predeclared.md) | World model v2 — revised design predeclared, train when W1 lands | Accepted |
 | [0042](0042-packet-feature-w1-results.md) | Phase W1 packet-feature results — packet block does not help | Accepted |
+| [0043](0043-world-model-v2-results.md) | World model v2 results — dynamics criterion failed again, F1 improved | Accepted |
