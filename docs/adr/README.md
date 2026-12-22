@@ -88,3 +88,4 @@ What this makes easier, what it makes harder, what we now owe.
 | [0043](0043-world-model-v2-results.md) | World model v2 results — dynamics criterion failed again, F1 improved | Accepted |
 | [0058](0058-lofo-operating-curve-protocol-correction-predeclared.md) | Protocol correction + decisive V6-shrunk LOFO operating-curve run predeclared | Accepted |
 | [0059](0059-lofo-operating-curve-results.md) | V6-shrunk LOFO operating-curve results — fail, calibration branch, DANN not triggered | Accepted |
+| [0060](0060-crossfit-threshold-calibration-predeclared.md) | Cross-fit threshold calibration predeclared (gap-to-oracle bar, DANN parked) | Accepted |
