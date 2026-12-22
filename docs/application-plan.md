@@ -6,12 +6,14 @@ research engine; this document defines the sellable application around it.
 ## Positioning
 
 **The attack-forecasting layer that sits beside your IDS/SIEM.**
-Your IDS tells you that you are under attack. SentinelGraph tells you
-1–5 minutes earlier, shows its evidence, and maps what is likely coming
-to MITRE ATT&CK — with an audit trail for every alert.
+Your IDS tells you that you are under attack. SentinelGraph estimates
+sustained attack risk over the next 30-300 seconds, shows its driver
+evidence, and returns a MITRE candidate with abstention — with an audit
+trail for every alert. (Corrected 2026-12-22, ADR-0055: onset early
+warning is not demonstrated; onset counts are consistent with chance.)
 
 Not a SIEM replacement. Not another detection dashboard. The wedge is
-*lead time with evidence*.
+*sustained-risk forecasting with evidence*.
 
 ## USPs (each must be demonstrable in the product, not just claimed)
 

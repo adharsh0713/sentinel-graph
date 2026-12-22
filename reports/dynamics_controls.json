@@ -1,0 +1,749 @@
+{
+  "protocol": "ADR-0054 section 1 predeclared dynamics controls. Identical test windows, compact 23-dim standardised state, steps 1/2/4/10 (30/60/120/300s), transition subset = mean |actual compact change from last observed| > validation tau_s (ADR-0044). Controls fit on train only (damped k and taus validation, existing); nothing fit/chosen on test. No promotion.",
+  "definitions": {
+    "mae": "mean absolute error over windows in subset and 23 compact dims, standardised space",
+    "transition_subset": "mean |actual compact state at step s - last observed compact state| > tau_s",
+    "quiet_subset": "complement of transition subset (delta <= tau_s)",
+    "world_model_v4": "ensemble mean rollout, 5 cached seed checkpoints models/world_model_v4/, deterministic prior-mean rollout",
+    "world_model_v5_shrunk": "anchor + alpha_s * (v4 rollout - anchor), alpha_s validation-chosen from reports/world_model_v5.json",
+    "persistence": "last observed compact state",
+    "damped_persistence": "last + k_s * (train_mean - last), k_s validation-chosen (existing)",
+    "train_mean": "constant zero vector (train mean in standardised space; standardisation is train-only)",
+    "time_of_day_average": "train mean compact state per 30-minute time-of-day bin of the target step, fit on train windows only; empty train bins fall back to train-mean constant",
+    "linear_autoregression_ridge": "ridge from last observed compact state + intercept (unpenalised) to compact state at step s, one model per step, fit on train windows only, alpha=1.0 fixed a priori"
+  },
+  "compact_state_features": [
+    "total_packets_max",
+    "total_bytes_sum",
+    "total_bytes_max",
+    "fwd_ratio_mean",
+    "fwd_ratio_max",
+    "bwd_ratio_mean",
+    "bwd_ratio_max",
+    "packet_rate_mean",
+    "packet_rate_max",
+    "syn_rate_max",
+    "ack_rate_mean",
+    "rst_rate_mean",
+    "flow_duration_max",
+    "host_new_src_rate",
+    "host_log_fan_out_max",
+    "host_log_fan_in_max",
+    "host_max_host_packet_share",
+    "host_rst_ratio_host_max",
+    "host_dst_port_entropy",
+    "host_log_distinct_dst_ports",
+    "host_rare_port_packet_frac",
+    "host_burstiness_cv",
+    "host_log_coverage_packets"
+  ],
+  "compact_idx": [
+    2,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    17,
+    18,
+    20,
+    23,
+    29,
+    33,
+    34,
+    35,
+    37,
+    39,
+    40,
+    41,
+    44,
+    46
+  ],
+  "compact_idx_v3_equals_v4": true,
+  "transition_taus_validation_q75": {
+    "1": 0.3814135193824768,
+    "2": 0.4179817736148834,
+    "3": 0.44793248176574707,
+    "4": 0.43006378412246704,
+    "5": 0.4593038558959961,
+    "6": 0.47708356380462646,
+    "7": 0.4847821593284607,
+    "8": 0.4595252275466919,
+    "9": 0.4674455523490906,
+    "10": 0.48415014147758484
+  },
+  "damped_k_validation": {
+    "1": 0.30000000000000004,
+    "2": 0.4,
+    "4": 0.5,
+    "10": 0.5
+  },
+  "shrinkage_alphas_validation": {
+    "1": 0.9,
+    "2": 0.9,
+    "3": 0.9,
+    "4": 0.9,
+    "5": 0.9,
+    "6": 0.9,
+    "7": 0.9,
+    "8": 0.9,
+    "9": 0.8,
+    "10": 0.9
+  },
+  "tod_bin_minutes": 30,
+  "ridge_alpha": 1.0,
+  "ridge_alpha_selection": "fixed a priori, not validation/test chosen",
+  "split_window_counts": {
+    "train": 4942,
+    "val": 2171,
+    "test": 3268
+  },
+  "per_step": {
+    "step_1": {
+      "n": 3268,
+      "transition_n": 743,
+      "quiet_n": 2525,
+      "tau": 0.3814135193824768,
+      "predictors": {
+        "world_model_v4": {
+          "overall_mae": 0.3258768916130066,
+          "transition_mae": 0.46637216210365295,
+          "quiet_mae": 0.28453510999679565,
+          "quiet_degradation_vs_persistence_pct": 10.3412432643273
+        },
+        "world_model_v5_shrunk": {
+          "overall_mae": 0.3205335571969016,
+          "transition_mae": 0.46934518316234647,
+          "quiet_mae": 0.27674463121974296,
+          "quiet_degradation_vs_persistence_pct": 7.320135908212159
+        },
+        "persistence": {
+          "overall_mae": 0.3229582905769348,
+          "transition_mae": 0.5441591143608093,
+          "quiet_mae": 0.25786831974983215
+        },
+        "damped_persistence": {
+          "overall_mae": 0.3543492257595062,
+          "transition_mae": 0.530623197555542,
+          "quiet_mae": 0.3024792969226837
+        },
+        "train_mean": {
+          "overall_mae": 0.6527888774871826,
+          "transition_mae": 0.7466694116592407,
+          "quiet_mae": 0.6251637935638428
+        },
+        "time_of_day_average": {
+          "overall_mae": 0.6351636843969192,
+          "transition_mae": 0.7096760902009818,
+          "quiet_mae": 0.6132378556791295
+        },
+        "linear_autoregression_ridge": {
+          "overall_mae": 0.33821297385200494,
+          "transition_mae": 0.49599298144112314,
+          "quiet_mae": 0.2917850349851871
+        }
+      }
+    },
+    "step_2": {
+      "n": 3268,
+      "transition_n": 798,
+      "quiet_n": 2470,
+      "tau": 0.4179817736148834,
+      "predictors": {
+        "world_model_v4": {
+          "overall_mae": 0.3633479177951813,
+          "transition_mae": 0.4935409724712372,
+          "quiet_mae": 0.32128554582595825,
+          "quiet_degradation_vs_persistence_pct": 14.181334365925805
+        },
+        "world_model_v5_shrunk": {
+          "overall_mae": 0.3539693500467416,
+          "transition_mae": 0.4935899211048654,
+          "quiet_mae": 0.3088611655510401,
+          "quiet_degradation_vs_persistence_pct": 9.765846844341741
+        },
+        "persistence": {
+          "overall_mae": 0.35660743713378906,
+          "transition_mae": 0.5894486904144287,
+          "quiet_mae": 0.28138184547424316
+        },
+        "damped_persistence": {
+          "overall_mae": 0.4016050398349762,
+          "transition_mae": 0.5687335133552551,
+          "quiet_mae": 0.3476096987724304
+        },
+        "train_mean": {
+          "overall_mae": 0.6529823541641235,
+          "transition_mae": 0.7477187514305115,
+          "quiet_mae": 0.6223751306533813
+        },
+        "time_of_day_average": {
+          "overall_mae": 0.6347264584644814,
+          "transition_mae": 0.7250366742823798,
+          "quiet_mae": 0.6055493118156218
+        },
+        "linear_autoregression_ridge": {
+          "overall_mae": 0.3757639152841887,
+          "transition_mae": 0.5404486631068207,
+          "quiet_mae": 0.3225580736799537
+        }
+      }
+    },
+    "step_4": {
+      "n": 3268,
+      "transition_n": 842,
+      "quiet_n": 2426,
+      "tau": 0.43006378412246704,
+      "predictors": {
+        "world_model_v4": {
+          "overall_mae": 0.4019974172115326,
+          "transition_mae": 0.517485499382019,
+          "quiet_mae": 0.36191460490226746,
+          "quiet_degradation_vs_persistence_pct": 25.95660455325056
+        },
+        "world_model_v5_shrunk": {
+          "overall_mae": 0.3868617130429817,
+          "transition_mae": 0.5135430706442795,
+          "quiet_mae": 0.3428939871154085,
+          "quiet_degradation_vs_persistence_pct": 19.336887082647586
+        },
+        "persistence": {
+          "overall_mae": 0.3711213171482086,
+          "transition_mae": 0.6125356554985046,
+          "quiet_mae": 0.28733277320861816
+        },
+        "damped_persistence": {
+          "overall_mae": 0.44115668535232544,
+          "transition_mae": 0.5999689102172852,
+          "quiet_mae": 0.3860371708869934
+        },
+        "train_mean": {
+          "overall_mae": 0.6540160775184631,
+          "transition_mae": 0.7440184950828552,
+          "quiet_mae": 0.622778594493866
+        },
+        "time_of_day_average": {
+          "overall_mae": 0.633614235682266,
+          "transition_mae": 0.7162474838819818,
+          "quiet_mae": 0.6049344356063548
+        },
+        "linear_autoregression_ridge": {
+          "overall_mae": 0.39930328501198586,
+          "transition_mae": 0.5705939790003729,
+          "quiet_mae": 0.33985284629054235
+        }
+      }
+    },
+    "step_10": {
+      "n": 3268,
+      "transition_n": 768,
+      "quiet_n": 2500,
+      "tau": 0.48415014147758484,
+      "predictors": {
+        "world_model_v4": {
+          "overall_mae": 0.46090829372406006,
+          "transition_mae": 0.5831918716430664,
+          "quiet_mae": 0.423342764377594,
+          "quiet_degradation_vs_persistence_pct": 28.97545103645046
+        },
+        "world_model_v5_shrunk": {
+          "overall_mae": 0.43973596556381245,
+          "transition_mae": 0.5746318014031367,
+          "quiet_mae": 0.398295964793972,
+          "quiet_degradation_vs_persistence_pct": 21.344702278841122
+        },
+        "persistence": {
+          "overall_mae": 0.4127930998802185,
+          "transition_mae": 0.6880467534065247,
+          "quiet_mae": 0.3282351493835449
+        },
+        "damped_persistence": {
+          "overall_mae": 0.46209895610809326,
+          "transition_mae": 0.6606641411781311,
+          "quiet_mae": 0.4010998010635376
+        },
+        "train_mean": {
+          "overall_mae": 0.6576685309410095,
+          "transition_mae": 0.7821542620658875,
+          "quiet_mae": 0.6194265484809875
+        },
+        "time_of_day_average": {
+          "overall_mae": 0.6315213635583494,
+          "transition_mae": 0.7343366029823865,
+          "quiet_mae": 0.5999365220072854
+        },
+        "linear_autoregression_ridge": {
+          "overall_mae": 0.4485577133507935,
+          "transition_mae": 0.6440458990820138,
+          "quiet_mae": 0.3885037426941626
+        }
+      }
+    }
+  },
+  "time_of_day_bin_info": {
+    "step_1": {
+      "train_bin_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        54,
+        276,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        269,
+        238,
+        180,
+        180,
+        180,
+        180,
+        180,
+        173,
+        101,
+        60,
+        60,
+        60,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "empty_train_bins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "test_windows_in_empty_train_bins": 0
+    },
+    "step_2": {
+      "train_bin_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        52,
+        273,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        270,
+        239,
+        180,
+        180,
+        180,
+        180,
+        180,
+        174,
+        102,
+        60,
+        60,
+        60,
+        52,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "empty_train_bins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "test_windows_in_empty_train_bins": 0
+    },
+    "step_4": {
+      "train_bin_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        267,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        272,
+        240,
+        181,
+        180,
+        180,
+        180,
+        180,
+        176,
+        104,
+        60,
+        60,
+        60,
+        54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "empty_train_bins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "test_windows_in_empty_train_bins": 0
+    },
+    "step_10": {
+      "train_bin_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        41,
+        244,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        278,
+        240,
+        187,
+        180,
+        180,
+        180,
+        180,
+        180,
+        112,
+        60,
+        60,
+        60,
+        60,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "empty_train_bins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "test_windows_in_empty_train_bins": 0
+    }
+  },
+  "reproduction_check": {
+    "v4": {
+      "per_step": {
+        "step_1": {
+          "transition_n_report": 743,
+          "transition_n_recomputed": 743,
+          "model_transition_mae_report": 0.46637216210365295,
+          "model_transition_mae_recomputed": 0.46637216210365295,
+          "model_overall_mae_report": 0.325876921415329,
+          "model_overall_mae_recomputed": 0.3258768916130066,
+          "persistence_transition_mae_report": 0.5441591143608093,
+          "persistence_transition_mae_recomputed": 0.5441591143608093,
+          "damped_transition_mae_report": 0.530623238868036,
+          "damped_transition_mae_recomputed": 0.530623197555542,
+          "train_mean_transition_mae_report": 0.7466694479065131,
+          "train_mean_transition_mae_recomputed": 0.7466694116592407
+        },
+        "step_2": {
+          "transition_n_report": 798,
+          "transition_n_recomputed": 798,
+          "model_transition_mae_report": 0.4935409724712372,
+          "model_transition_mae_recomputed": 0.4935409724712372,
+          "model_overall_mae_report": 0.3633478879928589,
+          "model_overall_mae_recomputed": 0.3633479177951813,
+          "persistence_transition_mae_report": 0.5894486904144287,
+          "persistence_transition_mae_recomputed": 0.5894486904144287,
+          "damped_transition_mae_report": 0.5687335110860674,
+          "damped_transition_mae_recomputed": 0.5687335133552551,
+          "train_mean_transition_mae_report": 0.7477187341427728,
+          "train_mean_transition_mae_recomputed": 0.7477187514305115
+        },
+        "step_4": {
+          "transition_n_report": 842,
+          "transition_n_recomputed": 842,
+          "model_transition_mae_report": 0.517485499382019,
+          "model_transition_mae_recomputed": 0.517485499382019,
+          "model_overall_mae_report": 0.4019974172115326,
+          "model_overall_mae_recomputed": 0.4019974172115326,
+          "persistence_transition_mae_report": 0.6125356554985046,
+          "persistence_transition_mae_recomputed": 0.6125356554985046,
+          "damped_transition_mae_report": 0.5999689403692803,
+          "damped_transition_mae_recomputed": 0.5999689102172852,
+          "train_mean_transition_mae_report": 0.7440185288733335,
+          "train_mean_transition_mae_recomputed": 0.7440184950828552
+        },
+        "step_10": {
+          "transition_n_report": 768,
+          "transition_n_recomputed": 768,
+          "model_transition_mae_report": 0.5831918716430664,
+          "model_transition_mae_recomputed": 0.5831918716430664,
+          "model_overall_mae_report": 0.46090829372406006,
+          "model_overall_mae_recomputed": 0.46090829372406006,
+          "persistence_transition_mae_report": 0.6880467534065247,
+          "persistence_transition_mae_recomputed": 0.6880467534065247,
+          "damped_transition_mae_report": 0.6606641513382295,
+          "damped_transition_mae_recomputed": 0.6606641411781311,
+          "train_mean_transition_mae_report": 0.7821541850315002,
+          "train_mean_transition_mae_recomputed": 0.7821542620658875
+        }
+      },
+      "max_abs_mae_diff_vs_report": 7.703438720252365e-08
+    },
+    "v5": {
+      "per_step": {
+        "step_1": {
+          "transition_n_report": 743,
+          "transition_n_recomputed": 743,
+          "model_transition_mae_report": 0.46934518287040966,
+          "model_transition_mae_recomputed": 0.46934518316234647,
+          "model_overall_mae_report": 0.32053355715678405,
+          "model_overall_mae_recomputed": 0.3205335571969016,
+          "persistence_transition_mae_report": 0.5441591143608093,
+          "persistence_transition_mae_recomputed": 0.5441591143608093,
+          "damped_transition_mae_report": 0.530623238868036,
+          "damped_transition_mae_recomputed": 0.530623197555542,
+          "train_mean_transition_mae_report": 0.7466694479065131,
+          "train_mean_transition_mae_recomputed": 0.7466694116592407
+        },
+        "step_2": {
+          "transition_n_report": 798,
+          "transition_n_recomputed": 798,
+          "model_transition_mae_report": 0.49358992097237114,
+          "model_transition_mae_recomputed": 0.4935899211048654,
+          "model_overall_mae_report": 0.3539693498578717,
+          "model_overall_mae_recomputed": 0.3539693500467416,
+          "persistence_transition_mae_report": 0.5894486904144287,
+          "persistence_transition_mae_recomputed": 0.5894486904144287,
+          "damped_transition_mae_report": 0.5687335110860674,
+          "damped_transition_mae_recomputed": 0.5687335133552551,
+          "train_mean_transition_mae_report": 0.7477187341427728,
+          "train_mean_transition_mae_recomputed": 0.7477187514305115
+        },
+        "step_4": {
+          "transition_n_report": 842,
+          "transition_n_recomputed": 842,
+          "model_transition_mae_report": 0.5135430707560164,
+          "model_transition_mae_recomputed": 0.5135430706442795,
+          "model_overall_mae_report": 0.38686171312752815,
+          "model_overall_mae_recomputed": 0.3868617130429817,
+          "persistence_transition_mae_report": 0.6125356554985046,
+          "persistence_transition_mae_recomputed": 0.6125356554985046,
+          "damped_transition_mae_report": 0.5999689403692803,
+          "damped_transition_mae_recomputed": 0.5999689102172852,
+          "train_mean_transition_mae_report": 0.7440185288733335,
+          "train_mean_transition_mae_recomputed": 0.7440184950828552
+        },
+        "step_10": {
+          "transition_n_report": 768,
+          "transition_n_recomputed": 768,
+          "model_transition_mae_report": 0.5746318016093154,
+          "model_transition_mae_recomputed": 0.5746318014031367,
+          "model_overall_mae_report": 0.43973596553576644,
+          "model_overall_mae_recomputed": 0.43973596556381245,
+          "persistence_transition_mae_report": 0.6880467534065247,
+          "persistence_transition_mae_recomputed": 0.6880467534065247,
+          "damped_transition_mae_report": 0.6606641513382295,
+          "damped_transition_mae_recomputed": 0.6606641411781311,
+          "train_mean_transition_mae_report": 0.7821541850315002,
+          "train_mean_transition_mae_recomputed": 0.7821542620658875
+        }
+      },
+      "max_abs_mae_diff_vs_report": 7.703438720252365e-08
+    },
+    "max_abs_tau_diff_vs_v4_report": 0.0,
+    "max_abs_damped_k_diff_vs_v4_report": 0.0
+  },
+  "verdict_adr0054": {
+    "world_model_v4": {
+      "beats_all_controls_steps_1_2_4": true,
+      "losses": []
+    },
+    "world_model_v5_shrunk": {
+      "beats_all_controls_steps_1_2_4": true,
+      "losses": []
+    },
+    "combined_full_claim": true
+  },
+  "code_verification": {
+    "transition_taus": "VERIFIED validation-only in code: scripts/world_model_v3.py transition_taus() lines 89-98 reads only splits['val'] (line 91) and takes the 0.75 quantile per step; v4/v5 scripts import and reuse it (scripts/world_model_v4.py line 30, scripts/world_model_v5.py line 30). Recomputed taus match reports/world_model_v4.json (see reproduction_check).",
+    "damped_k": "VERIFIED validation-only in code: scripts/world_model_v3.py damped_k() lines 101-117 reads only splits['val'] (line 103).",
+    "standardisation": "Train-only: scripts/world_model_v3.py prepare() lines 76-86 computes mean/std from splits['train'] only (lines 81-82).",
+    "compact_state_selection": "NOT independently verifiable from repo code. COMPACT_IDX is a hardcoded constant (src/pipeline/world_model_v3.py lines 23-27; identical tuple in src/pipeline/world_model_v4.py lines 25-29), so no split is read at runtime to select it; the comment and ADR-0044 state it was selected pre-training from train/validation statistics by predeclared criteria (step-1 persistence MAE >= 0.10, lag-1 autocorr >= 0.50, attack relevance >= 0.15) and ADR-0044 lists the same 23 feature names. No selection script computing those statistics exists in the repo, so the train/validation-only claim for the selection rests on ADR-0044 and the code comment, not on auditable selection code.",
+    "shrinkage_alphas": "Validation-chosen: scripts/world_model_v5.py lines 252-258 computes alphas via shrink_alphas() on validation ensemble predictions only (src/pipeline/world_model_v5.py shrink_alphas() line 87); values taken from reports/world_model_v5.json here."
+  },
+  "runtime_seconds": 21.0
+}

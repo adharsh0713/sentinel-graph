@@ -18,7 +18,7 @@ and prepare instead of reacting window by window.
   audited rollback. One champion in production; challengers must earn
   promotion.
 - **Outputs:** per-horizon risk vs an explicit alert-budget threshold,
-  intensity, drivers and change vs the previous window, model version and
+  intensity, driver magnitudes (unsigned), model version and
   provenance, per-tenant audit log. MITRE mapping is candidate-plus-
   abstention — it says "unassigned" rather than guessing.
 - **Platform:** multi-tenancy with RBAC (viewer/operator/admin), per-tenant

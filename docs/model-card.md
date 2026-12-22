@@ -157,7 +157,8 @@ threshold/calibration setting and likely retraining.
 
 - A forecasting layer **beside** an existing IDS/SIEM: given recent network
   state, estimate sustained attack risk over the next 30–300 s, with
-  drivers, change vs the previous window, provenance, and an audit trail
+  driver magnitudes (unsigned gradient-times-input; no SHAP or signed
+direction), provenance, and an audit trail
   per alert, so operators can prioritise and prepare.
 - Shadow-mode evaluation on a new network while labelled local data is
   collected for threshold/calibration setting.
@@ -182,6 +183,15 @@ threshold/calibration setting and likely retraining.
   says nothing about who is responsible for traffic.
 
 ## Limitations and risks, stated plainly
+
+- Test-set reuse: roughly 69 model/configurations (over 130 including
+  threshold/calibration/operating-point variants) were evaluated on the
+  same test days (28 Feb-2 Mar), with programme direction adjusted from
+  those evaluations. Validation selection and predeclared criteria limit
+  direct test tuning but do not remove winner's-curse optimism: gaps such
+  as GRU+host 0.757 vs champion 0.707 and the fixed-threshold blend 0.794
+  are upper-bound same-test comparisons. Confirming them requires a fresh
+  holdout (ADR-0055).
 
 - Quiet-attack signal is partial (quiet-day h1 F1 0.213) and depends on
   host features built from PCAP **subset** coverage. Full-coverage

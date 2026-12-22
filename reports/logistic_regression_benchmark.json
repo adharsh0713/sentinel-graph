@@ -1,0 +1,259 @@
+{
+  "protocol": "ADR-0054 section 4. Chronological 5/2/3, corrected 30s grid, aggregate+host full coverage (24+24+mask=49 channels, uncovered train days host train-mean imputed + mask as full-coverage arms), 10-state history flattened to 490 features, StandardScaler fitted on train only, one L2 logistic regression per horizon (C=1.0 default, class_weight=balanced, lbfgs, max_iter=1000; mirrors benchmark_batch2 classical recipe). Thresholds: fixed 0.5 and validation FPR<=5%, neither chosen on test. Overall = mean over horizons 30/60/120/300s. No promotion.",
+  "representation": "flattened 10-state history (490 features)",
+  "windows": {
+    "train": 4942,
+    "val": 2171,
+    "test": 3268
+  },
+  "scaler_fit_on": "train windows only",
+  "fixed_threshold_0p5": {
+    "horizons": {
+      "30s": {
+        "threshold": 0.5,
+        "test_f1": 0.6945555213780376,
+        "test_precision": 0.5670517086982727,
+        "test_recall": 0.8960317460317461,
+        "test_fpr": 0.4292828685258964,
+        "test_roc_auc": 0.8751922864099159,
+        "test_pr_auc": 0.8370578236617516,
+        "per_day_f1": {
+          "Wednesday-28-02-2018": 0.6009615384615384,
+          "Thursday-01-03-2018": 0.5583424209378408,
+          "Friday-02-03-2018": 0.829560585885486
+        }
+      },
+      "60s": {
+        "threshold": 0.5,
+        "test_f1": 0.6887135922330098,
+        "test_precision": 0.5574656128883362,
+        "test_recall": 0.9007936507936508,
+        "test_fpr": 0.4487051792828685,
+        "test_roc_auc": 0.8688294441282489,
+        "test_pr_auc": 0.8224170207010261,
+        "per_day_f1": {
+          "Wednesday-28-02-2018": 0.5816917728852838,
+          "Thursday-01-03-2018": 0.5529661016949152,
+          "Friday-02-03-2018": 0.8368032236400269
+        }
+      },
+      "120s": {
+        "threshold": 0.5,
+        "test_f1": 0.6828032648466085,
+        "test_precision": 0.5290012955665588,
+        "test_recall": 0.9626984126984127,
+        "test_fpr": 0.5378486055776892,
+        "test_roc_auc": 0.8765412556124708,
+        "test_pr_auc": 0.8166159836474347,
+        "per_day_f1": {
+          "Wednesday-28-02-2018": 0.5488958990536278,
+          "Thursday-01-03-2018": 0.5521235521235521,
+          "Friday-02-03-2018": 0.8505747126436781
+        }
+      },
+      "300s": {
+        "threshold": 0.5,
+        "test_f1": 0.6336734693877552,
+        "test_precision": 0.4669173061847687,
+        "test_recall": 0.9857142857142858,
+        "test_fpr": 0.7061752988047809,
+        "test_roc_auc": 0.8698353411749826,
+        "test_pr_auc": 0.7684285853145975,
+        "per_day_f1": {
+          "Wednesday-28-02-2018": 0.4646288209606987,
+          "Thursday-01-03-2018": 0.5238508239375542,
+          "Friday-02-03-2018": 0.8310727496917386
+        }
+      }
+    },
+    "mean_test_f1": 0.6749364619613527,
+    "mean_test_roc_auc": 0.8725995818314045,
+    "mean_test_pr_auc": 0.8111298533312025,
+    "per_day_h1_f1": {
+      "Wednesday-28-02-2018": 0.6009615384615384,
+      "Thursday-01-03-2018": 0.5583424209378408,
+      "Friday-02-03-2018": 0.829560585885486
+    },
+    "quiet_day_h1_f1_mean": 0.5796519796996896,
+    "alert_episodes_raw_h1": 211,
+    "false_alert_episodes_raw_h1": 152,
+    "alert_episodes_merged_h1": 74,
+    "false_alert_episodes_merged_h1": 57,
+    "onsets": {
+      "total": 5,
+      "caught_at_or_before": 4
+    }
+  },
+  "old_protocol_val_fpr5": {
+    "horizons": {
+      "30s": {
+        "threshold": 0.9984110117929262,
+        "validation_threshold_fpr": 0.04929577464788732,
+        "validation_roc_auc": 0.5941195099591633,
+        "validation_f1_at_threshold": 0.06511627906976744,
+        "test": {
+          "threshold": 0.9984110117929262,
+          "precision": 0.7863475177304965,
+          "recall": 0.703968253968254,
+          "f1": 0.7428810720268006,
+          "fpr": 0.1200199203187251,
+          "roc_auc": 0.8751922864099159,
+          "pr_auc": 0.8370578236617516
+        },
+        "test_ece_10bin": 0.25138883288503483,
+        "test_brier": 0.259421840402449,
+        "per_day_f1": {
+          "Wednesday-28-02-2018": 0.7553191489361702,
+          "Thursday-01-03-2018": 0.6410684474123539,
+          "Friday-02-03-2018": 0.7869387755102041
+        }
+      },
+      "60s": {
+        "threshold": 0.9953780753039597,
+        "validation_threshold_fpr": 0.04983748645720477,
+        "validation_roc_auc": 0.5997949829152429,
+        "validation_f1_at_threshold": 0.07390300230946882,
+        "test": {
+          "threshold": 0.9953780753039597,
+          "precision": 0.7516393442622951,
+          "recall": 0.7277777777777777,
+          "f1": 0.739516129032258,
+          "fpr": 0.1508964143426295,
+          "roc_auc": 0.8688294441282489,
+          "pr_auc": 0.8224170207010261
+        },
+        "test_ece_10bin": 0.2677613805135216,
+        "test_brier": 0.26752690591916456,
+        "per_day_f1": {
+          "Wednesday-28-02-2018": 0.7348993288590604,
+          "Thursday-01-03-2018": 0.6363636363636364,
+          "Friday-02-03-2018": 0.7945425361155698
+        }
+      },
+      "120s": {
+        "threshold": 0.996589160245046,
+        "validation_threshold_fpr": 0.04496208017334778,
+        "validation_roc_auc": 0.6047170597549796,
+        "validation_f1_at_threshold": 0.06175771971496437,
+        "test": {
+          "threshold": 0.996589160245046,
+          "precision": 0.7267175572519083,
+          "recall": 0.7555555555555555,
+          "f1": 0.7408560311284047,
+          "fpr": 0.17828685258964144,
+          "roc_auc": 0.8765412556124708,
+          "pr_auc": 0.8166159836474347
+        },
+        "test_ece_10bin": 0.31708970584091667,
+        "test_brier": 0.3066298798196456,
+        "per_day_f1": {
+          "Wednesday-28-02-2018": 0.7033333333333334,
+          "Thursday-01-03-2018": 0.6303387334315169,
+          "Friday-02-03-2018": 0.8164213787761425
+        }
+      },
+      "300s": {
+        "threshold": 0.9986280456707478,
+        "validation_threshold_fpr": 0.031960996749729145,
+        "validation_roc_auc": 0.5988915742978581,
+        "validation_f1_at_threshold": 0.07035175879396985,
+        "test": {
+          "threshold": 0.9986280456707478,
+          "precision": 0.7456140350877193,
+          "recall": 0.7420634920634921,
+          "f1": 0.7438345266507558,
+          "fpr": 0.15886454183266932,
+          "roc_auc": 0.8698353411749826,
+          "pr_auc": 0.7684285853145975
+        },
+        "test_ece_10bin": 0.41133484462805825,
+        "test_brier": 0.38921798718716105,
+        "per_day_f1": {
+          "Wednesday-28-02-2018": 0.6923076923076923,
+          "Thursday-01-03-2018": 0.5930599369085173,
+          "Friday-02-03-2018": 0.8424336973478939
+        }
+      }
+    },
+    "mean_test_f1": 0.7417719397095548,
+    "mean_test_fpr": 0.15201693227091634,
+    "mean_test_roc_auc": 0.8725995818314045,
+    "mean_test_pr_auc": 0.8111298533312025,
+    "mean_val_roc_auc": 0.599380781731811,
+    "mean_val_f1": 0.0677821899720426,
+    "mean_test_ece": 0.3118936909668828,
+    "per_day_h1_f1": {
+      "Wednesday-28-02-2018": 0.7553191489361702,
+      "Thursday-01-03-2018": 0.6410684474123539,
+      "Friday-02-03-2018": 0.7869387755102041
+    },
+    "quiet_day_h1_f1_mean": 0.6981937981742621,
+    "onsets": {
+      "total": 5,
+      "caught_at_or_before": 1
+    },
+    "onset_risk_trajectory": {
+      "-60s": 0.8932391373714321,
+      "-30s": 0.6594052050016244,
+      "+0s": 0.718241749550813,
+      "+30s": 0.7453579609106743,
+      "+60s": 0.7983035039410898,
+      "+120s": 0.8268127883323089
+    },
+    "alert_episodes_test_h1": 177,
+    "false_alert_episodes_h1": 90,
+    "test_windows": 3268,
+    "test_prevalence_h1": 0.3855569064617157
+  },
+  "per_day_h1": {
+    "Wednesday-28-02-2018": {
+      "windows": 1119,
+      "prevalence_h1": 0.23771224915981293,
+      "roc_auc_h1": 0.9288909554072755,
+      "pr_auc_h1": 0.8508283507124157,
+      "f1_h1_fixed_0p5": 0.6009615384615384,
+      "f1_h1_val_fpr5": 0.7553191489361702
+    },
+    "Thursday-01-03-2018": {
+      "windows": 1120,
+      "prevalence_h1": 0.2767857015132904,
+      "roc_auc_h1": 0.8302787733970529,
+      "pr_auc_h1": 0.7423636645908713,
+      "f1_h1_fixed_0p5": 0.5583424209378408,
+      "f1_h1_val_fpr5": 0.6410684474123539
+    },
+    "Friday-02-03-2018": {
+      "windows": 1029,
+      "prevalence_h1": 0.6647230386734009,
+      "roc_auc_h1": 0.8498389694041867,
+      "pr_auc_h1": 0.9253817285445127,
+      "f1_h1_fixed_0p5": 0.829560585885486,
+      "f1_h1_val_fpr5": 0.7869387755102041
+    }
+  },
+  "decision_rows": [
+    {
+      "model": "Logistic regression agg+host full, fixed-thr 0.5 (ADR-0054)",
+      "f1": 0.6749364619613527,
+      "roc": 0.8725995818314045,
+      "pr": 0.8111298533312025,
+      "val_roc": 0.599380781731811,
+      "quiet": 0.5796519796996896,
+      "onsets": "4/5",
+      "ece": 0.3118936909668828,
+      "episodes": 74
+    },
+    {
+      "model": "Logistic regression agg+host full, val FPR<=5% (ADR-0054)",
+      "f1": 0.7417719397095548,
+      "roc": 0.8725995818314045,
+      "pr": 0.8111298533312025,
+      "val_roc": 0.599380781731811,
+      "quiet": 0.6981937981742621,
+      "onsets": "1/5",
+      "ece": 0.3118936909668828,
+      "episodes": 177
+    }
+  ],
+  "runtime_seconds": 30.8
+}

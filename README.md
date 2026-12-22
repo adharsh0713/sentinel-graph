@@ -58,14 +58,22 @@ quiet 0.623, 1/5, 42 episodes; temporal GNN F1 0.134, 0/5 — full
 coverage did not rescue the GNN. Champion unchanged pending an
 owner promotion decision through the registry gate.
 
+Test-set reuse disclosure (ADR-0055): roughly 69 model/configurations
+(over 130 including threshold/calibration variants) were evaluated on
+the same test days, so winner scores here (0.757 vs 0.707, blend 0.794)
+are upper-bound same-test comparisons, not confirmed improvements of
+that size; confirming them needs a fresh holdout.
+
 ## Product direction
 
 One console, no demo modes (ADR-0010). Live, recorded, and labelled test
 data enter one pipeline; research benchmarks every candidate model
 (LSTM, GRU/RNN, host-graph GNN, latent world model) and production runs
-one champion, with challengers in shadow (ADR-0011). Every forecast is
-explainable: drivers, change vs previous window, per-regime calibration reporting,
-provenance, audit log. MITRE ATT&CK mapping returns via an attack-family
+one champion, with challengers in shadow (ADR-0011). Every forecast carries per-horizon top-5 driver magnitudes
+(gradient-times-input, unsigned; no SHAP, no signed direction, no
+change-vs-previous-window field), provenance and an audit log;
+calibration is reported per regime in the Evaluation view, not per
+forecast (ADR-0055). MITRE ATT&CK mapping returns via an attack-family
 classifier with confidence and evidence — never hardcoded labels.
 
 Docs: [docs/README.md](docs/README.md) (quickstart, operator/analyst/admin guides, API reference + OpenAPI, model card) ·
@@ -149,7 +157,9 @@ go-live needs an owner-chosen target/domain/tenants.
   only. MITRE output is candidate + abstention (ADR-0014): family
   classifier precision/recall 0 on unseen test families, so no
   technique is assigned.
-- Onset (true early-warning) evidence is thin: 5 onsets in the test split, 0 caught at threshold.
+- No early-warning evidence: onset counts (0/5 champion, up to 2/5
+  challengers) are consistent with chance at matched alert budgets
+  (ADR-0055 onset chance test).
 - Validation-regime threshold transfer is the current weakest link (ADR-0019).
 - Empty 30s bins are treated as zero-traffic states — an explicit
   assumption; the CSVs do not prove capture was alive in those bins.
