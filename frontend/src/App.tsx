@@ -717,7 +717,7 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       onsets_caught_per_seed: number[]; onsets_total: number;
     }>;
   } | undefined;
-  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain', 'packet_feature_retrain', 'world_model_w2', 'world_model_v2'] as const)
+  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain', 'packet_feature_retrain', 'world_model_w2', 'world_model_v2', 'world_model_v3'] as const)
     .map((k) => [k, extras?.[k]] as const).filter(([, v]) => v) as
     [string, { decision_rows?: { model: string; f1: number; roc: number;
       val_roc: number; quiet: number; onsets: string; ece: number;
@@ -733,6 +733,11 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
   const worldModelV2 = extras?.world_model_v2 as {
     dynamics_state_mae_test: Record<string, { world_model_mae: number;
       persistence_mae: number; beats_persistence: boolean } | boolean>;
+  } | undefined;
+  const worldModelV3 = extras?.world_model_v3 as {
+    dynamics_state_mae_test: Record<string, { transition_world_model_mae: number;
+      transition_persistence_mae: number; transition_damped_persistence_mae: number;
+      transition_beats_persistence: boolean } | boolean>;
   } | undefined;
   const gnn = extras?.gnn_challenger as {
     coverage: string;
@@ -1034,6 +1039,35 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
                   <td className="num">{num(v.persistence_mae)}</td>
                   <td className="num" style={{ color: v.beats_persistence ? 'var(--healthy)' : 'var(--critical)' }}>
                     {v.beats_persistence ? 'yes' : 'no'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      {worldModelV3 && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">World model v3 rollout — research / challenger, not promoted</h3>
+          <p className="text-earth-muted mb-3">
+            RSSM v3 (ADR-0044/0045): compact 23-dim moving state, transition-weighted
+            rollout loss, packet block excluded. Ensemble F1 0.685, onsets 1/5, 80 alert
+            episodes. The predeclared dynamics criterion <b>failed</b> on transition steps
+            too: rollout MAE is worse than persistence at every step, and a one-parameter
+            damped-persistence (mean-reversion) baseline beats both. Sustained-risk signal,
+            not early warning. Champion unchanged.
+          </p>
+          <table>
+            <thead><tr><th>Rollout step</th><th>Transition MAE (world model)</th>
+              <th>Persistence</th><th>Damped persistence</th><th>Beats persistence</th></tr></thead>
+            <tbody>
+              {Object.entries(worldModelV3.dynamics_state_mae_test)
+                .filter(([step]) => step.startsWith('step_'))
+                .map(([step, v]) => typeof v === 'object' && (
+                <tr key={step}><td className="font-bold">{step.replace('_', ' ')}</td>
+                  <td className="num">{num(v.transition_world_model_mae)}</td>
+                  <td className="num">{num(v.transition_persistence_mae)}</td>
+                  <td className="num">{num(v.transition_damped_persistence_mae)}</td>
+                  <td className="num" style={{ color: v.transition_beats_persistence ? 'var(--healthy)' : 'var(--critical)' }}>
+                    {v.transition_beats_persistence ? 'yes' : 'no'}</td></tr>
               ))}
             </tbody>
           </table>

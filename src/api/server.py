@@ -314,6 +314,7 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                                   ("packet_feature_retrain", "packet_feature_retrain.json"),
                                   ("world_model_w2", "world_model_w2.json"),
                                   ("world_model_v2", "world_model_v2.json"),
+                                  ("world_model_v3", "world_model_v3.json"),
                                   ("live_parity", "live_parity.json")):
                     extra = BASE_DIR / "reports" / name
                     if extra.exists():
