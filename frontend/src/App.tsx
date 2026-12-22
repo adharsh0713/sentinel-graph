@@ -717,7 +717,7 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       onsets_caught_per_seed: number[]; onsets_total: number;
     }>;
   } | undefined;
-  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain', 'packet_feature_retrain', 'world_model_w2', 'world_model_v2', 'world_model_v3', 'world_model_v4'] as const)
+  const programme = (['gru_programme', 'host_programme', 'own_formulation', 'coverage_feature_retest', 'calibration_regime', 'cross_dataset_r5', 'full_coverage_retrain', 'packet_feature_retrain', 'world_model_w2', 'world_model_v2', 'world_model_v3', 'world_model_v4', 'world_model_v5'] as const)
     .map((k) => [k, extras?.[k]] as const).filter(([, v]) => v) as
     [string, { decision_rows?: { model: string; f1: number; roc: number;
       val_roc: number; quiet: number; onsets: string; ece: number;
@@ -740,6 +740,13 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       transition_beats_persistence: boolean } | boolean>;
   } | undefined;
   const worldModelV4 = extras?.world_model_v4 as {
+    dynamics_state_mae_test: Record<string, { transition_world_model_mae: number;
+      transition_persistence_mae: number; transition_damped_persistence_mae: number;
+      transition_beats_persistence: boolean;
+      transition_beats_damped_persistence: boolean;
+      world_model_mae: number; persistence_mae: number } | boolean>;
+  } | undefined;
+  const worldModelV5 = extras?.world_model_v5 as {
     dynamics_state_mae_test: Record<string, { transition_world_model_mae: number;
       transition_persistence_mae: number; transition_damped_persistence_mae: number;
       transition_beats_persistence: boolean;
@@ -1024,6 +1031,37 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
           </div>
         </section>
       )}
+      {worldModelV5 && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">World model v5 rollout — research / challenger, not promoted</h3>
+          <p className="text-earth-muted mb-3">
+            RSSM v5 (ADR-0048/0049): frozen v4 dynamics + richer readout MLP, validation-PR
+            selection, quiet-step delta shrinkage. Dynamics <b>PASS retained</b> on transition
+            steps vs persistence and damped persistence, overall MAE now beats persistence at
+            steps 1/2. Forecasting recovery <b>failed</b>: ensemble F1 0.482, onsets 0/5,
+            171 alert episodes. Sustained-risk signal, not early warning. Champion unchanged.
+          </p>
+          <table>
+            <thead><tr><th>Rollout step</th><th>Transition MAE (world model)</th>
+              <th>Persistence</th><th>Damped persistence</th><th>Beats both</th>
+              <th>Overall MAE vs persistence</th></tr></thead>
+            <tbody>
+              {Object.entries(worldModelV5.dynamics_state_mae_test)
+                .filter(([step]) => step.startsWith('step_'))
+                .map(([step, v]) => typeof v === 'object' && (
+                <tr key={step}><td className="font-bold">{step.replace('_', ' ')}</td>
+                  <td className="num">{num(v.transition_world_model_mae)}</td>
+                  <td className="num">{num(v.transition_persistence_mae)}</td>
+                  <td className="num">{num(v.transition_damped_persistence_mae)}</td>
+                  <td className="num" style={{ color: v.transition_beats_persistence && v.transition_beats_damped_persistence ? 'var(--healthy)' : 'var(--critical)' }}>
+                    {v.transition_beats_persistence && v.transition_beats_damped_persistence ? 'yes' : 'no'}</td>
+                  <td className="num">{num(v.world_model_mae)} vs {num(v.persistence_mae)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
       {worldModelV4 && (
         <section className="panel p-4">
           <h3 className="font-extrabold mb-1">World model v4 rollout — research / challenger, not promoted</h3>
