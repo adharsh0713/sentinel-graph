@@ -1,0 +1,1195 @@
+{
+  "adr": "ADR-0066",
+  "task": "W2 stage progression forecast, weak episode-phase labels",
+  "label_warning": "Weak labels are episode-phase proxies, not MITRE stage ground truth. Conditional on attack at t+k. Not early warning.",
+  "test_sealed": true,
+  "mode": "edyn",
+  "deviation": null,
+  "stages": [
+    "Reconnaissance",
+    "Initial Access",
+    "Lateral Movement",
+    "Command and Control",
+    "Exfiltration"
+  ],
+  "stage_bounds_elapsed_steps": [
+    2,
+    10,
+    30,
+    100
+  ],
+  "episode_gap_states": 3,
+  "abstain_confidence": 0.4,
+  "per_family": {
+    "brute_force": {
+      "diag": {
+        "train_days": [
+          "Thursday-15-02-2018",
+          "Friday-16-02-2018",
+          "Tuesday-20-02-2018",
+          "Wednesday-21-02-2018",
+          "Thursday-22-02-2018",
+          "Friday-23-02-2018"
+        ],
+        "held_days": [
+          "Wednesday-14-02-2018"
+        ],
+        "mode": "edyn",
+        "edyn_history": [
+          {
+            "epoch": 0,
+            "loss": 1.4062224278847377,
+            "seconds": 16.137235641479492
+          },
+          {
+            "epoch": 1,
+            "loss": 1.223736400405566,
+            "seconds": 16.527464151382446
+          },
+          {
+            "epoch": 2,
+            "loss": 1.1398406599958737,
+            "seconds": 16.00475287437439
+          },
+          {
+            "epoch": 3,
+            "loss": 1.0732055554787319,
+            "seconds": 15.314006567001343
+          },
+          {
+            "epoch": 4,
+            "loss": 1.0406767055392265,
+            "seconds": 15.659743309020996
+          },
+          {
+            "epoch": 5,
+            "loss": 1.0074662193655968,
+            "seconds": 16.00389266014099
+          },
+          {
+            "epoch": 6,
+            "loss": 0.9842587982614835,
+            "seconds": 15.611207962036133
+          },
+          {
+            "epoch": 7,
+            "loss": 0.9614904100696245,
+            "seconds": 14.280274868011475
+          },
+          {
+            "epoch": 8,
+            "loss": 0.9409607922037443,
+            "seconds": 15.196669816970825
+          },
+          {
+            "epoch": 9,
+            "loss": 0.9236325547099113,
+            "seconds": 15.099090337753296
+          },
+          {
+            "epoch": 10,
+            "loss": 0.9067700157562891,
+            "seconds": 17.44736886024475
+          },
+          {
+            "epoch": 11,
+            "loss": 0.8958586355050405,
+            "seconds": 14.884398221969604
+          },
+          {
+            "epoch": 12,
+            "loss": 0.8883120690782865,
+            "seconds": 16.02215838432312
+          },
+          {
+            "epoch": 13,
+            "loss": 0.8798663591345152,
+            "seconds": 15.068578720092773
+          },
+          {
+            "epoch": 14,
+            "loss": 0.8760241915782293,
+            "seconds": 17.776514768600464
+          }
+        ],
+        "head_train_samples": 3195,
+        "head_train_stage_distribution": {
+          "Reconnaissance": 144,
+          "Initial Access": 410,
+          "Lateral Movement": 704,
+          "Command and Control": 1577,
+          "Exfiltration": 360
+        },
+        "base_rate_stage": "Command and Control",
+        "held_records": 1520,
+        "held_mono_windows": 380
+      },
+      "by_k": {
+        "1": {
+          "n": 380,
+          "episodes": 2,
+          "days": 1,
+          "stage_distribution": {
+            "Reconnaissance": 4,
+            "Initial Access": 16,
+            "Lateral Movement": 40,
+            "Command and Control": 140,
+            "Exfiltration": 180
+          },
+          "accuracy": {
+            "model": 0.22631578947368422,
+            "persistence": 0.9789473684210527,
+            "plus1": 0.48947368421052634,
+            "base_rate": 0.3684210526315789
+          },
+          "abstention": {
+            "coverage": 0.5421052631578948,
+            "selective_accuracy": 0.41262135922330095
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": null,
+            "Initial Access": 0.3732442538707684,
+            "Lateral Movement": 0.31000777009205943,
+            "Command and Control": 0.41763736804326373,
+            "Exfiltration": 0.8990566592950088
+          },
+          "progression_auc": 0.7746621621621622,
+          "progression_n": 378,
+          "progression_positive_rate": 0.021164021164021163
+        },
+        "2": {
+          "n": 380,
+          "episodes": 2,
+          "days": 1,
+          "stage_distribution": {
+            "Reconnaissance": 4,
+            "Initial Access": 16,
+            "Lateral Movement": 40,
+            "Command and Control": 140,
+            "Exfiltration": 180
+          },
+          "accuracy": {
+            "model": 0.23157894736842105,
+            "persistence": 0.9578947368421052,
+            "plus1": 0.5052631578947369,
+            "base_rate": 0.3684210526315789
+          },
+          "abstention": {
+            "coverage": 0.5473684210526316,
+            "selective_accuracy": 0.4182692307692308
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": null,
+            "Initial Access": 0.3764924692071002,
+            "Lateral Movement": 0.3129336886546191,
+            "Command and Control": 0.44083207845687866,
+            "Exfiltration": 0.873083922117116
+          },
+          "progression_auc": 0.7875,
+          "progression_n": 376,
+          "progression_positive_rate": 0.0425531914893617
+        },
+        "4": {
+          "n": 380,
+          "episodes": 2,
+          "days": 1,
+          "stage_distribution": {
+            "Reconnaissance": 4,
+            "Initial Access": 16,
+            "Lateral Movement": 40,
+            "Command and Control": 140,
+            "Exfiltration": 180
+          },
+          "accuracy": {
+            "model": 0.23684210526315788,
+            "persistence": 0.9157894736842105,
+            "plus1": 0.5368421052631579,
+            "base_rate": 0.3684210526315789
+          },
+          "abstention": {
+            "coverage": 0.49736842105263157,
+            "selective_accuracy": 0.455026455026455
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": null,
+            "Initial Access": 0.3699394464492798,
+            "Lateral Movement": 0.3119607207978644,
+            "Command and Control": 0.4342627575000127,
+            "Exfiltration": 0.8288885907753886
+          },
+          "progression_auc": 0.8007682724252492,
+          "progression_n": 372,
+          "progression_positive_rate": 0.07526881720430108
+        },
+        "10": {
+          "n": 380,
+          "episodes": 2,
+          "days": 1,
+          "stage_distribution": {
+            "Reconnaissance": 4,
+            "Initial Access": 16,
+            "Lateral Movement": 40,
+            "Command and Control": 140,
+            "Exfiltration": 180
+          },
+          "accuracy": {
+            "model": 0.2657894736842105,
+            "persistence": 0.8,
+            "plus1": 0.6105263157894737,
+            "base_rate": 0.3684210526315789
+          },
+          "abstention": {
+            "coverage": 0.4868421052631579,
+            "selective_accuracy": 0.4540540540540541
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": null,
+            "Initial Access": null,
+            "Lateral Movement": 0.28962312893752745,
+            "Command and Control": 0.3807112628763372,
+            "Exfiltration": 0.7043814253021072
+          },
+          "progression_auc": 0.8479444444444444,
+          "progression_n": 360,
+          "progression_positive_rate": 0.16666666666666666
+        }
+      },
+      "k_ge2_model_minus_persistence_episode_bootstrap": {
+        "diff": -0.6464912280701754,
+        "ci95": [
+          -0.858843537414966,
+          -0.42028985507246375
+        ],
+        "n_clusters": 2,
+        "n": 1140,
+        "degenerate": false
+      },
+      "k_ge2_per_day_diff": {
+        "Wednesday-14-02-2018": -0.6464912280701754
+      },
+      "passes_decision_family_test": false,
+      "monotonicity": {
+        "windows": 380,
+        "windows_with_violation": 16,
+        "window_violation_rate": 0.042105263157894736
+      }
+    },
+    "dos": {
+      "diag": {
+        "train_days": [
+          "Wednesday-14-02-2018",
+          "Tuesday-20-02-2018",
+          "Wednesday-21-02-2018",
+          "Thursday-22-02-2018",
+          "Friday-23-02-2018"
+        ],
+        "held_days": [
+          "Thursday-15-02-2018",
+          "Friday-16-02-2018"
+        ],
+        "mode": "edyn",
+        "edyn_history": [
+          {
+            "epoch": 0,
+            "loss": 1.6209492569877988,
+            "seconds": 14.528288841247559
+          },
+          {
+            "epoch": 1,
+            "loss": 1.4169360739844186,
+            "seconds": 13.746155261993408
+          },
+          {
+            "epoch": 2,
+            "loss": 1.331739312126523,
+            "seconds": 13.839686393737793
+          },
+          {
+            "epoch": 3,
+            "loss": 1.2797576927003407,
+            "seconds": 14.019913911819458
+          },
+          {
+            "epoch": 4,
+            "loss": 1.245011528333028,
+            "seconds": 14.084107875823975
+          },
+          {
+            "epoch": 5,
+            "loss": 1.206966099284944,
+            "seconds": 14.253121137619019
+          },
+          {
+            "epoch": 6,
+            "loss": 1.170561222803025,
+            "seconds": 13.763832330703735
+          },
+          {
+            "epoch": 7,
+            "loss": 1.1381531329382033,
+            "seconds": 13.609126091003418
+          },
+          {
+            "epoch": 8,
+            "loss": 1.1117884999229795,
+            "seconds": 14.213335514068604
+          },
+          {
+            "epoch": 9,
+            "loss": 1.091665165764945,
+            "seconds": 14.877744197845459
+          },
+          {
+            "epoch": 10,
+            "loss": 1.072608504976545,
+            "seconds": 19.787401914596558
+          },
+          {
+            "epoch": 11,
+            "loss": 1.0594008337883722,
+            "seconds": 21.007936000823975
+          },
+          {
+            "epoch": 12,
+            "loss": 1.0473999295915877,
+            "seconds": 20.89722776412964
+          },
+          {
+            "epoch": 13,
+            "loss": 1.040220598379771,
+            "seconds": 22.193722248077393
+          },
+          {
+            "epoch": 14,
+            "loss": 1.0354293982187908,
+            "seconds": 22.50285267829895
+          }
+        ],
+        "head_train_samples": 3861,
+        "head_train_stage_distribution": {
+          "Reconnaissance": 112,
+          "Initial Access": 328,
+          "Lateral Movement": 676,
+          "Command and Control": 1665,
+          "Exfiltration": 1080
+        },
+        "base_rate_stage": "Command and Control",
+        "held_records": 854,
+        "held_mono_windows": 219
+      },
+      "by_k": {
+        "1": {
+          "n": 211,
+          "episodes": 6,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 11,
+            "Initial Access": 35,
+            "Lateral Movement": 47,
+            "Command and Control": 118,
+            "Exfiltration": 0
+          },
+          "accuracy": {
+            "model": 0.3080568720379147,
+            "persistence": 0.95260663507109,
+            "plus1": 0.04739336492890995,
+            "base_rate": 0.5592417061611374
+          },
+          "abstention": {
+            "coverage": 0.5165876777251185,
+            "selective_accuracy": 0.22018348623853212
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.550133876140579,
+            "Initial Access": 0.3684129516283671,
+            "Lateral Movement": 0.2764752306617223,
+            "Command and Control": 0.38687862862240185,
+            "Exfiltration": 0.8169975014957221
+          },
+          "progression_auc": 0.6564102564102564,
+          "progression_n": 205,
+          "progression_positive_rate": 0.04878048780487805
+        },
+        "2": {
+          "n": 211,
+          "episodes": 6,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 11,
+            "Initial Access": 35,
+            "Lateral Movement": 47,
+            "Command and Control": 118,
+            "Exfiltration": 0
+          },
+          "accuracy": {
+            "model": 0.2843601895734597,
+            "persistence": 0.9052132701421801,
+            "plus1": 0.0947867298578199,
+            "base_rate": 0.5592417061611374
+          },
+          "abstention": {
+            "coverage": 0.6350710900473934,
+            "selective_accuracy": 0.2537313432835821
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.5496112107289843,
+            "Initial Access": 0.3700137635072072,
+            "Lateral Movement": 0.27084315568208694,
+            "Command and Control": 0.3969358973430865,
+            "Exfiltration": 0.7899750202894211
+          },
+          "progression_auc": 0.6652777777777777,
+          "progression_n": 200,
+          "progression_positive_rate": 0.1
+        },
+        "4": {
+          "n": 213,
+          "episodes": 7,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 13,
+            "Initial Access": 35,
+            "Lateral Movement": 47,
+            "Command and Control": 118,
+            "Exfiltration": 0
+          },
+          "accuracy": {
+            "model": 0.24882629107981222,
+            "persistence": 0.812206572769953,
+            "plus1": 0.18779342723004694,
+            "base_rate": 0.5539906103286385
+          },
+          "abstention": {
+            "coverage": 0.7370892018779343,
+            "selective_accuracy": 0.1910828025477707
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.5426979660987854,
+            "Initial Access": 0.40528645515441897,
+            "Lateral Movement": 0.28595851957798,
+            "Command and Control": 0.41011587801304733,
+            "Exfiltration": 0.7002124896327269
+          },
+          "progression_auc": 0.7133333333333334,
+          "progression_n": 190,
+          "progression_positive_rate": 0.15789473684210525
+        },
+        "10": {
+          "n": 219,
+          "episodes": 7,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 13,
+            "Initial Access": 41,
+            "Lateral Movement": 47,
+            "Command and Control": 118,
+            "Exfiltration": 0
+          },
+          "accuracy": {
+            "model": 0.0410958904109589,
+            "persistence": 0.5981735159817352,
+            "plus1": 0.3744292237442922,
+            "base_rate": 0.5388127853881278
+          },
+          "abstention": {
+            "coverage": 0.9178082191780822,
+            "selective_accuracy": 0.01990049751243781
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": null,
+            "Initial Access": 0.3534869849681854,
+            "Lateral Movement": 0.25340364687144756,
+            "Command and Control": 0.41563210056887734,
+            "Exfiltration": 0.6527736807992945
+          },
+          "progression_auc": 0.8784709700685178,
+          "progression_n": 165,
+          "progression_positive_rate": 0.28484848484848485
+        }
+      },
+      "k_ge2_model_minus_persistence_episode_bootstrap": {
+        "diff": -0.5800933125972006,
+        "ci95": [
+          -0.6153070248516463,
+          -0.47663139087410666
+        ],
+        "n_clusters": 7,
+        "n": 643,
+        "degenerate": false
+      },
+      "k_ge2_per_day_diff": {
+        "Thursday-15-02-2018": -0.5480225988700564,
+        "Friday-16-02-2018": -0.6193771626297578
+      },
+      "passes_decision_family_test": false,
+      "monotonicity": {
+        "windows": 219,
+        "windows_with_violation": 3,
+        "window_violation_rate": 0.0136986301369863
+      }
+    },
+    "ddos": {
+      "diag": {
+        "train_days": [
+          "Wednesday-14-02-2018",
+          "Thursday-15-02-2018",
+          "Friday-16-02-2018",
+          "Thursday-22-02-2018",
+          "Friday-23-02-2018"
+        ],
+        "held_days": [
+          "Tuesday-20-02-2018",
+          "Wednesday-21-02-2018"
+        ],
+        "mode": "edyn",
+        "edyn_history": [
+          {
+            "epoch": 0,
+            "loss": 1.7518704116344452,
+            "seconds": 20.32769751548767
+          },
+          {
+            "epoch": 1,
+            "loss": 1.4799750804901124,
+            "seconds": 15.175598382949829
+          },
+          {
+            "epoch": 2,
+            "loss": 1.3787901639938354,
+            "seconds": 13.12759280204773
+          },
+          {
+            "epoch": 3,
+            "loss": 1.3096055805683136,
+            "seconds": 14.96092963218689
+          },
+          {
+            "epoch": 4,
+            "loss": 1.2438814759254455,
+            "seconds": 13.852017164230347
+          },
+          {
+            "epoch": 5,
+            "loss": 1.2026455998420715,
+            "seconds": 13.387730836868286
+          },
+          {
+            "epoch": 6,
+            "loss": 1.1736299872398377,
+            "seconds": 13.371641159057617
+          },
+          {
+            "epoch": 7,
+            "loss": 1.1464444756507874,
+            "seconds": 13.03032636642456
+          },
+          {
+            "epoch": 8,
+            "loss": 1.1161430388689042,
+            "seconds": 12.143787145614624
+          },
+          {
+            "epoch": 9,
+            "loss": 1.092225131392479,
+            "seconds": 12.452229261398315
+          },
+          {
+            "epoch": 10,
+            "loss": 1.0744352996349336,
+            "seconds": 12.96449613571167
+          },
+          {
+            "epoch": 11,
+            "loss": 1.0602866649627685,
+            "seconds": 13.010154485702515
+          },
+          {
+            "epoch": 12,
+            "loss": 1.0510213941335678,
+            "seconds": 12.490559339523315
+          },
+          {
+            "epoch": 13,
+            "loss": 1.0418528139591217,
+            "seconds": 12.589668989181519
+          },
+          {
+            "epoch": 14,
+            "loss": 1.0438389211893082,
+            "seconds": 12.750438690185547
+          }
+        ],
+        "head_train_samples": 3674,
+        "head_train_stage_distribution": {
+          "Reconnaissance": 128,
+          "Initial Access": 354,
+          "Lateral Movement": 564,
+          "Command and Control": 1656,
+          "Exfiltration": 972
+        },
+        "base_rate_stage": "Command and Control",
+        "held_records": 1041,
+        "held_mono_windows": 266
+      },
+      "by_k": {
+        "1": {
+          "n": 257,
+          "episodes": 4,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 8,
+            "Initial Access": 30,
+            "Lateral Movement": 75,
+            "Command and Control": 117,
+            "Exfiltration": 27
+          },
+          "accuracy": {
+            "model": 0.17120622568093385,
+            "persistence": 0.9221789883268483,
+            "plus1": 0.15953307392996108,
+            "base_rate": 0.45525291828793774
+          },
+          "abstention": {
+            "coverage": 0.8754863813229572,
+            "selective_accuracy": 0.16444444444444445
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.5756517883140194,
+            "Initial Access": 0.43502190709114075,
+            "Lateral Movement": 0.28630486130714417,
+            "Command and Control": 0.35514390787908007,
+            "Exfiltration": 0.7792213937720737
+          },
+          "progression_auc": 0.6774513040607462,
+          "progression_n": 246,
+          "progression_positive_rate": 0.052845528455284556
+        },
+        "2": {
+          "n": 258,
+          "episodes": 4,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 8,
+            "Initial Access": 30,
+            "Lateral Movement": 75,
+            "Command and Control": 118,
+            "Exfiltration": 27
+          },
+          "accuracy": {
+            "model": 0.16666666666666666,
+            "persistence": 0.8837209302325582,
+            "plus1": 0.1937984496124031,
+            "base_rate": 0.4573643410852713
+          },
+          "abstention": {
+            "coverage": 0.8992248062015504,
+            "selective_accuracy": 0.15086206896551724
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.559476102507907,
+            "Initial Access": 0.4568695245367108,
+            "Lateral Movement": 0.29072895646095276,
+            "Command and Control": 0.3421248543262482,
+            "Exfiltration": 0.8086049438312354
+          },
+          "progression_auc": 0.6466403162055336,
+          "progression_n": 243,
+          "progression_positive_rate": 0.09465020576131687
+        },
+        "4": {
+          "n": 260,
+          "episodes": 4,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 8,
+            "Initial Access": 30,
+            "Lateral Movement": 75,
+            "Command and Control": 120,
+            "Exfiltration": 27
+          },
+          "accuracy": {
+            "model": 0.16923076923076924,
+            "persistence": 0.8192307692307692,
+            "plus1": 0.2692307692307692,
+            "base_rate": 0.46153846153846156
+          },
+          "abstention": {
+            "coverage": 0.8307692307692308,
+            "selective_accuracy": 0.16203703703703703
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.5354602225309315,
+            "Initial Access": 0.4274792834824207,
+            "Lateral Movement": null,
+            "Command and Control": 0.36507658201914567,
+            "Exfiltration": 0.7924951085981154
+          },
+          "progression_auc": 0.6464634146341464,
+          "progression_n": 245,
+          "progression_positive_rate": 0.16326530612244897
+        },
+        "10": {
+          "n": 266,
+          "episodes": 4,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 8,
+            "Initial Access": 30,
+            "Lateral Movement": 75,
+            "Command and Control": 126,
+            "Exfiltration": 27
+          },
+          "accuracy": {
+            "model": 0.45112781954887216,
+            "persistence": 0.5827067669172933,
+            "plus1": 0.43609022556390975,
+            "base_rate": 0.47368421052631576
+          },
+          "abstention": {
+            "coverage": 0.6804511278195489,
+            "selective_accuracy": 0.4143646408839779
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": null,
+            "Initial Access": 0.3881019075711568,
+            "Lateral Movement": 0.28230407894874104,
+            "Command and Control": 0.41987010501743705,
+            "Exfiltration": 0.5731608229400837
+          },
+          "progression_auc": 0.8166845685642679,
+          "progression_n": 223,
+          "progression_positive_rate": 0.34080717488789236
+        }
+      },
+      "k_ge2_model_minus_persistence_episode_bootstrap": {
+        "diff": -0.4961734693877551,
+        "ci95": [
+          -0.5448559670781893,
+          -0.3471502590673575
+        ],
+        "n_clusters": 4,
+        "n": 784,
+        "degenerate": false
+      },
+      "k_ge2_per_day_diff": {
+        "Tuesday-20-02-2018": -0.543046357615894,
+        "Wednesday-21-02-2018": -0.43202416918429
+      },
+      "passes_decision_family_test": false,
+      "monotonicity": {
+        "windows": 266,
+        "windows_with_violation": 39,
+        "window_violation_rate": 0.14661654135338345
+      }
+    },
+    "web": {
+      "diag": {
+        "train_days": [
+          "Wednesday-14-02-2018",
+          "Thursday-15-02-2018",
+          "Friday-16-02-2018",
+          "Tuesday-20-02-2018",
+          "Wednesday-21-02-2018"
+        ],
+        "held_days": [
+          "Thursday-22-02-2018",
+          "Friday-23-02-2018"
+        ],
+        "mode": "edyn",
+        "edyn_history": [
+          {
+            "epoch": 0,
+            "loss": 1.3083831906318664,
+            "seconds": 13.599627256393433
+          },
+          {
+            "epoch": 1,
+            "loss": 1.1565039217472077,
+            "seconds": 12.910322666168213
+          },
+          {
+            "epoch": 2,
+            "loss": 1.071505880355835,
+            "seconds": 14.493212461471558
+          },
+          {
+            "epoch": 3,
+            "loss": 1.0209498345851897,
+            "seconds": 14.65456509590149
+          },
+          {
+            "epoch": 4,
+            "loss": 0.9942319989204407,
+            "seconds": 13.580880165100098
+          },
+          {
+            "epoch": 5,
+            "loss": 0.9543269127607346,
+            "seconds": 12.58669900894165
+          },
+          {
+            "epoch": 6,
+            "loss": 0.94578917324543,
+            "seconds": 12.691935777664185
+          },
+          {
+            "epoch": 7,
+            "loss": 0.9196635693311691,
+            "seconds": 12.899192810058594
+          },
+          {
+            "epoch": 8,
+            "loss": 0.9063838094472885,
+            "seconds": 12.87725830078125
+          },
+          {
+            "epoch": 9,
+            "loss": 0.9095328658819198,
+            "seconds": 12.515305280685425
+          },
+          {
+            "epoch": 10,
+            "loss": 0.8763042896986007,
+            "seconds": 12.454381942749023
+          },
+          {
+            "epoch": 11,
+            "loss": 0.874835866689682,
+            "seconds": 12.375605344772339
+          },
+          {
+            "epoch": 12,
+            "loss": 0.8561225533485413,
+            "seconds": 12.59541630744934
+          },
+          {
+            "epoch": 13,
+            "loss": 0.8643560200929642,
+            "seconds": 12.615909576416016
+          },
+          {
+            "epoch": 14,
+            "loss": 0.8497415333986282,
+            "seconds": 13.409271240234375
+          }
+        ],
+        "head_train_samples": 3415,
+        "head_train_stage_distribution": {
+          "Reconnaissance": 96,
+          "Initial Access": 330,
+          "Lateral Movement": 648,
+          "Command and Control": 1513,
+          "Exfiltration": 828
+        },
+        "base_rate_stage": "Command and Control",
+        "held_records": 1300,
+        "held_mono_windows": 325
+      },
+      "by_k": {
+        "1": {
+          "n": 325,
+          "episodes": 11,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 16,
+            "Initial Access": 36,
+            "Lateral Movement": 54,
+            "Command and Control": 156,
+            "Exfiltration": 63
+          },
+          "accuracy": {
+            "model": 0.06461538461538462,
+            "persistence": 0.42153846153846153,
+            "plus1": 0.13538461538461538,
+            "base_rate": 0.48
+          },
+          "abstention": {
+            "coverage": 0.9692307692307692,
+            "selective_accuracy": 0.06666666666666667
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.6204816482627342,
+            "Initial Access": 0.45165857753238164,
+            "Lateral Movement": null,
+            "Command and Control": null,
+            "Exfiltration": null
+          },
+          "progression_auc": 0.8611111111111112,
+          "progression_n": 132,
+          "progression_positive_rate": 0.045454545454545456
+        },
+        "2": {
+          "n": 325,
+          "episodes": 11,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 16,
+            "Initial Access": 36,
+            "Lateral Movement": 54,
+            "Command and Control": 156,
+            "Exfiltration": 63
+          },
+          "accuracy": {
+            "model": 0.06461538461538462,
+            "persistence": 0.8215384615384616,
+            "plus1": 0.27076923076923076,
+            "base_rate": 0.48
+          },
+          "abstention": {
+            "coverage": 0.9692307692307692,
+            "selective_accuracy": 0.06349206349206349
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.6235928522037687,
+            "Initial Access": 0.45221599582898414,
+            "Lateral Movement": 0.3155926465988159,
+            "Command and Control": null,
+            "Exfiltration": null
+          },
+          "progression_auc": 0.8953277797899312,
+          "progression_n": 273,
+          "progression_positive_rate": 0.08058608058608059
+        },
+        "4": {
+          "n": 325,
+          "episodes": 11,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 16,
+            "Initial Access": 36,
+            "Lateral Movement": 54,
+            "Command and Control": 156,
+            "Exfiltration": 63
+          },
+          "accuracy": {
+            "model": 0.06461538461538462,
+            "persistence": 0.7353846153846154,
+            "plus1": 0.30153846153846153,
+            "base_rate": 0.48
+          },
+          "abstention": {
+            "coverage": 0.796923076923077,
+            "selective_accuracy": 0.04633204633204633
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.6136901500623287,
+            "Initial Access": 0.43267542678256365,
+            "Lateral Movement": 0.2801407136850887,
+            "Command and Control": 0.3515231062968572,
+            "Exfiltration": null
+          },
+          "progression_auc": 0.851877802690583,
+          "progression_n": 255,
+          "progression_positive_rate": 0.12549019607843137
+        },
+        "10": {
+          "n": 325,
+          "episodes": 11,
+          "days": 2,
+          "stage_distribution": {
+            "Reconnaissance": 16,
+            "Initial Access": 36,
+            "Lateral Movement": 54,
+            "Command and Control": 156,
+            "Exfiltration": 63
+          },
+          "accuracy": {
+            "model": 0.31384615384615383,
+            "persistence": 0.5046153846153846,
+            "plus1": 0.3446153846153846,
+            "base_rate": 0.48
+          },
+          "abstention": {
+            "coverage": 0.7476923076923077,
+            "selective_accuracy": 0.29218106995884774
+          },
+          "mean_confidence_by_predicted_stage": {
+            "Reconnaissance": 0.577637030020399,
+            "Initial Access": 0.3908885916074117,
+            "Lateral Movement": 0.2798697739839554,
+            "Command and Control": 0.41174159716157355,
+            "Exfiltration": 0.5929045486450195
+          },
+          "progression_auc": 0.7084967320261438,
+          "progression_n": 201,
+          "progression_positive_rate": 0.2537313432835821
+        }
+      },
+      "k_ge2_model_minus_persistence_episode_bootstrap": {
+        "diff": -0.5394871794871795,
+        "ci95": [
+          -0.5844984303652968,
+          -0.41812865497076024
+        ],
+        "n_clusters": 11,
+        "n": 975,
+        "degenerate": false
+      },
+      "k_ge2_per_day_diff": {
+        "Thursday-22-02-2018": -0.5555555555555555,
+        "Friday-23-02-2018": -0.5289115646258503
+      },
+      "passes_decision_family_test": false,
+      "monotonicity": {
+        "windows": 325,
+        "windows_with_violation": 19,
+        "window_violation_rate": 0.05846153846153846
+      }
+    }
+  },
+  "pooled": {
+    "by_k": {
+      "1": {
+        "n": 1173,
+        "episodes": 23,
+        "days": 7,
+        "stage_distribution": {
+          "Reconnaissance": 39,
+          "Initial Access": 117,
+          "Lateral Movement": 216,
+          "Command and Control": 531,
+          "Exfiltration": 270
+        },
+        "accuracy": {
+          "model": 0.18414322250639387,
+          "persistence": 0.8073316283034954,
+          "plus1": 0.23955669224211423,
+          "base_rate": 0.45268542199488493
+        },
+        "abstention": {
+          "coverage": 0.7289002557544757,
+          "selective_accuracy": 0.1953216374269006
+        },
+        "mean_confidence_by_predicted_stage": {
+          "Reconnaissance": 0.6119018175139566,
+          "Initial Access": 0.4011532377738219,
+          "Lateral Movement": 0.2907969553185546,
+          "Command and Control": 0.3795055178580461,
+          "Exfiltration": 0.8401259737144603
+        },
+        "progression_auc": 0.7154849654849654,
+        "progression_n": 961,
+        "progression_positive_rate": 0.03850156087408949
+      },
+      "2": {
+        "n": 1174,
+        "episodes": 23,
+        "days": 7,
+        "stage_distribution": {
+          "Reconnaissance": 39,
+          "Initial Access": 117,
+          "Lateral Movement": 216,
+          "Command and Control": 532,
+          "Exfiltration": 270
+        },
+        "accuracy": {
+          "model": 0.18057921635434412,
+          "persistence": 0.8943781942078365,
+          "plus1": 0.2981260647359455,
+          "base_rate": 0.45315161839863716
+        },
+        "abstention": {
+          "coverage": 0.7572402044293015,
+          "selective_accuracy": 0.19797525309336333
+        },
+        "mean_confidence_by_predicted_stage": {
+          "Reconnaissance": 0.6133203449797211,
+          "Initial Access": 0.4038332362432738,
+          "Lateral Movement": 0.2960966459063233,
+          "Command and Control": 0.38842128973740797,
+          "Exfiltration": 0.8331204151234975
+        },
+        "progression_auc": 0.7157196761548889,
+        "progression_n": 1092,
+        "progression_positive_rate": 0.07417582417582418
+      },
+      "4": {
+        "n": 1178,
+        "episodes": 24,
+        "days": 7,
+        "stage_distribution": {
+          "Reconnaissance": 41,
+          "Initial Access": 117,
+          "Lateral Movement": 216,
+          "Command and Control": 534,
+          "Exfiltration": 270
+        },
+        "accuracy": {
+          "model": 0.1765704584040747,
+          "persistence": 0.8259762308998302,
+          "plus1": 0.34974533106960953,
+          "base_rate": 0.4533106960950764
+        },
+        "abstention": {
+          "coverage": 0.6969439728353141,
+          "selective_accuracy": 0.19853836784409257
+        },
+        "mean_confidence_by_predicted_stage": {
+          "Reconnaissance": 0.6022384528808058,
+          "Initial Access": 0.3986778283441389,
+          "Lateral Movement": 0.2952699243374493,
+          "Command and Control": 0.3991817744478347,
+          "Exfiltration": 0.7855882345941821
+        },
+        "progression_auc": 0.7223671178606801,
+        "progression_n": 1062,
+        "progression_positive_rate": 0.1224105461393597
+      },
+      "10": {
+        "n": 1190,
+        "episodes": 24,
+        "days": 7,
+        "stage_distribution": {
+          "Reconnaissance": 41,
+          "Initial Access": 123,
+          "Lateral Movement": 216,
+          "Command and Control": 540,
+          "Exfiltration": 270
+        },
+        "accuracy": {
+          "model": 0.27899159663865547,
+          "persistence": 0.6336134453781512,
+          "plus1": 0.45546218487394957,
+          "base_rate": 0.453781512605042
+        },
+        "abstention": {
+          "coverage": 0.680672268907563,
+          "selective_accuracy": 0.28888888888888886
+        },
+        "mean_confidence_by_predicted_stage": {
+          "Reconnaissance": 0.577637030020399,
+          "Initial Access": 0.3858188753542693,
+          "Lateral Movement": 0.2859663560356892,
+          "Command and Control": 0.41396885126682337,
+          "Exfiltration": 0.6375229371297377
+        },
+        "progression_auc": 0.7776283545514314,
+        "progression_n": 949,
+        "progression_positive_rate": 0.2465753424657534
+      }
+    },
+    "k_ge2_model_minus_persistence_day_bootstrap": {
+      "diff": -0.5717108977978543,
+      "ci95": [
+        -0.6155445503353054,
+        -0.5106679163667877
+      ],
+      "n_clusters": 7,
+      "n": 3542,
+      "degenerate": false
+    },
+    "monotonicity": {
+      "windows": 1190,
+      "windows_with_violation": 77,
+      "window_violation_rate": 0.06470588235294118
+    }
+  },
+  "decision": {
+    "rule": "k>=2 beats persistence CI-excluding-zero on >=2 families AND pooled violations <=5%",
+    "families_passing": [],
+    "pooled_window_violation_rate": 0.06470588235294118,
+    "validated": false,
+    "framing": "consistency-only framing retained (ADR-0062/0063)"
+  },
+  "runtime_seconds": 0.4030001163482666
+}
