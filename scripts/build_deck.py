@@ -70,7 +70,7 @@ s = slide("SentinelGraph", "Forecasting network attack risk from traffic state, 
 bullets(s, [
     "Static classifiers label flows in isolation and discard how an attack unfolds over time.",
     "SentinelGraph learns network state evolution and forecasts sustained attack risk, with explanations.",
-    "Honest scope: sustained-risk forecasting. Onset early warning was tested and not demonstrated.",
+    "Honest scope: sustained-risk forecasting. Early warning tested, not demonstrated; precursor test negative.",
     "Offline demo, live ingestion, registry with gated promotion. One surface, no theatre.",
 ])
 
@@ -84,18 +84,24 @@ bullets(s, [
     "Persistence baseline reported everywhere. Copying the last window is the trap to beat.",
 ])
 
-# 3 Models
-s = slide("Models under one locked protocol", "5 seeds, validation alert-budget thresholds, per-day and onset reporting")
+# 3 Stage and cross-dataset bounds (replaces the generic models slide;
+# champion/challenger detail lives on slide 4 and in the architecture doc)
+s = slide("Transfer tests: stage and cross-dataset",
+          "Real bars, labelled metrics. Bounds, not claims (ADR-0067, ADR-0069, ADR-0071)")
+bars(s, [
+    ("Stage accuracy k=2: rollout head", 0.181, CLAY),
+    ("Stage accuracy k=2: persistence", 0.894, MOSS),
+    ("CSE-CIC to external DDoS: ROC", 0.660, OCHRE),
+    ("External to CSE-CIC: ROC", 0.621, OCHRE),
+    ("Zero-shot F1 on external DDoS", 0.000, CLAY),
+    ("F1 after 1 labelled local day", 0.265, MOSS),
+], top=1.95, maxv=1.0)
 bullets(s, [
-    "Champion: SentinelNet dual-stream delta GRU with attention pooling, 5-seed ensemble.",
-    "Challengers: LSTM, GRU, TCN, temporal GNN, classical models, logistic regression baseline.",
-    "World models: RSSM latent dynamics P(z next | z now) with K-step rollout simulation.",
-    "Dynamics beat persistence controls on transition steps. Readout remains ranking-limited.",
-    "No promotion on test ordering. Leave-one-family-out showed that ordering is noise.",
-])
+    "Stage progression is consistency-only. Ranking transfers weakly; the operating point needs local labels.",
+], top=6.35, size=17)
 
 # 4 Results
-s = slide("Results, stated plainly", "Test F1, mean over horizons. Quiet-day and onset detail in the architecture document")
+s = slide("Results, stated plainly", "Test F1, mean over horizons. Final locked run: champion 0.707, ROC 0.832, ECE 0.143")
 bars(s, [
     ("GRU + host, full coverage", 0.757, MOSS),
     ("SentinelNet, full coverage", 0.739, MOSS),
@@ -104,16 +110,16 @@ bars(s, [
     ("Logistic regression, val-FPR rule", 0.012, CLAY),
 ])
 bullets(s, [
-    "Onsets: at best 1 of 5, chance-level by simulation. Early warning not claimed.",
+    "Onsets: champion 0 of 5 in the final run, chance-level by simulation. Early warning not claimed.",
 ], top=5.9, size=17)
 
 # 5 Limits and system
 s = slide("Limits, and what ships", "The negative results are part of the deliverable")
 bullets(s, [
-    "Unseen-family transfer is partial: brute-force ROC 0.88, DoS 0.93, DDoS 0.545 on two days, unresolved.",
-    "Calibration needs local labelled data. Zero-shot transfer to a new network failed at the operating point.",
-    "Explainability: gradient-times-input and rollout-change attribution, labelled, never SHAP.",
-    "MITRE output is candidate plus confidence plus abstention. Stage monotonicity violations 4.16% of windows.",
+    "Precursor test negative and placebo-invalidated: no established signal before onset at 60 s or more.",
+    "Cross-dataset transfer is asymmetric; adaptive calibration failed its pre-registered rule.",
+    "A new network needs labelled local data for threshold and calibration. No generalisation claim beyond the bounds.",
+    "Explainability: gradient-times-input and rollout-change attribution, labelled, never SHAP. MITRE abstains.",
     "Ships: console, offline CLI for PCAP and CSV, registry, shadow scoring, rollback, RBAC, audit, ops metrics.",
 ])
 

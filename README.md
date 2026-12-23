@@ -45,18 +45,36 @@ Data: CSE-CIC-IDS2018, all 10 days, chronological 5/2/3 split
 
 Champion test (mean over 30/60/120/300s horizons, validation FPR≤5%
 thresholds): **F1 0.707**, ROC-AUC 0.832, PR-AUC 0.833, quiet-day h1
-F1 0.213, ECE 0.143, 16 alert episodes. Per-day h1: 28 Feb 0.232,
-1 Mar infiltration 0.195, 2 Mar botnet 0.966. Onsets caught: 0/5 —
-sustained-risk forecasting, not proven early warning. Cross-dataset
-operating point does not transfer (ADR-0029); a new network needs
-local labelled data. Full evidence: ADR-0021–0031, Evaluation view.
+F1 0.213, ECE 0.143, 16 alert episodes (4 false). Per-day h1: 28 Feb
+0.232, 1 Mar infiltration 0.195, 2 Mar botnet 0.966, so the pooled
+headline is carried by the botnet day. Onsets caught: 0/5 at the
+serving threshold and at 1/5/10% validation alarm budgets (h1 F1
+0.691/0.719/0.735, realised pooled alarm 21–25%) — sustained-risk
+forecasting, early warning not demonstrated. These are the numbers
+of the final pre-registered test run (ADR-0074/0075,
+`reports/final_test_run.json`), which scored the serving recipe
+once and reproduced the registry metrics; nothing branched on it.
+Cross-dataset operating point does not transfer (ADR-0029/0069/0071);
+a new network needs local labelled data. Full evidence:
+ADR-0021–0031, ADR-0064–0075, Evaluation view.
+
+Gap-closure bounds (ADR-0064–0073, each pre-registered): precursor
+existence negative and placebo-invalidated, so onset forecasting
+was not run (W0); stage progression forecast negative,
+consistency-only retained (W2: 0.18 accuracy at k=2 vs 0.89
+persistence); external CIC-DDoS2019 ranking transfers weakly
+(ROC 0.660 [0.577, 0.821]) with a dead zero-shot operating point
+(F1 0.000) and bounded-negative DANN (W3); cross-dataset transfer
+asymmetric, one labelled day partly rescues one direction only
+(W4); adaptive calibration FAIL, not transferable without local
+labels (W5). No generalisation claim beyond these bounds.
 
 Full-coverage challengers (ADR-0037, 2026-12-19; all 3,558 PCAP
 entries, locked protocol, not promoted): GRU+host ensemble F1 0.757,
 quiet-day h1 0.674, onsets 1/5, 39 episodes; SentinelNet F1 0.739,
 quiet 0.623, 1/5, 42 episodes; temporal GNN F1 0.134, 0/5 — full
-coverage did not rescue the GNN. Champion unchanged pending an
-owner promotion decision through the registry gate.
+coverage did not rescue the GNN. Champion unchanged, no promotion;
+any future promotion is an owner decision through the registry gate.
 
 Test-set reuse disclosure (ADR-0055): roughly 69 model/configurations
 (over 130 including threshold/calibration variants) were evaluated on
@@ -175,10 +193,17 @@ go-live needs an owner-chosen target/domain/tenants.
   only. MITRE output is candidate + abstention (ADR-0014): family
   classifier precision/recall 0 on unseen test families, so no
   technique is assigned.
-- No early-warning evidence: onset counts (0/5 champion, up to 2/5
-  challengers) are consistent with chance at matched alert budgets
-  (ADR-0055 onset chance test).
-- Validation-regime threshold transfer is the current weakest link (ADR-0019).
+- No early-warning evidence: onset counts (0/5 champion in the final
+  run, up to 2/5 challengers) are consistent with chance at matched
+  alert budgets (ADR-0055), and the precursor existence test was
+  negative and placebo-invalidated (ADR-0065). Sustained-risk only.
+- Stage progression is a consistency diagnostic, not a forecast
+  (ADR-0067); no stage-accuracy claim.
+- Transfer bounds: external ranking weak with dead zero-shot
+  operating point (ADR-0069), cross-dataset asymmetric (ADR-0071),
+  adaptive calibration not transferable without local labels
+  (ADR-0073). Threshold/calibration transfer is the weakest link;
+  a new network needs labelled local data before alerting use.
 - Empty 30s bins are treated as zero-traffic states — an explicit
   assumption; the CSVs do not prove capture was alive in those bins.
 - Live ingestion is built with measured parity (ADR-0032): flow path

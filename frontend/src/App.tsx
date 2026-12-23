@@ -711,6 +711,16 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
       alert_episodes_test_h1: number; onsets: { caught_at_or_before: number; total: number } };
     caveats: string[];
   } | undefined;
+  const finalRun = extras?.final_test_run as {
+    mean_over_horizons_serving_threshold: { f1: number; roc_auc: number;
+      pr_auc: number; ece_10bin: number };
+    per_day_h1_serving_threshold: Record<string, { f1: number; roc_auc: number }>;
+    quiet_day_h1_f1_mean_first_two_test_days: number;
+    onsets: { total: number; caught_at_serving_threshold: number; onset_auc_h1: number };
+    alert_episodes_h1: number; false_alert_episodes_h1: number;
+    horizons: Record<string, { operating_curve: Record<string,
+      { f1: number; alarm_rate: number }> }>;
+  } | undefined;
   const calib = extras?.calibration_leadtime as {
     horizons: Record<string, { test_raw: { ece_10bin: number; brier: number } }>;
     lead_time: { test_onsets: number; onsets_with_alert_at_or_before: number;
@@ -850,6 +860,47 @@ function EvaluationView({ metrics, extras, error, loading, retry }: {
             </tr></tbody>
           </table>
           <p className="text-earth-muted mt-2 text-[12px]">{champion.caveats.join(' · ')}</p>
+        </section>
+      )}
+
+      {finalRun && (
+        <section className="panel p-4">
+          <h3 className="font-extrabold mb-1">Final test run and programme bounds (ADR-0074/0075)</h3>
+          <p className="text-earth-muted mb-3">
+            Serving recipe scored once under pre-registration; nothing branched on the
+            outcome. Mean F1 {num(finalRun.mean_over_horizons_serving_threshold.f1)},
+            ROC {num(finalRun.mean_over_horizons_serving_threshold.roc_auc)},
+            PR {num(finalRun.mean_over_horizons_serving_threshold.pr_auc)},
+            ECE {num(finalRun.mean_over_horizons_serving_threshold.ece_10bin)},
+            quiet-day h1 {num(finalRun.quiet_day_h1_f1_mean_first_two_test_days)},
+            onsets {finalRun.onsets.caught_at_serving_threshold}/{finalRun.onsets.total}
+            (onset AUC {num(finalRun.onsets.onset_auc_h1)}),
+            episodes {finalRun.alert_episodes_h1} ({finalRun.false_alert_episodes_h1} false).
+            Sustained-risk forecasting; early warning not demonstrated (ADR-0055/0065).
+            Stage progression consistency-only (ADR-0067); external ranking weak with
+            dead zero-shot operating point (ADR-0069); cross-dataset asymmetric
+            (ADR-0071); calibration not transferable without local labels (ADR-0073).
+            Champion unchanged, no promotion.
+          </p>
+          <table>
+            <thead><tr><th>Day (h1)</th><th>F1</th><th>ROC</th>
+              <th>Op. curve 1% F1 / alarm</th><th>5%</th><th>10%</th></tr></thead>
+            <tbody>
+              {Object.entries(finalRun.per_day_h1_serving_threshold).map(([day, v]) => (
+                <tr key={day}><td className="font-bold">{day}</td>
+                  <td className="num">{num(v.f1)}</td><td className="num">{num(v.roc_auc)}</td>
+                  {['alarm_1pct', 'alarm_5pct', 'alarm_10pct'].map((r) => {
+                    const row = finalRun.horizons['30s'].operating_curve[r];
+                    return <td key={r} className="num">{num(row.f1)} / {num(row.alarm_rate)}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-earth-muted mt-2 text-[12px]">
+            Operating-curve columns are pooled h1 at 1/5/10% validation alarm budgets;
+            realised pooled alarm exceeds nominal under prevalence shift (ADR-0075).
+          </p>
         </section>
       )}
 

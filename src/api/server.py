@@ -323,7 +323,13 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                                   ("lofo_operating_curve", "lofo_operating_curve.json"),
                                   ("threshold_crossfit", "threshold_crossfit.json"),
                                   ("protocol_audit", "protocol_audit.json"),
-                                  ("live_parity", "live_parity.json")):
+                                  ("live_parity", "live_parity.json"),
+                                  ("precursor_verdict", "precursor_verdict.json"),
+                                  ("stage_progression", "stage_progression.json"),
+                                  ("ddos_external", "ddos_external.json"),
+                                  ("cross_dataset_w4", "cross_dataset_w4.json"),
+                                  ("calibration_adaptive", "calibration_adaptive.json"),
+                                  ("final_test_run", "final_test_run.json")):
                     extra = BASE_DIR / "reports" / name
                     if extra.exists():
                         payload[key] = json.loads(extra.read_text())

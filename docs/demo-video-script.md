@@ -10,8 +10,8 @@ shot list. Total spoken words about 260, roughly 2 minutes at a calm pace.
 0:00 Slide 1. "SentinelGraph forecasts network attack risk from traffic
 state, thirty to three hundred seconds ahead. Static classifiers label
 flows in isolation. We model how network state evolves. The honest scope
-is sustained-risk forecasting: onset early warning was tested and not
-demonstrated."
+is sustained-risk forecasting: early warning was tested, including a
+precursor existence test, and not demonstrated."
 
 0:24 Slide 2. "Data is CSE-CIC-IDS2018, ten days, split chronologically
 so test attack families are unseen. State is thirty-second windows with
@@ -20,22 +20,23 @@ timestamp flaw in the published data before trusting any result. A
 packet-level block over 353 gigabytes of captures is a documented
 negative result."
 
-0:48 Slide 3. "The champion is SentinelNet, a dual-stream GRU ensemble.
-Challengers include LSTM, GRU, a temporal graph network, logistic
-regression, and RSSM world models that learn latent transition dynamics
-and roll out future states. Everything is judged under one locked
-protocol with persistence, quiet-day and onset reporting."
+0:48 Slide 3. "Transfer was tested, not assumed. A stage-progression
+head scored 0.181 against 0.894 for persistence, so progression is a
+consistency diagnostic only. On external DDoS data, ranking transfers
+weakly, ROC 0.660, but the zero-shot operating point is dead: F1 zero.
+One labelled local day rescues it only partly, to 0.265."
 
 1:12 Slide 4. "Results, plainly. GRU plus host reaches F1 0.757,
-SentinelNet 0.739, the champion 0.707. The graph network fails at 0.134
-and logistic regression at the alert-budget rule is 0.012. Onsets are at
-best one of five and chance-level, so we do not claim early warning."
+SentinelNet 0.739, the champion 0.707 in the final locked test run,
+with ROC 0.832 and ECE 0.143. The graph network fails at 0.134.
+Champion onsets are zero of five, so we do not claim early warning."
 
-1:36 Slide 5. "Limits are part of the deliverable. Unseen DDoS transfer
-is unresolved on two days. Calibration needs local labelled data.
-Explanations are gradient-times-input attribution, MITRE output abstains
-when evidence is weak, and the system ships with an offline CLI,
-registry, shadow scoring and rollback."
+1:36 Slide 5. "Limits are part of the deliverable. Cross-dataset
+transfer is asymmetric and adaptive calibration failed its
+pre-registered rule, so a new network needs labelled local data.
+Explanations are gradient-times-input attribution, MITRE output
+abstains, and the system ships with an offline CLI, registry, shadow
+scoring and rollback. Champion unchanged; no promotion."
 
 ## Shot list for a live recording
 

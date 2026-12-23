@@ -1,7 +1,7 @@
 # SentinelGraph architecture document
 
 AI based network attack forecasting from network traffic data.
-Two-page summary; full detail in docs/ and docs/adr/ (ADR-0001 to 0063).
+Two-page summary; full detail in docs/ and docs/adr/ (ADR-0001 to 0075).
 
 ## Problem and approach
 
@@ -10,7 +10,8 @@ temporal structure of an attack unfolding. SentinelGraph instead learns
 how network state evolves and forecasts attack risk over the next
 30, 60, 120 and 300 seconds, with explanations a defender can inspect.
 The honest claim is sustained-risk forecasting: early warning of attack
-onset was tested and not demonstrated (onsets chance-level, ADR-0055).
+onset was tested and not demonstrated (onsets chance-level, ADR-0055;
+precursor existence negative and placebo-invalidated, ADR-0065).
 
 ## Data and state representation
 
@@ -40,10 +41,13 @@ P(z_t+1 | z_t) with K-step rollout. World-model dynamics beat
 persistence and damped-persistence controls on transition steps
 (ADR-0055); the readout remains ranking-limited. Leave-one-family-out
 evaluation showed brute-force and DoS transfer (ROC 0.88 and 0.93)
-while unseen DDoS inverts (ROC 0.545, two days, unresolved). Cross-fit
-threshold calibration fixed score saturation for two families; DDoS
-family shift remains (ADR-0061). No challenger was promoted on test
-ordering, which leave-one-family-out showed to be noise.
+while unseen DDoS inverts inside CSE-CIC (ROC 0.545, two days).
+External CIC-DDoS2019 bounded that result: ranking transfers weakly
+(ROC 0.660, day CI [0.577, 0.821]) while the zero-shot operating
+point is dead (F1 0.000, alarm rate 0), and domain-adversarial
+training did not survive the better-identified surface (ADR-0069).
+No challenger was promoted on test ordering, which
+leave-one-family-out showed to be noise.
 
 ## Results, stated plainly
 
@@ -56,10 +60,18 @@ ordering, which leave-one-family-out showed to be noise.
 | Logistic regression baseline | 0.012 at val-FPR rule | | | |
 
 Persistence is reported with every result because copying the last
-window scores deceptively high on sustained attacks. Test performance
-is also reported as an operating curve at 1/5/10% alarm rate, not as a
-single always-on number. Stage progression monotonicity violations are
-4.16% of windows pooled, one-stage boundary crossings (ADR-0063).
+window scores deceptively high on sustained attacks (final run h1
+F1 0.996). The final pre-registered test run (ADR-0074/0075) scored
+the serving recipe once: mean F1 0.707, ROC 0.832, PR 0.833,
+ECE 0.143 over horizons; per-day h1 F1 0.232 / 0.195 / 0.966, so
+the pooled headline is carried by the botnet day. Operating-curve
+reporting at 1/5/10% validation alarm budgets gives h1 F1
+0.691 / 0.719 / 0.735 at realised pooled alarm 21-25%: an alarm
+budget does not transfer as a pooled rate across prevalence
+regimes, though quiet-day realised alarm stays near nominal.
+Onsets were 0/5 at the serving threshold and at every budget,
+onset AUC 0.382. Stage monotonicity violations are 4.16% of
+windows pooled (ADR-0063), a consistency diagnostic only.
 
 ## System
 
@@ -78,9 +90,30 @@ flagged windows, stage progression and top features, no network needed.
 
 ## Limits
 
-Onset early warning not demonstrated. Unseen-family generalisation is
-partial and family-dependent. Calibration does not transfer across
-prevalence regimes without local labelled data. A new network needs
-local training data; zero-shot transfer to CIC-IDS2017 failed at the
-operating point (ADR-0029). Promotion of any challenger is a final
-owner decision after all model tests, through the registry gate.
+Each limit is a tested bound, not a caveat of convenience.
+
+- Early warning (W0, ADR-0065): no precursor signal beyond matched
+  activity is established at horizons of 60 s or more; the apparent
+  positive was placebo-invalidated at 17 episodes, so onset
+  forecasting was not run. Sustained-risk language only.
+- Stage progression (W2, ADR-0067): a rollout-latent stage head
+  scored 0.18 accuracy at k=2 against 0.89 persistence and 0.45
+  base rate, below persistence on every family, violations 6.47%.
+  Consistency diagnostic only; no stage-accuracy claim ships.
+- External DDoS (W3, ADR-0069): ranking transfers weakly, the
+  zero-shot operating point does not transfer at all, DANN did not
+  survive the identified surface, and one labelled local day
+  rescues the operating point only partly (F1 0.265), on a primary
+  surface resting on 29 benign windows across two days.
+- Cross-dataset (W4, ADR-0071): transfer is asymmetric. CSE-CIC to
+  external keeps weak ranking with a dead operating point; external
+  to CSE-CIC supports neither zero-shot nor few-day (k in {1,2,5})
+  operating points. No generalisation claim beyond these bounds.
+- Calibration (W5, ADR-0073): adaptive thresholds failed the
+  pre-registered rule on every fold set; realised alarm overshot
+  budget in 8 of 9 cells. Not transferable without local labels.
+- A new network needs labelled local data for threshold and
+  calibration before alerting use (ADR-0029 stands, fine-tune curve
+  now quantified). Champion unchanged, no promotion. Test-set
+  reuse is disclosed (ADR-0055): winner scores are upper-bound
+  same-test comparisons; confirming them needs a fresh holdout.

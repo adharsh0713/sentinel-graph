@@ -92,3 +92,15 @@ What this makes easier, what it makes harder, what we now owe.
 | [0061](0061-crossfit-threshold-calibration-results.md) | Cross-fit threshold calibration results (saturation fixed BF/DoS, DDoS family shift, leakage audit clean) | Accepted |
 | [0062](0062-stage-monotonicity-reframe-predeclared.md) | Stage monotonicity reframe predeclared | Accepted |
 | [0063](0063-stage-monotonicity-results.md) | Stage monotonicity results — progression consistent, boundary crossings only | Accepted |
+| [0064](0064-precursor-existence-w0-predeclared.md) | Precursor existence W0 predeclared | Accepted |
+| [0065](0065-precursor-existence-w0-results.md) | Precursor existence W0 results — negative, placebo-invalidated, W1 not run | Accepted |
+| [0066](0066-stage-progression-forecast-predeclared.md) | Stage progression forecast W2 predeclared | Accepted |
+| [0067](0067-stage-progression-forecast-results.md) | Stage progression forecast results — negative, consistency-only retained | Accepted |
+| [0068](0068-ddos-external-w3-predeclared.md) | External DDoS W3 predeclared | Accepted |
+| [0069](0069-ddos-external-w3-results.md) | External DDoS results — weak ranking transfer, operating point dead, DANN bounded negative | Accepted |
+| [0070](0070-cross-dataset-w4-predeclared.md) | Cross-dataset W4 predeclared | Accepted |
+| [0071](0071-cross-dataset-w4-results.md) | Cross-dataset results — asymmetric transfer, fine-tune curve | Accepted |
+| [0072](0072-calibration-adaptive-transfer-predeclared.md) | Adaptive calibration transfer W5 predeclared | Accepted |
+| [0073](0073-calibration-adaptive-transfer-results.md) | Adaptive calibration results — FAIL, not transferable without local labels | Accepted |
+| [0074](0074-final-test-run-predeclared.md) | Final test run predeclared — claims locked, nothing branches on outcome | Accepted |
+| [0075](0075-final-test-run-results.md) | Final test run results — serving recipe reported once, champion unchanged, no promotion | Accepted |
