@@ -90,3 +90,5 @@ What this makes easier, what it makes harder, what we now owe.
 | [0059](0059-lofo-operating-curve-results.md) | V6-shrunk LOFO operating-curve results — fail, calibration branch, DANN not triggered | Accepted |
 | [0060](0060-crossfit-threshold-calibration-predeclared.md) | Cross-fit threshold calibration predeclared (gap-to-oracle bar, DANN parked) | Accepted |
 | [0061](0061-crossfit-threshold-calibration-results.md) | Cross-fit threshold calibration results (saturation fixed BF/DoS, DDoS family shift, leakage audit clean) | Accepted |
+| [0062](0062-stage-monotonicity-reframe-predeclared.md) | Stage monotonicity reframe predeclared | Accepted |
+| [0063](0063-stage-monotonicity-results.md) | Stage monotonicity results — progression consistent, boundary crossings only | Accepted |

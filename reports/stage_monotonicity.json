@@ -1,0 +1,232 @@
+{
+  "adr": "ADR-0062",
+  "model": "sentinelnet-ens5-v1 aggregate-only degraded (host imputed, mask 0)",
+  "stage_thresholds": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "stage_names": [
+    "no stage evidence",
+    "Reconnaissance",
+    "Initial Access",
+    "Lateral Movement / C2",
+    "Impact / Exfiltration"
+  ],
+  "note": "Consistency diagnostic of forecast progression. Not MITRE assignment, not stage accuracy, not early warning.",
+  "per_day": {
+    "Wednesday-28-02-2018": {
+      "all": {
+        "windows": 1119,
+        "windows_with_stage_violation": 6,
+        "window_violation_rate": 0.005361930294906166,
+        "violation_pairs": 6,
+        "total_pairs": 3357,
+        "pair_violation_rate": 0.0017873100983020554,
+        "mean_stage_drop_when_violating": 1.0,
+        "risk_decrease_pair_rate": 0.3324396782841823,
+        "risk_decrease_gt_0.05_pair_rate": 0.0,
+        "mean_stage_by_horizon": [
+          0.03932082216264522,
+          0.03485254691689008,
+          0.06613047363717604,
+          0.28507596067917784
+        ]
+      },
+      "attack_next_30s": {
+        "windows": 266,
+        "windows_with_stage_violation": 3,
+        "window_violation_rate": 0.011278195488721804,
+        "violation_pairs": 3,
+        "total_pairs": 798,
+        "pair_violation_rate": 0.0037593984962406013,
+        "mean_stage_drop_when_violating": 1.0,
+        "risk_decrease_pair_rate": 0.33208020050125314,
+        "risk_decrease_gt_0.05_pair_rate": 0.0,
+        "mean_stage_by_horizon": [
+          0.07518796992481203,
+          0.06390977443609022,
+          0.10526315789473684,
+          0.44360902255639095
+        ]
+      },
+      "benign_next_30s": {
+        "windows": 853,
+        "windows_with_stage_violation": 3,
+        "window_violation_rate": 0.0035169988276670576,
+        "violation_pairs": 3,
+        "total_pairs": 2559,
+        "pair_violation_rate": 0.0011723329425556857,
+        "mean_stage_drop_when_violating": 1.0,
+        "risk_decrease_pair_rate": 0.3325517780382962,
+        "risk_decrease_gt_0.05_pair_rate": 0.0,
+        "mean_stage_by_horizon": [
+          0.02813599062133646,
+          0.02579132473622509,
+          0.053927315357561546,
+          0.23563892145369286
+        ]
+      }
+    },
+    "Thursday-01-03-2018": {
+      "all": {
+        "windows": 1120,
+        "windows_with_stage_violation": 3,
+        "window_violation_rate": 0.0026785714285714286,
+        "violation_pairs": 3,
+        "total_pairs": 3360,
+        "pair_violation_rate": 0.0008928571428571428,
+        "mean_stage_drop_when_violating": 1.0,
+        "risk_decrease_pair_rate": 0.3324404761904762,
+        "risk_decrease_gt_0.05_pair_rate": 0.0,
+        "mean_stage_by_horizon": [
+          0.007142857142857143,
+          0.004464285714285714,
+          0.020535714285714286,
+          0.09553571428571428
+        ]
+      },
+      "attack_next_30s": {
+        "windows": 310,
+        "windows_with_stage_violation": 1,
+        "window_violation_rate": 0.0032258064516129032,
+        "violation_pairs": 1,
+        "total_pairs": 930,
+        "pair_violation_rate": 0.001075268817204301,
+        "mean_stage_drop_when_violating": 1.0,
+        "risk_decrease_pair_rate": 0.3333333333333333,
+        "risk_decrease_gt_0.05_pair_rate": 0.0,
+        "mean_stage_by_horizon": [
+          0.00967741935483871,
+          0.0064516129032258064,
+          0.04516129032258064,
+          0.24193548387096775
+        ]
+      },
+      "benign_next_30s": {
+        "windows": 810,
+        "windows_with_stage_violation": 2,
+        "window_violation_rate": 0.0024691358024691358,
+        "violation_pairs": 2,
+        "total_pairs": 2430,
+        "pair_violation_rate": 0.0008230452674897119,
+        "mean_stage_drop_when_violating": 1.0,
+        "risk_decrease_pair_rate": 0.33209876543209876,
+        "risk_decrease_gt_0.05_pair_rate": 0.0,
+        "mean_stage_by_horizon": [
+          0.006172839506172839,
+          0.003703703703703704,
+          0.011111111111111112,
+          0.03950617283950617
+        ]
+      }
+    },
+    "Friday-02-03-2018": {
+      "all": {
+        "windows": 1029,
+        "windows_with_stage_violation": 127,
+        "window_violation_rate": 0.12342079689018465,
+        "violation_pairs": 131,
+        "total_pairs": 3087,
+        "pair_violation_rate": 0.04243602202785876,
+        "mean_stage_drop_when_violating": 1.0,
+        "risk_decrease_pair_rate": 0.5393586005830904,
+        "risk_decrease_gt_0.05_pair_rate": 0.0,
+        "mean_stage_by_horizon": [
+          2.249757045675413,
+          2.17201166180758,
+          2.251700680272109,
+          2.3634596695821184
+        ]
+      },
+      "attack_next_30s": {
+        "windows": 684,
+        "windows_with_stage_violation": 119,
+        "window_violation_rate": 0.1739766081871345,
+        "violation_pairs": 123,
+        "total_pairs": 2052,
+        "pair_violation_rate": 0.059941520467836254,
+        "mean_stage_drop_when_violating": 1.0,
+        "risk_decrease_pair_rate": 0.6500974658869396,
+        "risk_decrease_gt_0.05_pair_rate": 0.0,
+        "mean_stage_by_horizon": [
+          3.2178362573099415,
+          3.111111111111111,
+          3.1374269005847952,
+          3.0789473684210527
+        ]
+      },
+      "benign_next_30s": {
+        "windows": 345,
+        "windows_with_stage_violation": 8,
+        "window_violation_rate": 0.02318840579710145,
+        "violation_pairs": 8,
+        "total_pairs": 1035,
+        "pair_violation_rate": 0.007729468599033816,
+        "mean_stage_drop_when_violating": 1.0,
+        "risk_decrease_pair_rate": 0.31980676328502416,
+        "risk_decrease_gt_0.05_pair_rate": 0.0,
+        "mean_stage_by_horizon": [
+          0.33043478260869563,
+          0.3101449275362319,
+          0.4956521739130435,
+          0.9449275362318841
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "all": {
+      "windows": 3268,
+      "windows_with_stage_violation": 136,
+      "window_violation_rate": 0.0416156670746634,
+      "violation_pairs": 140,
+      "total_pairs": 9804,
+      "pair_violation_rate": 0.014279885760913913,
+      "mean_stage_drop_when_violating": 1.0,
+      "risk_decrease_pair_rate": 0.39759281925744594,
+      "risk_decrease_gt_0.05_pair_rate": 0.0,
+      "mean_stage_by_horizon": [
+        0.7242962056303549,
+        0.6973684210526315,
+        0.7386780905752754,
+        0.8745410036719706
+      ]
+    },
+    "attack_next_30s": {
+      "windows": 1260,
+      "windows_with_stage_violation": 123,
+      "window_violation_rate": 0.09761904761904762,
+      "violation_pairs": 127,
+      "total_pairs": 3780,
+      "pair_violation_rate": 0.0335978835978836,
+      "mean_stage_drop_when_violating": 1.0,
+      "risk_decrease_pair_rate": 0.505026455026455,
+      "risk_decrease_gt_0.05_pair_rate": 0.0,
+      "mean_stage_by_horizon": [
+        1.765079365079365,
+        1.703968253968254,
+        1.7365079365079366,
+        1.8246031746031746
+      ]
+    },
+    "benign_next_30s": {
+      "windows": 2008,
+      "windows_with_stage_violation": 13,
+      "window_violation_rate": 0.006474103585657371,
+      "violation_pairs": 13,
+      "total_pairs": 6024,
+      "pair_violation_rate": 0.0021580345285524567,
+      "mean_stage_drop_when_violating": 1.0,
+      "risk_decrease_pair_rate": 0.3301792828685259,
+      "risk_decrease_gt_0.05_pair_rate": 0.0,
+      "mean_stage_by_horizon": [
+        0.07121513944223108,
+        0.06573705179282868,
+        0.11254980079681275,
+        0.2783864541832669
+      ]
+    }
+  }
+}
