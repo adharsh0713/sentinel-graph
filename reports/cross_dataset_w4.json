@@ -1,0 +1,2611 @@
+{
+  "adr": "0070 predeclared; 0071 results",
+  "generated": "2026-12-23 07:48:34",
+  "cse_days": {
+    "train": [
+      "Wednesday-14-02-2018",
+      "Thursday-15-02-2018",
+      "Friday-16-02-2018",
+      "Tuesday-20-02-2018",
+      "Wednesday-21-02-2018"
+    ],
+    "val": [
+      "Thursday-22-02-2018",
+      "Friday-23-02-2018"
+    ],
+    "test": "sealed, not loaded"
+  },
+  "ext_days": [
+    "2018-11-03",
+    "2018-12-01"
+  ],
+  "prevalence": {
+    "cse": {
+      "Wednesday-14-02-2018": {
+        "states": 1086,
+        "prevalence_intensity_gt_0": 0.34990791896869244,
+        "benign_states": 706,
+        "prevalence_intensity_ge_0.5": 0.27900552486187846,
+        "max_intensity": 0.8886032700538635
+      },
+      "Thursday-15-02-2018": {
+        "states": 1144,
+        "prevalence_intensity_gt_0": 0.10314685314685315,
+        "benign_states": 1026,
+        "prevalence_intensity_ge_0.5": 0.02097902097902098,
+        "max_intensity": 0.7298063039779663
+      },
+      "Friday-16-02-2018": {
+        "states": 645,
+        "prevalence_intensity_gt_0": 0.15658914728682172,
+        "benign_states": 544,
+        "prevalence_intensity_ge_0.5": 0.14883720930232558,
+        "max_intensity": 1.0
+      },
+      "Tuesday-20-02-2018": {
+        "states": 1440,
+        "prevalence_intensity_gt_0": 0.10486111111111111,
+        "benign_states": 1289,
+        "prevalence_intensity_ge_0.5": 0.0,
+        "max_intensity": 0.49805447459220886
+      },
+      "Wednesday-21-02-2018": {
+        "states": 722,
+        "prevalence_intensity_gt_0": 0.1592797783933518,
+        "benign_states": 607,
+        "prevalence_intensity_ge_0.5": 0.0886426592797784,
+        "max_intensity": 1.0
+      },
+      "Thursday-22-02-2018": {
+        "states": 1097,
+        "prevalence_intensity_gt_0": 0.11759343664539654,
+        "benign_states": 968,
+        "prevalence_intensity_ge_0.5": 0.0,
+        "max_intensity": 0.010515247471630573
+      },
+      "Friday-23-02-2018": {
+        "states": 1112,
+        "prevalence_intensity_gt_0": 0.17625899280575538,
+        "benign_states": 916,
+        "prevalence_intensity_ge_0.5": 0.0,
+        "max_intensity": 0.011666666716337204
+      }
+    },
+    "ext": {
+      "2018-11-03": {
+        "states": 998,
+        "prevalence_intensity_gt_0": 0.969939879759519,
+        "benign_states": 30,
+        "prevalence_intensity_ge_0.5": 0.40380761523046094,
+        "max_intensity": 1.0
+      },
+      "2018-12-01": {
+        "states": 960,
+        "prevalence_intensity_gt_0": 0.9989583333333333,
+        "benign_states": 1,
+        "prevalence_intensity_ge_0.5": 0.5947916666666667,
+        "max_intensity": 1.0
+      }
+    }
+  },
+  "direction_a_cse_to_ext": {
+    "source_oof_in_domain": {
+      "per_day": {
+        "Wednesday-14-02-2018": {
+          "n": 1067,
+          "prevalence": 0.3561387062072754,
+          "alarm_rate_0.5": 0.3055295220243674,
+          "f1_0.5": 0.7053824362606232,
+          "roc": 0.9243775377307899,
+          "pr": 0.866025609043497,
+          "fpr_0.5": 0.11208151382823872,
+          "benign_windows": 687,
+          "low_support": false
+        },
+        "Thursday-15-02-2018": {
+          "n": 1125,
+          "prevalence": 0.10488888621330261,
+          "alarm_rate_0.5": 0.041777777777777775,
+          "f1_0.5": 0.4121212121212121,
+          "roc": 0.9039940753707101,
+          "pr": 0.5259097544492762,
+          "fpr_0.5": 0.012909632571996028,
+          "benign_windows": 1007,
+          "low_support": false
+        },
+        "Friday-16-02-2018": {
+          "n": 626,
+          "prevalence": 0.14856229722499847,
+          "alarm_rate_0.5": 0.16293929712460065,
+          "f1_0.5": 0.9025641025641026,
+          "roc": 0.9833565333171942,
+          "pr": 0.8677407889469446,
+          "fpr_0.5": 0.02626641651031895,
+          "benign_windows": 533,
+          "low_support": false
+        },
+        "Tuesday-20-02-2018": {
+          "n": 1421,
+          "prevalence": 0.10626319795846939,
+          "alarm_rate_0.5": 0.15904292751583393,
+          "f1_0.5": 0.26525198938992045,
+          "roc": 0.7121760442196382,
+          "pr": 0.23370323826573058,
+          "fpr_0.5": 0.13858267716535433,
+          "benign_windows": 1270,
+          "low_support": false
+        },
+        "Wednesday-21-02-2018": {
+          "n": 703,
+          "prevalence": 0.15078236162662506,
+          "alarm_rate_0.5": 0.0,
+          "f1_0.5": 0.0,
+          "roc": 0.6495053885781107,
+          "pr": 0.5487208869702118,
+          "fpr_0.5": 0.0,
+          "benign_windows": 597,
+          "low_support": false
+        }
+      },
+      "pooled": {
+        "n": 4942,
+        "prevalence": 0.17159044742584229,
+        "alarm_rate_0.5": 0.14184540671792797,
+        "f1_0.5": 0.5435765009683667,
+        "roc": 0.8281049810583365,
+        "pr": 0.5925519018668215,
+        "fpr_0.5": 0.06839276990718124,
+        "benign_windows": 4094,
+        "low_support": false
+      },
+      "day_bootstrap": {
+        "roc": {
+          "mean": 0.8258309415858607,
+          "ci95": [
+            0.6497475666951074,
+            0.9511785338018677
+          ],
+          "draws_finite": 126,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1": {
+          "mean": 0.52421106255659,
+          "ci95": [
+            0.2369584438549956,
+            0.7256830601092896
+          ],
+          "draws_finite": 126,
+          "method": "exact day-bootstrap composition enumeration"
+        }
+      },
+      "sensitivity_intensity_ge_0.5": {
+        "per_day": {
+          "Wednesday-14-02-2018": {
+            "n": 1067,
+            "prevalence": 0.2839737582005623,
+            "alarm_rate_0.5": 0.3055295220243674,
+            "f1_0.5": 0.5627980922098569,
+            "roc": 0.8416273564529227,
+            "pr": 0.5569529731034728,
+            "fpr_0.5": 0.1950261780104712,
+            "benign_windows": 764,
+            "low_support": false,
+            "spearman_score_intensity": 0.6298049953419497
+          },
+          "Thursday-15-02-2018": {
+            "n": 1125,
+            "prevalence": 0.021333333333333333,
+            "alarm_rate_0.5": 0.041777777777777775,
+            "f1_0.5": 0.08450704225352113,
+            "roc": 0.8116863457462913,
+            "pr": 0.07723522400649896,
+            "fpr_0.5": 0.03996366939146231,
+            "benign_windows": 1101,
+            "low_support": false,
+            "spearman_score_intensity": 0.42651024516526415
+          },
+          "Friday-16-02-2018": {
+            "n": 626,
+            "prevalence": 0.1485623003194888,
+            "alarm_rate_0.5": 0.16293929712460065,
+            "f1_0.5": 0.9025641025641026,
+            "roc": 0.9833565333171942,
+            "pr": 0.8677407889469446,
+            "fpr_0.5": 0.02626641651031895,
+            "benign_windows": 533,
+            "low_support": false,
+            "spearman_score_intensity": 0.5941049773518678
+          },
+          "Tuesday-20-02-2018": {
+            "n": 1421,
+            "prevalence": 0.0,
+            "alarm_rate_0.5": 0.15904292751583393,
+            "f1_0.5": 0.0,
+            "roc": null,
+            "pr": null,
+            "fpr_0.5": null,
+            "benign_windows": 1421,
+            "low_support": false,
+            "spearman_score_intensity": 0.22167054408018497
+          },
+          "Wednesday-21-02-2018": {
+            "n": 703,
+            "prevalence": 0.08677098150782361,
+            "alarm_rate_0.5": 0.0,
+            "f1_0.5": 0.0,
+            "roc": 0.7040243092794035,
+            "pr": 0.5456491399592829,
+            "fpr_0.5": 0.0,
+            "benign_windows": 642,
+            "low_support": false,
+            "spearman_score_intensity": 0.2071646347289996
+          }
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.7947601125098304,
+            "ci95": [
+              0.4105870793416851,
+              0.9463810699776675
+            ],
+            "draws_finite": 125,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.42475740655569894,
+            "ci95": [
+              0.009302325581395349,
+              0.691764705882353
+            ],
+            "draws_finite": 126,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        }
+      }
+    },
+    "zero_shot": {
+      "per_day": {
+        "2018-11-03": {
+          "n": 979,
+          "prevalence": 0.9713993668556213,
+          "alarm_rate_0.5": 0.0,
+          "f1_0.5": 0.0,
+          "roc": 0.5770992939762656,
+          "pr": 0.9811562976649006,
+          "fpr_0.5": 0.0,
+          "benign_windows": 28,
+          "low_support": true
+        },
+        "2018-12-01": {
+          "n": 941,
+          "prevalence": 0.9989373087882996,
+          "alarm_rate_0.5": 0.0,
+          "f1_0.5": 0.0,
+          "roc": 0.8212765957446808,
+          "pr": 0.9997909057769334,
+          "fpr_0.5": 0.0,
+          "benign_windows": 1,
+          "low_support": true
+        }
+      },
+      "pooled": {
+        "n": 1920,
+        "prevalence": 0.9848958253860474,
+        "alarm_rate_0.5": 0.0,
+        "f1_0.5": 0.0,
+        "roc": 0.65978591878043,
+        "pr": 0.9927722168064497,
+        "fpr_0.5": 0.0,
+        "benign_windows": 29,
+        "low_support": true
+      },
+      "day_bootstrap": {
+        "roc": {
+          "mean": 0.6794869318204516,
+          "ci95": [
+            0.5770992939762656,
+            0.8212765957446808
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        }
+      },
+      "sensitivity_intensity_ge_0.5": {
+        "per_day": {
+          "2018-11-03": {
+            "n": 979,
+            "prevalence": 0.4014300306435138,
+            "alarm_rate_0.5": 0.0,
+            "f1_0.5": 0.0,
+            "roc": 0.6899842812356165,
+            "pr": 0.6467226659266572,
+            "fpr_0.5": 0.0,
+            "benign_windows": 586,
+            "low_support": false,
+            "spearman_score_intensity": 0.35423668272532827
+          },
+          "2018-12-01": {
+            "n": 941,
+            "prevalence": 0.5961742826780021,
+            "alarm_rate_0.5": 0.0,
+            "f1_0.5": 0.0,
+            "roc": 0.7666150670794635,
+            "pr": 0.8353152468659918,
+            "fpr_0.5": 0.0,
+            "benign_windows": 380,
+            "low_support": false,
+            "spearman_score_intensity": 0.6157751601239217
+          }
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.7361733753246217,
+            "ci95": [
+              0.6899842812356165,
+              0.7666150670794635
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        }
+      }
+    },
+    "crossfit_thresholds": {
+      "0.01": 0.9980661273002625,
+      "0.05": 0.9758909344673157,
+      "0.1": 0.6298525929450989
+    },
+    "crossfit_operating": {
+      "0.01": {
+        "threshold": 0.9980661273002625,
+        "realised_alarm_rate": 0.0,
+        "f1": 0.0,
+        "f1_day_bootstrap": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "fpr": 0.0,
+        "per_day": {
+          "2018-11-03": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "2018-12-01": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          }
+        },
+        "matched_alarm_oracle_non_deployable": {
+          "threshold": 0.2761060297489166,
+          "f1": 0.020931449502878074,
+          "realised_alarm_rate": 0.010416666666666666
+        }
+      },
+      "0.05": {
+        "threshold": 0.9758909344673157,
+        "realised_alarm_rate": 0.0,
+        "f1": 0.0,
+        "f1_day_bootstrap": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "fpr": 0.0,
+        "per_day": {
+          "2018-11-03": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "2018-12-01": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          }
+        },
+        "matched_alarm_oracle_non_deployable": {
+          "threshold": 0.18712244927883148,
+          "f1": 0.09662808253648716,
+          "realised_alarm_rate": 0.05
+        }
+      },
+      "0.1": {
+        "threshold": 0.6298525929450989,
+        "realised_alarm_rate": 0.0,
+        "f1": 0.0,
+        "f1_day_bootstrap": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "fpr": 0.0,
+        "per_day": {
+          "2018-11-03": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "2018-12-01": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          }
+        },
+        "matched_alarm_oracle_non_deployable": {
+          "threshold": 0.050926730036735535,
+          "f1": 0.1843494959193471,
+          "realised_alarm_rate": 0.1
+        }
+      }
+    },
+    "intensity_surface_zero_shot": {
+      "0.0": {
+        "label": "intensity>0",
+        "positives": 1891,
+        "n": 1920,
+        "prevalence": 0.9848958333333333,
+        "roc": 0.65978591878043,
+        "roc_day_bootstrap": {
+          "mean": 0.6794869318204516,
+          "ci95": [
+            0.5770992939762656,
+            0.8212765957446808
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1_0.5": 0.0,
+        "alarm_rate_0.5": 0.0,
+        "per_day_roc": {
+          "2018-11-03": 0.5770992939762656,
+          "2018-12-01": 0.8212765957446808
+        },
+        "per_day_positives": {
+          "2018-11-03": 951,
+          "2018-12-01": 940
+        }
+      },
+      "0.1": {
+        "label": "intensity>=0.1",
+        "positives": 1584,
+        "n": 1920,
+        "prevalence": 0.825,
+        "roc": 0.6978208423520924,
+        "roc_day_bootstrap": {
+          "mean": 0.68275985502548,
+          "ci95": [
+            0.648048048048048,
+            0.6978208423520924
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1_0.5": 0.0,
+        "alarm_rate_0.5": 0.0,
+        "per_day_roc": {
+          "2018-11-03": 0.648048048048048,
+          "2018-12-01": 0.6873496873496874
+        },
+        "per_day_positives": {
+          "2018-11-03": 720,
+          "2018-12-01": 864
+        }
+      },
+      "0.25": {
+        "label": "intensity>=0.25",
+        "positives": 1286,
+        "n": 1920,
+        "prevalence": 0.6697916666666667,
+        "roc": 0.7038870436783413,
+        "roc_day_bootstrap": {
+          "mean": 0.6961839437698798,
+          "ci95": [
+            0.646251782615419,
+            0.7307099051074175
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1_0.5": 0.0,
+        "alarm_rate_0.5": 0.0,
+        "per_day_roc": {
+          "2018-11-03": 0.646251782615419,
+          "2018-12-01": 0.7307099051074175
+        },
+        "per_day_positives": {
+          "2018-11-03": 572,
+          "2018-12-01": 714
+        }
+      },
+      "0.5": {
+        "label": "intensity>=0.5",
+        "positives": 954,
+        "n": 1920,
+        "prevalence": 0.496875,
+        "roc": 0.7440470764917033,
+        "roc_day_bootstrap": {
+          "mean": 0.7361733753246217,
+          "ci95": [
+            0.6899842812356165,
+            0.7666150670794635
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1_0.5": 0.0,
+        "alarm_rate_0.5": 0.0,
+        "per_day_roc": {
+          "2018-11-03": 0.6899842812356165,
+          "2018-12-01": 0.7666150670794635
+        },
+        "per_day_positives": {
+          "2018-11-03": 393,
+          "2018-12-01": 561
+        }
+      }
+    },
+    "score_shift_oof_vs_zero_shot": {
+      "pooled": {
+        "ks": 0.5670614242553711,
+        "median_shift_target_minus_source": -0.006656301207840443,
+        "q90_shift": -0.5789258480072021,
+        "q95_shift": -0.788768470287323
+      },
+      "per_target_day": {
+        "2018-11-03": {
+          "ks": 0.6842976212501526,
+          "median_shift_target_minus_source": -0.006670886650681496,
+          "q90_shift": -0.6289580464363098,
+          "q95_shift": -0.965418815612793
+        },
+        "2018-12-01": {
+          "ks": 0.45047974586486816,
+          "median_shift_target_minus_source": -0.006627864670008421,
+          "q90_shift": -0.44538044929504395,
+          "q95_shift": -0.734940767288208
+        }
+      },
+      "source_oof_quantiles": {
+        "0.5": 0.006692792288959026,
+        "0.9": 0.6298525929450989,
+        "0.95": 0.9758909344673157,
+        "0.99": 0.9980661273002625
+      },
+      "target_quantiles": {
+        "0.5": 3.6490997445071116e-05,
+        "0.9": 0.050926730036735535,
+        "0.95": 0.18712244927883148,
+        "0.99": 0.2761060297489166
+      }
+    },
+    "feature_ks_agg24": {
+      "per_feature": {
+        "total_packets_mean": 0.17896118760108948,
+        "total_packets_sum": 0.3763444721698761,
+        "total_packets_max": 0.3191874623298645,
+        "total_bytes_mean": 0.198330819606781,
+        "total_bytes_sum": 0.31834161281585693,
+        "total_bytes_max": 0.4114498496055603,
+        "avg_packet_size_mean": 0.3531021475791931,
+        "avg_packet_size_max": 0.21274662017822266,
+        "fwd_ratio_mean": 0.32179492712020874,
+        "fwd_ratio_max": 0.179212749004364,
+        "bwd_ratio_mean": 0.23648720979690552,
+        "bwd_ratio_max": 0.30913209915161133,
+        "byte_rate_mean": 0.6801496148109436,
+        "byte_rate_max": 0.42589181661605835,
+        "packet_rate_mean": 0.5010791420936584,
+        "packet_rate_max": 0.38372063636779785,
+        "syn_rate_mean": 0.5972883105278015,
+        "syn_rate_max": 0.525424599647522,
+        "ack_rate_mean": 0.6315750479698181,
+        "ack_rate_max": 0.655541181564331,
+        "rst_rate_mean": 0.31945639848709106,
+        "rst_rate_max": 0.57108473777771,
+        "flow_duration_mean": 0.2790111303329468,
+        "flow_duration_max": 0.4389471113681793
+      },
+      "median_ks": 0.3647233098745346,
+      "max_ks": 0.6801496148109436,
+      "argmax_feature": "byte_rate_mean"
+    },
+    "fine_tune_curve": {
+      "0": {
+        "eval_days": [
+          "2018-11-03",
+          "2018-12-01"
+        ],
+        "per_day": {
+          "2018-11-03": {
+            "n": 979,
+            "prevalence": 0.9713993668556213,
+            "alarm_rate_0.5": 0.0,
+            "f1_0.5": 0.0,
+            "roc": 0.5770992939762656,
+            "pr": 0.9811562976649006,
+            "fpr_0.5": 0.0,
+            "benign_windows": 28,
+            "low_support": true
+          },
+          "2018-12-01": {
+            "n": 941,
+            "prevalence": 0.9989373087882996,
+            "alarm_rate_0.5": 0.0,
+            "f1_0.5": 0.0,
+            "roc": 0.8212765957446808,
+            "pr": 0.9997909057769334,
+            "fpr_0.5": 0.0,
+            "benign_windows": 1,
+            "low_support": true
+          }
+        },
+        "pooled": {
+          "n": 1920,
+          "prevalence": 0.9848958253860474,
+          "alarm_rate_0.5": 0.0,
+          "f1_0.5": 0.0,
+          "roc": 0.65978591878043,
+          "pr": 0.9927722168064497,
+          "fpr_0.5": 0.0,
+          "benign_windows": 29,
+          "low_support": true
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.6794869318204516,
+            "ci95": [
+              0.5770992939762656,
+              0.8212765957446808
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        },
+        "intensity_surface": {
+          "0.0": {
+            "label": "intensity>0",
+            "positives": 1891,
+            "n": 1920,
+            "prevalence": 0.9848958333333333,
+            "roc": 0.65978591878043,
+            "roc_day_bootstrap": {
+              "mean": 0.6794869318204516,
+              "ci95": [
+                0.5770992939762656,
+                0.8212765957446808
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 0.0,
+            "per_day_roc": {
+              "2018-11-03": 0.5770992939762656,
+              "2018-12-01": 0.8212765957446808
+            },
+            "per_day_positives": {
+              "2018-11-03": 951,
+              "2018-12-01": 940
+            }
+          },
+          "0.1": {
+            "label": "intensity>=0.1",
+            "positives": 1584,
+            "n": 1920,
+            "prevalence": 0.825,
+            "roc": 0.6978208423520924,
+            "roc_day_bootstrap": {
+              "mean": 0.68275985502548,
+              "ci95": [
+                0.648048048048048,
+                0.6978208423520924
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 0.0,
+            "per_day_roc": {
+              "2018-11-03": 0.648048048048048,
+              "2018-12-01": 0.6873496873496874
+            },
+            "per_day_positives": {
+              "2018-11-03": 720,
+              "2018-12-01": 864
+            }
+          },
+          "0.25": {
+            "label": "intensity>=0.25",
+            "positives": 1286,
+            "n": 1920,
+            "prevalence": 0.6697916666666667,
+            "roc": 0.7038870436783413,
+            "roc_day_bootstrap": {
+              "mean": 0.6961839437698798,
+              "ci95": [
+                0.646251782615419,
+                0.7307099051074175
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 0.0,
+            "per_day_roc": {
+              "2018-11-03": 0.646251782615419,
+              "2018-12-01": 0.7307099051074175
+            },
+            "per_day_positives": {
+              "2018-11-03": 572,
+              "2018-12-01": 714
+            }
+          },
+          "0.5": {
+            "label": "intensity>=0.5",
+            "positives": 954,
+            "n": 1920,
+            "prevalence": 0.496875,
+            "roc": 0.7440470764917033,
+            "roc_day_bootstrap": {
+              "mean": 0.7361733753246217,
+              "ci95": [
+                0.6899842812356165,
+                0.7666150670794635
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 0.0,
+            "per_day_roc": {
+              "2018-11-03": 0.6899842812356165,
+              "2018-12-01": 0.7666150670794635
+            },
+            "per_day_positives": {
+              "2018-11-03": 393,
+              "2018-12-01": 561
+            }
+          }
+        }
+      },
+      "1": {
+        "eval_days": [
+          "2018-12-01",
+          "2018-11-03"
+        ],
+        "per_day": {
+          "2018-12-01": {
+            "n": 941,
+            "prevalence": 0.9989373087882996,
+            "alarm_rate_0.5": 0.22316684378320936,
+            "f1_0.5": 0.3652173913043478,
+            "roc": 0.7265957446808511,
+            "pr": 0.9996608665864315,
+            "fpr_0.5": 0.0,
+            "benign_windows": 1,
+            "low_support": true
+          },
+          "2018-11-03": {
+            "n": 979,
+            "prevalence": 0.9713993668556213,
+            "alarm_rate_0.5": 0.08069458631256383,
+            "f1_0.5": 0.1533980582524272,
+            "roc": 0.597078263482049,
+            "pr": 0.9824971189832721,
+            "fpr_0.5": 0.0,
+            "benign_windows": 28,
+            "low_support": true
+          }
+        },
+        "pooled": {
+          "n": 1920,
+          "prevalence": 0.9848958253860474,
+          "alarm_rate_0.5": 0.15052083333333333,
+          "f1_0.5": 0.26513761467889907,
+          "roc": 0.6817958022575176,
+          "pr": 0.9934180544933229,
+          "fpr_0.5": 0.0,
+          "benign_windows": 29,
+          "low_support": true
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.6718164031694838,
+            "ci95": [
+              0.597078263482049,
+              0.7265957446808511
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.2622226697286433,
+            "ci95": [
+              0.1533980582524272,
+              0.3652173913043478
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        },
+        "intensity_surface": {
+          "0.0": {
+            "label": "intensity>0",
+            "positives": 1891,
+            "n": 1920,
+            "prevalence": 0.9848958333333333,
+            "roc": 0.6817958022575176,
+            "roc_day_bootstrap": {
+              "mean": 0.6718164031694838,
+              "ci95": [
+                0.597078263482049,
+                0.7265957446808511
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.26513761467889907,
+            "alarm_rate_0.5": 0.15052083333333333,
+            "per_day_roc": {
+              "2018-12-01": 0.7265957446808511,
+              "2018-11-03": 0.597078263482049
+            },
+            "per_day_positives": {
+              "2018-12-01": 940,
+              "2018-11-03": 951
+            }
+          },
+          "0.1": {
+            "label": "intensity>=0.1",
+            "positives": 1584,
+            "n": 1920,
+            "prevalence": 0.825,
+            "roc": 0.682571623977874,
+            "roc_day_bootstrap": {
+              "mean": 0.6679031354812605,
+              "ci95": [
+                0.6189993564993566,
+                0.6874699374699375
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.3011211959423385,
+            "alarm_rate_0.5": 0.15052083333333333,
+            "per_day_roc": {
+              "2018-12-01": 0.6874699374699375,
+              "2018-11-03": 0.6189993564993566
+            },
+            "per_day_positives": {
+              "2018-12-01": 864,
+              "2018-11-03": 720
+            }
+          },
+          "0.25": {
+            "label": "intensity>=0.25",
+            "positives": 1286,
+            "n": 1920,
+            "prevalence": 0.6697916666666667,
+            "roc": 0.6879939754011902,
+            "roc_day_bootstrap": {
+              "mean": 0.6793694781061841,
+              "ci95": [
+                0.6243105788560334,
+                0.7171793827663224
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.3504761904761905,
+            "alarm_rate_0.5": 0.15052083333333333,
+            "per_day_roc": {
+              "2018-12-01": 0.7171793827663224,
+              "2018-11-03": 0.6243105788560334
+            },
+            "per_day_positives": {
+              "2018-12-01": 714,
+              "2018-11-03": 572
+            }
+          },
+          "0.5": {
+            "label": "intensity>=0.5",
+            "positives": 954,
+            "n": 1920,
+            "prevalence": 0.496875,
+            "roc": 0.7270498847611235,
+            "roc_day_bootstrap": {
+              "mean": 0.7180877676207295,
+              "ci95": [
+                0.6654508506370008,
+                0.75280045032367
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.4247787610619469,
+            "alarm_rate_0.5": 0.15052083333333333,
+            "per_day_roc": {
+              "2018-12-01": 0.75280045032367,
+              "2018-11-03": 0.6654508506370008
+            },
+            "per_day_positives": {
+              "2018-12-01": 561,
+              "2018-11-03": 393
+            }
+          }
+        },
+        "paired_delta_vs_k0": {
+          "roc": {
+            "mean": -0.007670528650967817,
+            "ci95": [
+              -0.09468085106382973,
+              0.022009883477087544
+            ],
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.2622226697286433,
+            "ci95": [
+              0.1533980582524272,
+              0.3652173913043478
+            ],
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        }
+      },
+      "2": {
+        "infeasible": "external has 2 days; k=2 leaves no held-out external eval day"
+      },
+      "5": {
+        "infeasible": "only 2 external days exist"
+      }
+    },
+    "local_reference_oof_note": "external OOF (train 1 day, eval other) is direction B source_oof_in_domain; W3 C2 analogue",
+    "verdict": {
+      "zero_shot": "ranking transfers, operating point does not",
+      "few_day_smallest_k": 1
+    }
+  },
+  "direction_b_ext_to_cse": {
+    "source_oof_in_domain": {
+      "per_day": {
+        "2018-11-03": {
+          "n": 979,
+          "prevalence": 0.9713993668556213,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.9854922279792746,
+          "roc": 0.6345763857593509,
+          "pr": 0.9849039479934332,
+          "fpr_0.5": 1.0,
+          "benign_windows": 28,
+          "low_support": true
+        },
+        "2018-12-01": {
+          "n": 941,
+          "prevalence": 0.9989373087882996,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.9994683678894205,
+          "roc": 0.7808510638297872,
+          "pr": 0.999737315422049,
+          "fpr_0.5": 1.0,
+          "benign_windows": 1,
+          "low_support": true
+        }
+      },
+      "pooled": {
+        "n": 1920,
+        "prevalence": 0.9848958253860474,
+        "alarm_rate_0.5": 1.0,
+        "f1_0.5": 0.9923904487011284,
+        "roc": 0.47665894709969187,
+        "pr": 0.9874403405647358,
+        "fpr_0.5": 1.0,
+        "benign_windows": 29,
+        "low_support": true
+      },
+      "day_bootstrap": {
+        "roc": {
+          "mean": 0.5921863359471304,
+          "ci95": [
+            0.47665894709969187,
+            0.7808510638297872
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1": {
+          "mean": 0.992435373317738,
+          "ci95": [
+            0.9854922279792746,
+            0.9994683678894205
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        }
+      },
+      "sensitivity_intensity_ge_0.5": {
+        "per_day": {
+          "2018-11-03": {
+            "n": 979,
+            "prevalence": 0.4014300306435138,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.5728862973760933,
+            "roc": 0.6706158976630279,
+            "pr": 0.6497478744106919,
+            "fpr_0.5": 1.0,
+            "benign_windows": 586,
+            "low_support": false,
+            "spearman_score_intensity": 0.3477898960457978
+          },
+          "2018-12-01": {
+            "n": 941,
+            "prevalence": 0.5961742826780021,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.7470039946737683,
+            "roc": 0.7625105544610189,
+            "pr": 0.8496989697445081,
+            "fpr_0.5": 1.0,
+            "benign_windows": 380,
+            "low_support": false,
+            "spearman_score_intensity": 0.6111885920830288
+          }
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.6732296253231587,
+            "ci95": [
+              0.6298960245842937,
+              0.7625105544610189
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.6619141178976429,
+            "ci95": [
+              0.5728862973760933,
+              0.7470039946737683
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        }
+      }
+    },
+    "zero_shot": {
+      "per_day": {
+        "Wednesday-14-02-2018": {
+          "n": 1067,
+          "prevalence": 0.3561387062072754,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.525224602626123,
+          "roc": 0.7499731862407109,
+          "pr": 0.7038102127229147,
+          "fpr_0.5": 1.0,
+          "benign_windows": 687,
+          "low_support": false
+        },
+        "Thursday-15-02-2018": {
+          "n": 1125,
+          "prevalence": 0.10488888621330261,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.1898632341110217,
+          "roc": 0.28589281807011935,
+          "pr": 0.06939141311720545,
+          "fpr_0.5": 1.0,
+          "benign_windows": 1007,
+          "low_support": false
+        },
+        "Friday-16-02-2018": {
+          "n": 626,
+          "prevalence": 0.14856229722499847,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.25869262865090403,
+          "roc": 0.9229054449353427,
+          "pr": 0.5421715598915706,
+          "fpr_0.5": 1.0,
+          "benign_windows": 533,
+          "low_support": false
+        },
+        "Tuesday-20-02-2018": {
+          "n": 1421,
+          "prevalence": 0.10626319795846939,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.1921119592875318,
+          "roc": 0.43261198310476096,
+          "pr": 0.16886572306727482,
+          "fpr_0.5": 1.0,
+          "benign_windows": 1270,
+          "low_support": false
+        },
+        "Wednesday-21-02-2018": {
+          "n": 703,
+          "prevalence": 0.15078236162662506,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.2620519159456119,
+          "roc": 0.9844821592237919,
+          "pr": 0.9245057713581364,
+          "fpr_0.5": 1.0,
+          "benign_windows": 597,
+          "low_support": false
+        },
+        "Thursday-22-02-2018": {
+          "n": 1078,
+          "prevalence": 0.11966604739427567,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.21375310687655344,
+          "roc": 0.47832479721616394,
+          "pr": 0.10626659136858219,
+          "fpr_0.5": 1.0,
+          "benign_windows": 949,
+          "low_support": false
+        },
+        "Friday-23-02-2018": {
+          "n": 1093,
+          "prevalence": 0.1793229579925537,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.30411171450737007,
+          "roc": 0.4620873432985234,
+          "pr": 0.16502422611967127,
+          "fpr_0.5": 1.0,
+          "benign_windows": 897,
+          "low_support": false
+        }
+      },
+      "pooled": {
+        "n": 7113,
+        "prevalence": 0.16490931808948517,
+        "alarm_rate_0.5": 1.0,
+        "f1_0.5": 0.2831281679942071,
+        "roc": 0.6208413346307634,
+        "pr": 0.3108809163109886,
+        "fpr_0.5": 1.0,
+        "benign_windows": 5940,
+        "low_support": false
+      },
+      "day_bootstrap": {
+        "roc": {
+          "mean": 0.6121174505267781,
+          "ci95": [
+            0.4384365069803653,
+            0.7812526181632018
+          ],
+          "draws_finite": 1716,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1": {
+          "mean": 0.2824466239935227,
+          "ci95": [
+            0.2079243051448847,
+            0.38625429553264606
+          ],
+          "draws_finite": 1716,
+          "method": "exact day-bootstrap composition enumeration"
+        }
+      },
+      "sensitivity_intensity_ge_0.5": {
+        "per_day": {
+          "Wednesday-14-02-2018": {
+            "n": 1067,
+            "prevalence": 0.2839737582005623,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.44233576642335765,
+            "roc": 0.7108215402692102,
+            "pr": 0.4997091354354228,
+            "fpr_0.5": 1.0,
+            "benign_windows": 764,
+            "low_support": false,
+            "spearman_score_intensity": 0.3833755960185135
+          },
+          "Thursday-15-02-2018": {
+            "n": 1125,
+            "prevalence": 0.021333333333333333,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.04177545691906005,
+            "roc": 0.5958976687859522,
+            "pr": 0.027031088848319586,
+            "fpr_0.5": 1.0,
+            "benign_windows": 1101,
+            "low_support": false,
+            "spearman_score_intensity": -0.21832707236381269
+          },
+          "Friday-16-02-2018": {
+            "n": 626,
+            "prevalence": 0.1485623003194888,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.25869262865090403,
+            "roc": 0.9229054449353427,
+            "pr": 0.5421715598915706,
+            "fpr_0.5": 1.0,
+            "benign_windows": 533,
+            "low_support": false,
+            "spearman_score_intensity": 0.5197130331460541
+          },
+          "Tuesday-20-02-2018": {
+            "n": 1421,
+            "prevalence": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.0,
+            "roc": null,
+            "pr": null,
+            "fpr_0.5": null,
+            "benign_windows": 1421,
+            "low_support": false,
+            "spearman_score_intensity": -0.08191973901196395
+          },
+          "Wednesday-21-02-2018": {
+            "n": 703,
+            "prevalence": 0.08677098150782361,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.15968586387434555,
+            "roc": 0.9321919207394924,
+            "pr": 0.4562809431005723,
+            "fpr_0.5": 1.0,
+            "benign_windows": 642,
+            "low_support": false,
+            "spearman_score_intensity": 0.6454362049326812
+          },
+          "Thursday-22-02-2018": {
+            "n": 1078,
+            "prevalence": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.0,
+            "roc": null,
+            "pr": null,
+            "fpr_0.5": null,
+            "benign_windows": 1078,
+            "low_support": false,
+            "spearman_score_intensity": -0.02212850317761452
+          },
+          "Friday-23-02-2018": {
+            "n": 1093,
+            "prevalence": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.0,
+            "roc": null,
+            "pr": null,
+            "fpr_0.5": null,
+            "benign_windows": 1093,
+            "low_support": false,
+            "spearman_score_intensity": -0.045129462843918194
+          }
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.6322320791454978,
+            "ci95": [
+              0.2388603917847678,
+              0.8369860920863259
+            ],
+            "draws_finite": 1680,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.12651100117976868,
+            "ci95": [
+              0.019596541786743516,
+              0.2736688548504741
+            ],
+            "draws_finite": 1716,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        }
+      }
+    },
+    "crossfit_thresholds": {
+      "0.01": 0.9997066259384155,
+      "0.05": 0.9992535710334778,
+      "0.1": 0.9986559748649597
+    },
+    "crossfit_operating": {
+      "0.01": {
+        "threshold": 0.9997066259384155,
+        "realised_alarm_rate": 0.0,
+        "f1": 0.0,
+        "f1_day_bootstrap": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "draws_finite": 1716,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "fpr": 0.0,
+        "per_day": {
+          "Wednesday-14-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Thursday-15-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Friday-16-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Tuesday-20-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Wednesday-21-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Thursday-22-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Friday-23-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          }
+        },
+        "matched_alarm_oracle_non_deployable": {
+          "threshold": 0.9993007183074951,
+          "f1": 0.10441767068273092,
+          "realised_alarm_rate": 0.010122311261071278
+        }
+      },
+      "0.05": {
+        "threshold": 0.9992535710334778,
+        "realised_alarm_rate": 0.01180936313791649,
+        "f1": 0.12092283214001591,
+        "f1_day_bootstrap": {
+          "mean": 0.12561790295478875,
+          "ci95": [
+            0.0,
+            0.3469591226321037
+          ],
+          "draws_finite": 1716,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "fpr": 0.0013468013468013469,
+        "per_day": {
+          "Wednesday-14-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Thursday-15-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Friday-16-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Tuesday-20-02-2018": {
+            "f1": 0.2057142857142857,
+            "alarm_rate": 0.01688951442646024
+          },
+          "Wednesday-21-02-2018": {
+            "f1": 0.6987951807228916,
+            "alarm_rate": 0.08534850640113797
+          },
+          "Thursday-22-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Friday-23-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          }
+        },
+        "matched_alarm_oracle_non_deployable": {
+          "threshold": 0.9979804754257202,
+          "f1": 0.2419882275997384,
+          "realised_alarm_rate": 0.05004920567974132
+        }
+      },
+      "0.1": {
+        "threshold": 0.9986559748649597,
+        "realised_alarm_rate": 0.015886405173625755,
+        "f1": 0.12752721617418353,
+        "f1_day_bootstrap": {
+          "mean": 0.1318635014889275,
+          "ci95": [
+            0.0,
+            0.3583815028901734
+          ],
+          "draws_finite": 1716,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "fpr": 0.005218855218855219,
+        "per_day": {
+          "Wednesday-14-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Thursday-15-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.011555555555555555
+          },
+          "Friday-16-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Tuesday-20-02-2018": {
+            "f1": 0.21621621621621623,
+            "alarm_rate": 0.023926812104152005
+          },
+          "Wednesday-21-02-2018": {
+            "f1": 0.7209302325581395,
+            "alarm_rate": 0.09388335704125178
+          },
+          "Thursday-22-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          },
+          "Friday-23-02-2018": {
+            "f1": 0.0,
+            "alarm_rate": 0.0
+          }
+        },
+        "matched_alarm_oracle_non_deployable": {
+          "threshold": 0.9976252913475037,
+          "f1": 0.26312997347480105,
+          "realised_alarm_rate": 0.10009841135948264
+        }
+      }
+    },
+    "intensity_surface_zero_shot": {
+      "0.0": {
+        "label": "intensity>0",
+        "positives": 1173,
+        "n": 7113,
+        "prevalence": 0.16490932096161956,
+        "roc": 0.6208413346307634,
+        "roc_day_bootstrap": {
+          "mean": 0.6121174505267781,
+          "ci95": [
+            0.4384365069803653,
+            0.7812526181632018
+          ],
+          "draws_finite": 1716,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1_0.5": 0.2831281679942071,
+        "alarm_rate_0.5": 1.0,
+        "per_day_roc": {
+          "Wednesday-14-02-2018": 0.7499731862407109,
+          "Thursday-15-02-2018": 0.28589281807011935,
+          "Friday-16-02-2018": 0.9229054449353427,
+          "Tuesday-20-02-2018": 0.43261198310476096,
+          "Wednesday-21-02-2018": 0.9844821592237919,
+          "Thursday-22-02-2018": 0.47832479721616394,
+          "Friday-23-02-2018": 0.4620873432985234
+        },
+        "per_day_positives": {
+          "Wednesday-14-02-2018": 380,
+          "Thursday-15-02-2018": 118,
+          "Friday-16-02-2018": 93,
+          "Tuesday-20-02-2018": 151,
+          "Wednesday-21-02-2018": 106,
+          "Thursday-22-02-2018": 129,
+          "Friday-23-02-2018": 196
+        }
+      },
+      "0.1": {
+        "label": "intensity>=0.1",
+        "positives": 770,
+        "n": 7113,
+        "prevalence": 0.10825249543090117,
+        "roc": 0.6323643406884776,
+        "roc_day_bootstrap": {
+          "mean": 0.6080812023163242,
+          "ci95": [
+            0.28289619894059653,
+            0.8071536298580022
+          ],
+          "draws_finite": 1708,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1_0.5": 0.19535709755169353,
+        "alarm_rate_0.5": 1.0,
+        "per_day_roc": {
+          "Wednesday-14-02-2018": 0.7483719678622227,
+          "Thursday-15-02-2018": 0.3777617007067728,
+          "Friday-16-02-2018": 0.9229054449353427,
+          "Tuesday-20-02-2018": 0.32400563829135254,
+          "Wednesday-21-02-2018": 0.9844821592237919,
+          "Thursday-22-02-2018": null,
+          "Friday-23-02-2018": null
+        },
+        "per_day_positives": {
+          "Wednesday-14-02-2018": 377,
+          "Thursday-15-02-2018": 68,
+          "Friday-16-02-2018": 93,
+          "Tuesday-20-02-2018": 126,
+          "Wednesday-21-02-2018": 106,
+          "Thursday-22-02-2018": 0,
+          "Friday-23-02-2018": 0
+        }
+      },
+      "0.25": {
+        "label": "intensity>=0.25",
+        "positives": 723,
+        "n": 7113,
+        "prevalence": 0.10164487557992408,
+        "roc": 0.6234379227570741,
+        "roc_day_bootstrap": {
+          "mean": 0.5974180846211589,
+          "ci95": [
+            0.25030120591234545,
+            0.8008046575976987
+          ],
+          "draws_finite": 1708,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1_0.5": 0.18453292496171517,
+        "alarm_rate_0.5": 1.0,
+        "per_day_roc": {
+          "Wednesday-14-02-2018": 0.7474366474735967,
+          "Thursday-15-02-2018": 0.568015318015318,
+          "Friday-16-02-2018": 0.9229054449353427,
+          "Tuesday-20-02-2018": 0.32533950617283947,
+          "Wednesday-21-02-2018": 0.9708436298736958,
+          "Thursday-22-02-2018": null,
+          "Friday-23-02-2018": null
+        },
+        "per_day_positives": {
+          "Wednesday-14-02-2018": 376,
+          "Thursday-15-02-2018": 33,
+          "Friday-16-02-2018": 93,
+          "Tuesday-20-02-2018": 125,
+          "Wednesday-21-02-2018": 96,
+          "Thursday-22-02-2018": 0,
+          "Friday-23-02-2018": 0
+        }
+      },
+      "0.5": {
+        "label": "intensity>=0.5",
+        "positives": 481,
+        "n": 7113,
+        "prevalence": 0.0676226627302123,
+        "roc": 0.6617352018437663,
+        "roc_day_bootstrap": {
+          "mean": 0.6322320791454978,
+          "ci95": [
+            0.2388603917847678,
+            0.8369860920863259
+          ],
+          "draws_finite": 1680,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1_0.5": 0.12667895707137214,
+        "alarm_rate_0.5": 1.0,
+        "per_day_roc": {
+          "Wednesday-14-02-2018": 0.7108215402692102,
+          "Thursday-15-02-2018": 0.5958976687859522,
+          "Friday-16-02-2018": 0.9229054449353427,
+          "Tuesday-20-02-2018": null,
+          "Wednesday-21-02-2018": 0.9321919207394924,
+          "Thursday-22-02-2018": null,
+          "Friday-23-02-2018": null
+        },
+        "per_day_positives": {
+          "Wednesday-14-02-2018": 303,
+          "Thursday-15-02-2018": 24,
+          "Friday-16-02-2018": 93,
+          "Tuesday-20-02-2018": 0,
+          "Wednesday-21-02-2018": 61,
+          "Thursday-22-02-2018": 0,
+          "Friday-23-02-2018": 0
+        }
+      }
+    },
+    "score_shift_oof_vs_zero_shot": {
+      "pooled": {
+        "ks": 0.1888933777809143,
+        "median_shift_target_minus_source": -0.0005071759223937988,
+        "q90_shift": -0.0010306835174560547,
+        "q95_shift": -0.0012730956077575684
+      },
+      "per_target_day": {
+        "Wednesday-14-02-2018": {
+          "ks": 0.3246968984603882,
+          "median_shift_target_minus_source": 0.0008706450462341309,
+          "q90_shift": -0.0007196664810180664,
+          "q95_shift": -0.001060187816619873
+        },
+        "Thursday-15-02-2018": {
+          "ks": 0.44716665148735046,
+          "median_shift_target_minus_source": 0.0015427470207214355,
+          "q90_shift": -0.0006321072578430176,
+          "q95_shift": -0.0010575652122497559
+        },
+        "Friday-16-02-2018": {
+          "ks": 0.8671425580978394,
+          "median_shift_target_minus_source": -0.07119238376617432,
+          "q90_shift": -0.03868144750595093,
+          "q95_shift": -0.03337961435317993
+        },
+        "Tuesday-20-02-2018": {
+          "ks": 0.3611944913864136,
+          "median_shift_target_minus_source": -0.0039754509925842285,
+          "q90_shift": -0.0020589828491210938,
+          "q95_shift": -0.001617729663848877
+        },
+        "Wednesday-21-02-2018": {
+          "ks": 0.8027404546737671,
+          "median_shift_target_minus_source": -0.10057586431503296,
+          "q90_shift": -0.0013568401336669922,
+          "q95_shift": 0.00012153387069702148
+        },
+        "Thursday-22-02-2018": {
+          "ks": 0.3126169443130493,
+          "median_shift_target_minus_source": -3.153085708618164e-05,
+          "q90_shift": -0.0017656683921813965,
+          "q95_shift": -0.0021219253540039062
+        },
+        "Friday-23-02-2018": {
+          "ks": 0.33916401863098145,
+          "median_shift_target_minus_source": -0.0002980828285217285,
+          "q90_shift": -0.0019356012344360352,
+          "q95_shift": -0.0022716522216796875
+        }
+      },
+      "source_oof_quantiles": {
+        "0.5": 0.9957883358001709,
+        "0.9": 0.9986559748649597,
+        "0.95": 0.9992535710334778,
+        "0.99": 0.9997066259384155
+      },
+      "target_quantiles": {
+        "0.5": 0.9952811598777771,
+        "0.9": 0.9976252913475037,
+        "0.95": 0.9979804754257202,
+        "0.99": 0.9993007183074951
+      }
+    },
+    "feature_ks_agg24": {
+      "per_feature": {
+        "total_packets_mean": 0.12424776703119278,
+        "total_packets_sum": 0.4827561676502228,
+        "total_packets_max": 0.3464166522026062,
+        "total_bytes_mean": 0.19781655073165894,
+        "total_bytes_sum": 0.3917926549911499,
+        "total_bytes_max": 0.4433668851852417,
+        "avg_packet_size_mean": 0.36178070306777954,
+        "avg_packet_size_max": 0.21356672048568726,
+        "fwd_ratio_mean": 0.31511521339416504,
+        "fwd_ratio_max": 0.12177575379610062,
+        "bwd_ratio_mean": 0.2710879445075989,
+        "bwd_ratio_max": 0.29230862855911255,
+        "byte_rate_mean": 0.6830903887748718,
+        "byte_rate_max": 0.4278668165206909,
+        "packet_rate_mean": 0.538023829460144,
+        "packet_rate_max": 0.40097564458847046,
+        "syn_rate_mean": 0.6765710711479187,
+        "syn_rate_max": 0.6202329993247986,
+        "ack_rate_mean": 0.7218201160430908,
+        "ack_rate_max": 0.7347062230110168,
+        "rst_rate_mean": 0.3389107584953308,
+        "rst_rate_max": 0.5761977434158325,
+        "flow_duration_mean": 0.3852751553058624,
+        "flow_duration_max": 0.48544028401374817
+      },
+      "median_ks": 0.3963841497898102,
+      "max_ks": 0.7347062230110168,
+      "argmax_feature": "ack_rate_max"
+    },
+    "fine_tune_curve": {
+      "0": {
+        "eval_days": [
+          "Thursday-22-02-2018",
+          "Friday-23-02-2018"
+        ],
+        "per_day": {
+          "Thursday-22-02-2018": {
+            "n": 1078,
+            "prevalence": 0.11966604739427567,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.21375310687655344,
+            "roc": 0.47832479721616394,
+            "pr": 0.10626659136858219,
+            "fpr_0.5": 1.0,
+            "benign_windows": 949,
+            "low_support": false
+          },
+          "Friday-23-02-2018": {
+            "n": 1093,
+            "prevalence": 0.1793229579925537,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.30411171450737007,
+            "roc": 0.4620873432985234,
+            "pr": 0.16502422611967127,
+            "fpr_0.5": 1.0,
+            "benign_windows": 897,
+            "low_support": false
+          }
+        },
+        "pooled": {
+          "n": 2171,
+          "prevalence": 0.1497005969285965,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.2604166666666667,
+          "roc": 0.46466705558796567,
+          "pr": 0.13240745841127272,
+          "fpr_0.5": 1.0,
+          "benign_windows": 1846,
+          "low_support": false
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.4674365629226547,
+            "ci95": [
+              0.4620873432985234,
+              0.47832479721616394
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.2596745386793142,
+            "ci95": [
+              0.21375310687655344,
+              0.30411171450737007
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        },
+        "intensity_surface": {
+          "0.0": {
+            "label": "intensity>0",
+            "positives": 325,
+            "n": 2171,
+            "prevalence": 0.1497005988023952,
+            "roc": 0.46466705558796567,
+            "roc_day_bootstrap": {
+              "mean": 0.4674365629226547,
+              "ci95": [
+                0.4620873432985234,
+                0.47832479721616394
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.2604166666666667,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": 0.47832479721616394,
+              "Friday-23-02-2018": 0.4620873432985234
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 129,
+              "Friday-23-02-2018": 196
+            }
+          },
+          "0.1": {
+            "label": "intensity>=0.1",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          },
+          "0.25": {
+            "label": "intensity>=0.25",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          },
+          "0.5": {
+            "label": "intensity>=0.5",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          }
+        }
+      },
+      "1": {
+        "eval_days": [
+          "Thursday-22-02-2018",
+          "Friday-23-02-2018"
+        ],
+        "per_day": {
+          "Thursday-22-02-2018": {
+            "n": 1078,
+            "prevalence": 0.11966604739427567,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.21375310687655344,
+            "roc": 0.564592676093154,
+            "pr": 0.1440201313380139,
+            "fpr_0.5": 1.0,
+            "benign_windows": 949,
+            "low_support": false
+          },
+          "Friday-23-02-2018": {
+            "n": 1093,
+            "prevalence": 0.1793229579925537,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.30411171450737007,
+            "roc": 0.4767706413669147,
+            "pr": 0.16389311011577679,
+            "fpr_0.5": 1.0,
+            "benign_windows": 897,
+            "low_support": false
+          }
+        },
+        "pooled": {
+          "n": 2171,
+          "prevalence": 0.1497005969285965,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.2604166666666667,
+          "roc": 0.5172531044253688,
+          "pr": 0.15044612478693703,
+          "fpr_0.5": 1.0,
+          "benign_windows": 1846,
+          "low_support": false
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.5189673815777016,
+            "ci95": [
+              0.4767706413669147,
+              0.564592676093154
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.2596745386793142,
+            "ci95": [
+              0.21375310687655344,
+              0.30411171450737007
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        },
+        "intensity_surface": {
+          "0.0": {
+            "label": "intensity>0",
+            "positives": 325,
+            "n": 2171,
+            "prevalence": 0.1497005988023952,
+            "roc": 0.5172531044253688,
+            "roc_day_bootstrap": {
+              "mean": 0.5189673815777016,
+              "ci95": [
+                0.4767706413669147,
+                0.564592676093154
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.2604166666666667,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": 0.564592676093154,
+              "Friday-23-02-2018": 0.4767706413669147
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 129,
+              "Friday-23-02-2018": 196
+            }
+          },
+          "0.1": {
+            "label": "intensity>=0.1",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          },
+          "0.25": {
+            "label": "intensity>=0.25",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          },
+          "0.5": {
+            "label": "intensity>=0.5",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          }
+        },
+        "paired_delta_vs_k0": {
+          "roc": {
+            "mean": 0.051530818655046884,
+            "ci95": [
+              0.014683298068391304,
+              0.08626787887699006
+            ],
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        }
+      },
+      "2": {
+        "eval_days": [
+          "Thursday-22-02-2018",
+          "Friday-23-02-2018"
+        ],
+        "per_day": {
+          "Thursday-22-02-2018": {
+            "n": 1078,
+            "prevalence": 0.11966604739427567,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.21375310687655344,
+            "roc": 0.6254400797248838,
+            "pr": 0.18263274054008377,
+            "fpr_0.5": 1.0,
+            "benign_windows": 949,
+            "low_support": false
+          },
+          "Friday-23-02-2018": {
+            "n": 1093,
+            "prevalence": 0.1793229579925537,
+            "alarm_rate_0.5": 1.0,
+            "f1_0.5": 0.30411171450737007,
+            "roc": 0.5020135144358746,
+            "pr": 0.1704006748522344,
+            "fpr_0.5": 1.0,
+            "benign_windows": 897,
+            "low_support": false
+          }
+        },
+        "pooled": {
+          "n": 2171,
+          "prevalence": 0.1497005969285965,
+          "alarm_rate_0.5": 1.0,
+          "f1_0.5": 0.2604166666666667,
+          "roc": 0.5602766897241437,
+          "pr": 0.16553039916627507,
+          "fpr_0.5": 1.0,
+          "benign_windows": 1846,
+          "low_support": false
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.5620017434022615,
+            "ci95": [
+              0.5020135144358746,
+              0.6254400797248838
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.2596745386793142,
+            "ci95": [
+              0.21375310687655344,
+              0.30411171450737007
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        },
+        "intensity_surface": {
+          "0.0": {
+            "label": "intensity>0",
+            "positives": 325,
+            "n": 2171,
+            "prevalence": 0.1497005988023952,
+            "roc": 0.5602766897241437,
+            "roc_day_bootstrap": {
+              "mean": 0.5620017434022615,
+              "ci95": [
+                0.5020135144358746,
+                0.6254400797248838
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.2604166666666667,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": 0.6254400797248838,
+              "Friday-23-02-2018": 0.5020135144358746
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 129,
+              "Friday-23-02-2018": 196
+            }
+          },
+          "0.1": {
+            "label": "intensity>=0.1",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          },
+          "0.25": {
+            "label": "intensity>=0.25",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          },
+          "0.5": {
+            "label": "intensity>=0.5",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 1.0,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          }
+        },
+        "paired_delta_vs_k0": {
+          "roc": {
+            "mean": 0.09456518047960677,
+            "ci95": [
+              0.039926171137351196,
+              0.14711528250871986
+            ],
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        }
+      },
+      "5": {
+        "eval_days": [
+          "Thursday-22-02-2018",
+          "Friday-23-02-2018"
+        ],
+        "per_day": {
+          "Thursday-22-02-2018": {
+            "n": 1078,
+            "prevalence": 0.11966604739427567,
+            "alarm_rate_0.5": 0.0027829313543599257,
+            "f1_0.5": 0.030303030303030304,
+            "roc": 0.6010079969939799,
+            "pr": 0.16539865074495358,
+            "fpr_0.5": 0.001053740779768177,
+            "benign_windows": 949,
+            "low_support": false
+          },
+          "Friday-23-02-2018": {
+            "n": 1093,
+            "prevalence": 0.1793229579925537,
+            "alarm_rate_0.5": 0.004574565416285453,
+            "f1_0.5": 0.0,
+            "roc": 0.5210053921234046,
+            "pr": 0.17931295439535383,
+            "fpr_0.5": 0.005574136008918618,
+            "benign_windows": 897,
+            "low_support": false
+          }
+        },
+        "pooled": {
+          "n": 2171,
+          "prevalence": 0.1497005969285965,
+          "alarm_rate_0.5": 0.0036849378166743437,
+          "f1_0.5": 0.012012012012012012,
+          "roc": 0.5548995749645804,
+          "pr": 0.1646703142453484,
+          "fpr_0.5": 0.0032502708559046588,
+          "benign_windows": 1846,
+          "low_support": false
+        },
+        "day_bootstrap": {
+          "roc": {
+            "mean": 0.5579531347616363,
+            "ci95": [
+              0.5210053921234046,
+              0.6010079969939799
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": 0.013581763581763582,
+            "ci95": [
+              0.0,
+              0.030303030303030304
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        },
+        "intensity_surface": {
+          "0.0": {
+            "label": "intensity>0",
+            "positives": 325,
+            "n": 2171,
+            "prevalence": 0.1497005988023952,
+            "roc": 0.5548995749645804,
+            "roc_day_bootstrap": {
+              "mean": 0.5579531347616363,
+              "ci95": [
+                0.5210053921234046,
+                0.6010079969939799
+              ],
+              "draws_finite": 3,
+              "method": "exact day-bootstrap composition enumeration"
+            },
+            "f1_0.5": 0.012012012012012012,
+            "alarm_rate_0.5": 0.0036849378166743437,
+            "per_day_roc": {
+              "Thursday-22-02-2018": 0.6010079969939799,
+              "Friday-23-02-2018": 0.5210053921234046
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 129,
+              "Friday-23-02-2018": 196
+            }
+          },
+          "0.1": {
+            "label": "intensity>=0.1",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 0.0036849378166743437,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          },
+          "0.25": {
+            "label": "intensity>=0.25",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 0.0036849378166743437,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          },
+          "0.5": {
+            "label": "intensity>=0.5",
+            "positives": 0,
+            "n": 2171,
+            "prevalence": 0.0,
+            "roc": null,
+            "roc_day_bootstrap": {
+              "mean": null,
+              "ci95": [
+                null,
+                null
+              ],
+              "draws_finite": 0
+            },
+            "f1_0.5": 0.0,
+            "alarm_rate_0.5": 0.0036849378166743437,
+            "per_day_roc": {
+              "Thursday-22-02-2018": null,
+              "Friday-23-02-2018": null
+            },
+            "per_day_positives": {
+              "Thursday-22-02-2018": 0,
+              "Friday-23-02-2018": 0
+            }
+          }
+        },
+        "paired_delta_vs_k0": {
+          "roc": {
+            "mean": 0.09051657183898165,
+            "ci95": [
+              0.058918048824881164,
+              0.12268319977781594
+            ],
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1": {
+            "mean": -0.24609277509755062,
+            "ci95": [
+              -0.30411171450737007,
+              -0.18345007657352314
+            ],
+            "method": "exact day-bootstrap composition enumeration"
+          }
+        }
+      }
+    },
+    "local_reference_train5_eval_val": {
+      "eval_days": [
+        "Thursday-22-02-2018",
+        "Friday-23-02-2018"
+      ],
+      "per_day": {
+        "Thursday-22-02-2018": {
+          "n": 1078,
+          "prevalence": 0.11966604739427567,
+          "alarm_rate_0.5": 0.150278293135436,
+          "f1_0.5": 0.26804123711340205,
+          "roc": 0.7240342751652085,
+          "pr": 0.21416868802510233,
+          "fpr_0.5": 0.12961011591148577,
+          "benign_windows": 949,
+          "low_support": false
+        },
+        "Friday-23-02-2018": {
+          "n": 1093,
+          "prevalence": 0.1793229579925537,
+          "alarm_rate_0.5": 0.2131747483989021,
+          "f1_0.5": 0.1864801864801865,
+          "roc": 0.5233544922985917,
+          "pr": 0.18540015023180023,
+          "fpr_0.5": 0.21516164994425863,
+          "benign_windows": 897,
+          "low_support": false
+        }
+      },
+      "pooled": {
+        "n": 2171,
+        "prevalence": 0.1497005969285965,
+        "alarm_rate_0.5": 0.1819438046982957,
+        "f1_0.5": 0.21944444444444444,
+        "roc": 0.5916026335527961,
+        "pr": 0.1842639199938884,
+        "fpr_0.5": 0.17118093174431204,
+        "benign_windows": 1846,
+        "low_support": false
+      },
+      "day_bootstrap": {
+        "roc": {
+          "mean": 0.6076485086423481,
+          "ci95": [
+            0.5233544922985917,
+            0.7240342751652085
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        },
+        "f1": {
+          "mean": 0.22335257812061937,
+          "ci95": [
+            0.1864801864801865,
+            0.26804123711340205
+          ],
+          "draws_finite": 3,
+          "method": "exact day-bootstrap composition enumeration"
+        }
+      },
+      "intensity_surface": {
+        "0.0": {
+          "label": "intensity>0",
+          "positives": 325,
+          "n": 2171,
+          "prevalence": 0.1497005988023952,
+          "roc": 0.5916026335527961,
+          "roc_day_bootstrap": {
+            "mean": 0.6076485086423481,
+            "ci95": [
+              0.5233544922985917,
+              0.7240342751652085
+            ],
+            "draws_finite": 3,
+            "method": "exact day-bootstrap composition enumeration"
+          },
+          "f1_0.5": 0.21944444444444444,
+          "alarm_rate_0.5": 0.1819438046982957,
+          "per_day_roc": {
+            "Thursday-22-02-2018": 0.7240342751652085,
+            "Friday-23-02-2018": 0.5233544922985917
+          },
+          "per_day_positives": {
+            "Thursday-22-02-2018": 129,
+            "Friday-23-02-2018": 196
+          }
+        },
+        "0.1": {
+          "label": "intensity>=0.1",
+          "positives": 0,
+          "n": 2171,
+          "prevalence": 0.0,
+          "roc": null,
+          "roc_day_bootstrap": {
+            "mean": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "draws_finite": 0
+          },
+          "f1_0.5": 0.0,
+          "alarm_rate_0.5": 0.1819438046982957,
+          "per_day_roc": {
+            "Thursday-22-02-2018": null,
+            "Friday-23-02-2018": null
+          },
+          "per_day_positives": {
+            "Thursday-22-02-2018": 0,
+            "Friday-23-02-2018": 0
+          }
+        },
+        "0.25": {
+          "label": "intensity>=0.25",
+          "positives": 0,
+          "n": 2171,
+          "prevalence": 0.0,
+          "roc": null,
+          "roc_day_bootstrap": {
+            "mean": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "draws_finite": 0
+          },
+          "f1_0.5": 0.0,
+          "alarm_rate_0.5": 0.1819438046982957,
+          "per_day_roc": {
+            "Thursday-22-02-2018": null,
+            "Friday-23-02-2018": null
+          },
+          "per_day_positives": {
+            "Thursday-22-02-2018": 0,
+            "Friday-23-02-2018": 0
+          }
+        },
+        "0.5": {
+          "label": "intensity>=0.5",
+          "positives": 0,
+          "n": 2171,
+          "prevalence": 0.0,
+          "roc": null,
+          "roc_day_bootstrap": {
+            "mean": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "draws_finite": 0
+          },
+          "f1_0.5": 0.0,
+          "alarm_rate_0.5": 0.1819438046982957,
+          "per_day_roc": {
+            "Thursday-22-02-2018": null,
+            "Friday-23-02-2018": null
+          },
+          "per_day_positives": {
+            "Thursday-22-02-2018": 0,
+            "Friday-23-02-2018": 0
+          }
+        }
+      }
+    },
+    "verdict": {
+      "zero_shot": "zero-shot not supported (bound)",
+      "few_day_smallest_k": null
+    }
+  },
+  "runtime_seconds": 61.8
+}
