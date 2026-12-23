@@ -74,19 +74,22 @@ class ChampionEngine:
                          dtype=torch.float32, device=self.device,
                          requires_grad=True)
         t0 = time.perf_counter()
-        probs_list, intens_list, grads = [], [], []
+        probs_list, intens_list, grads, signed_grads = [], [], [], []
         for model in self.members:
             logits, intensity = model(z)
             probs_list.append(torch.sigmoid(logits)[0].detach().cpu().numpy())
             intens_list.append(intensity[0].detach().cpu().numpy())
-            member_grads = []
+            member_grads, member_signed = [], []
             for i in range(len(HORIZONS)):
                 model.zero_grad(set_to_none=True)
                 grad = torch.autograd.grad(
                     logits[0, i], z, retain_graph=True)[0]
                 member_grads.append(
                     (grad * z).detach().abs().mean(dim=1)[0].cpu().numpy())
+                member_signed.append(
+                    (grad * z).detach().mean(dim=1)[0].cpu().numpy())
             grads.append(member_grads)
+            signed_grads.append(member_signed)
         latency_ms = (time.perf_counter() - t0) * 1000
         probs = np.mean(probs_list, axis=0)
         intens = np.mean(intens_list, axis=0)
@@ -100,6 +103,22 @@ class ChampionEngine:
                 {"feature": names[j], "attribution": float(contrib[i][j]),
                  "delta": float(contrib[i][j]),
                  "current_value": float(full[-1, j])} for j in ids]})
+        # Rollout-change attribution: signed gradient-times-input at the
+        # 300 s horizon minus the 30 s horizon. Shows which features drive
+        # the forecast change across the rollout, not just its level.
+        # Gradient-times-input, not SHAP.
+        signed = np.mean(signed_grads, axis=0)  # (horizons, 49)
+        change = signed[-1] - signed[0]
+        change_ids = np.argsort(np.abs(change))[::-1][:5]
+        rollout_change = {
+            "method": "signed gradient-times-input, 300s minus 30s (not SHAP)",
+            "risk_change_30s_to_300s": float(probs[-1] - probs[0]),
+            "features": [
+                {"feature": names[j], "attribution_change": float(change[j]),
+                 "attribution_30s": float(signed[0][j]),
+                 "attribution_300s": float(signed[-1][j])}
+                for j in change_ids],
+        }
         threshold = self.thresholds[1]
         risk = float(probs[0])
         alert = ("CRITICAL" if risk >= max(.85, threshold) else
@@ -126,6 +145,7 @@ class ChampionEngine:
             "mitre_attack": mitre,
             "top_attributions": attrs[0]["features"],
             "attributions_by_horizon": attrs,
+            "rollout_change_attribution": rollout_change,
             "current_state_summary": {
                 "total_packets": float(x[-1, 1]),
                 "total_bytes": float(x[-1, 4]),

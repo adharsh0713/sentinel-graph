@@ -32,6 +32,9 @@ interface ForecastResponse {
     evidence?: string[]; candidate_mapping?: { tactic: string; technique_id: string; technique: string; rationale: string } };
   top_attributions: Attribution[];
   attributions_by_horizon: { horizon_seconds: number; features: Attribution[] }[];
+  rollout_change_attribution?: { method: string; risk_change_30s_to_300s: number;
+    features: { feature: string; attribution_change: number;
+      attribution_30s: number; attribution_300s: number }[] };
   current_state_summary: { total_packets: number; total_bytes: number; packet_rate: number };
 }
 interface HorizonMetrics {
@@ -558,9 +561,32 @@ function ForecastView(props: {
               </div>
               <p className="text-earth-muted text-[12px] mt-3">
                 Gradient-times-input attribution magnitude from the API (mean absolute
-                contribution across the 10 states). Direction and calibrated confidence
-                arrive with research phase R1; they are not faked here.
+                contribution across the 10 states), not SHAP.
               </p>
+              {result?.rollout_change_attribution && (
+                <div className="mt-4">
+                  <h4 className="font-bold text-[13px] mb-1">
+                    Rollout change — what drives risk from 30s to 300s
+                    {' '}(Δrisk {result.rollout_change_attribution.risk_change_30s_to_300s >= 0 ? '+' : ''}
+                    {result.rollout_change_attribution.risk_change_30s_to_300s.toFixed(3)})
+                  </h4>
+                  <div className="flex flex-col gap-1">
+                    {result.rollout_change_attribution.features.map((f) => (
+                      <div key={f.feature} className="flex justify-between text-[12px]">
+                        <span className="num">{f.feature}</span>
+                        <span className="num text-earth-muted">
+                          Δ attribution {f.attribution_change >= 0 ? '+' : ''}
+                          {f.attribution_change.toExponential(2)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-earth-muted text-[12px] mt-2">
+                    {result.rollout_change_attribution.method}. Signed change in
+                    feature contribution across the forecast rollout.
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="panel p-4">
