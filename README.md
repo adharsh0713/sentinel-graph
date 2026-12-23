@@ -98,6 +98,24 @@ actual champion outputs recorded 2026-12-16 are in the manifest and
 docs/demo-walkthrough.md (the selecting model's FP sample scores TN
 under the champion).
 
+## Offline CLI (PCAP / CSV in, timeline out)
+
+No server, no network:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/sentinel_cli.py samples/dashboard_attack_true_positive.csv --format text
+PYTHONPATH=. .venv/bin/python scripts/sentinel_cli.py capture.pcap --out timeline.json
+PYTHONPATH=. .venv/bin/python scripts/sentinel_cli.py cicflowmeter_export.csv
+```
+
+Accepts a PCAP capture, a CICFlowMeter flow CSV (Timestamp column), or a
+24-column sequence CSV (samples/ format, aggregate-only degraded and
+labelled). Output is the risk timeline per window, flagged windows,
+ordinal stage progression (ADR-0062 proxy, not a MITRE assignment),
+MITRE candidate with abstention, and top driving features
+(gradient-times-input attribution, not SHAP). Packet pipeline detail:
+docs/packet-pipeline.md.
+
 ## Retrain from scratch
 
 ```bash
