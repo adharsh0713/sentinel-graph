@@ -84,3 +84,29 @@ def test_missing_columns_rejected(tmp_path):
     path.write_text("a,b\n1,2\n")
     with pytest.raises(ValueError, match="missing columns"):
         read_flows(path)
+
+
+def test_streaming_equivalent(tmp_path):
+    from src.pipeline.fresh_cidds001 import build_states_streaming
+    rows = [
+        _row("2017-03-13 00:00:05"),
+        _row("2017-03-13 00:00:20", src="4711_8",
+             dst="192.168.220.10", packets=4, byte_count=240,
+             flags=".A...."),
+        _row("2017-03-13 00:01:10", dport=22, packets=2,
+             byte_count=120, flags="....S.", cls="attacker",
+             fam="bruteForce"),
+        _row("2017-03-13 00:01:40", dst="192.168.100.9", dport=443),
+        _row("2017-03-13 23:59:40"),
+    ]
+    path = _csv(tmp_path, rows)
+    flows, _ = read_flows(path)
+    days_a, _ = build_states(flows)
+    days_b, stats_b = build_states_streaming(path, chunksize=2,
+                                             progress=False)
+    assert stats_b["dates_included"] == ["2017-03-13"]
+    np.testing.assert_allclose(days_a["2017-03-13"]["X"],
+                               days_b["2017-03-13"]["X"], rtol=1e-5,
+                               atol=1e-5)
+    np.testing.assert_array_equal(days_a["2017-03-13"]["attack"],
+                                  days_b["2017-03-13"]["attack"])

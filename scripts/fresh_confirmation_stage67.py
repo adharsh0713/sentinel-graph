@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 import scripts.residual_transition_stage45 as s45  # noqa: E402
 from scripts.dynamics_controls import ridge_predict  # noqa: E402
 from src.pipeline.fresh_cidds001 import (  # noqa: E402
-    BUILDER_REVISION, FAMILIES, build_states, read_flows)
+    BUILDER_REVISION, FAMILIES, build_states_streaming)
 
 CACHE = ROOT / "data/fresh_cidds001_cache"
 REPORT = ROOT / "reports/fresh_confirmation_stage67.json"
@@ -131,9 +131,10 @@ def download_and_build() -> dict:
                         f: day.pop(f"fam_{f}") for f in FAMILIES}
                 print(f"{week}: checkpoint hit", flush=True)
             else:
-                flows, read_stats = read_flows(csv_path)
-                days, stats = build_states(flows)
-                del flows
+                days, stats = build_states_streaming(csv_path)
+                read_stats = {k: stats.pop(k) for k in (
+                    "rows_in", "rows_dropped", "rows_used",
+                    "duration_colon_format", "distinct_host_tokens")}
                 arrays = {}
                 for date, day in days.items():
                     arrays[f"{date}|X"] = day["X"]
