@@ -283,7 +283,10 @@ def train_stage_b(seed: int, cfg: dict, dynamics: ProbabilisticGRU,
         readout.load_state_dict(payload["state"])
         readout.eval()
         print(f"stage B seed {seed}: cache hit", flush=True)
-        return readout, payload["info"], payload["train_mean_states"]
+        mean_states = payload["train_mean_states"]
+        if isinstance(mean_states, torch.Tensor):
+            mean_states = mean_states.numpy()
+        return readout, payload["info"], mean_states
     for p in dynamics.parameters():
         p.requires_grad_(False)
     dynamics.eval()
@@ -351,7 +354,7 @@ def train_stage_b(seed: int, cfg: dict, dynamics: ProbabilisticGRU,
     CACHE.mkdir(parents=True, exist_ok=True)
     tmp = cache.with_suffix(".tmp")
     torch.save({"state": readout.state_dict(), "info": info,
-                "train_mean_states": mean_states}, tmp)
+                "train_mean_states": torch.tensor(mean_states)}, tmp)
     tmp.replace(cache)
     return readout, info, mean_states
 
@@ -392,9 +395,9 @@ def ensemble_val_rollout(ens: ProbabilisticGRUEnsemble, val: dict,
             truth = future[i:i + b, k - 1]           # B,48
             for lvl, (lo_q, hi_q) in levels.items():
                 lo = np.quantile(samples, lo_q, axis=1)
-                hi = np.quantile(samples, hi_q, axis=1)
+                hi_v = np.quantile(samples, hi_q, axis=1)
                 cover_hit[lvl][hi] += ((truth >= lo)
-                                        & (truth <= hi)).sum(0)
+                                        & (truth <= hi_v)).sum(0)
             cover_n[hi] += b
             pit = (samples <= truth[:, None, :]).mean(1)  # B,48
             for g, idx in GROUP_IDX.items():
