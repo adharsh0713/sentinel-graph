@@ -24,7 +24,11 @@ REGISTRY_PATH = ROOT / "models/registry.json"
 AUDIT_PATH = ROOT / "logs/model_switch_audit.jsonl"
 SHADOW_LOG_PATH = ROOT / "logs/shadow_comparison.jsonl"
 STATUSES = ("champion", "shadow", "candidate", "retired")
-SERVABLE_KINDS = ("sentinelnet_ensemble", "lstm", "gru")
+SERVABLE_KINDS = ("sentinelnet_ensemble", "lstm", "gru",
+                  "probabilistic_gru_transition")
+#: Challenger identity (Stage 6). Candidate only; never the default,
+#: promotion blocked until ADR-0077 sealed evidence exists.
+PROBGRU_ID = "probabilistic_gru_transition"
 
 
 def sha256_file(path: Path) -> str:
@@ -132,8 +136,101 @@ def build_default_registry() -> dict:
             "provenance": {"adr": ["0022"]},
         },
     ]
+    probgru = build_probgru_entry()
+    if probgru is not None:
+        entries.append(probgru)
     return {"schema_version": 1, "champion_id": "sentinelnet-ens5-v1",
             "previous_champion_id": "lstm10-rollback", "entries": entries}
+
+
+def build_probgru_entry() -> dict | None:
+    """Registry entry for the probabilistic-GRU challenger.
+
+    Separate identity ``probabilistic_gru_transition``, candidate
+    status, host contract + schema hash + dynamics evidence carried
+    explicitly (audit Section 2 gap). Metrics are dev-only and
+    labelled as such; there is deliberately no ``mean_test_f1``
+    (exposed test never loaded, sealed data does not exist), so the
+    promotion gate cannot pass. Champion entry/default untouched.
+    """
+    manifest_path = ROOT / "models/probabilistic_gru/manifest.json"
+    if not manifest_path.exists():
+        return None
+    manifest = json.loads(manifest_path.read_text())
+    dynamics_evidence = {
+        "report": "reports/probabilistic_gru_dev_evaluation.json",
+        "surface": "dev (train+val) exploratory, not sealed",
+        "sealed_status": "INCONCLUSIVE_blocked_no_sealed_data",
+    }
+    metrics = {"dev_only": True,
+               "note": "exploratory dev metrics; no exposed-test or "
+                       "sealed metrics exist"}
+    report_path = ROOT / "reports/probabilistic_gru_dev_evaluation.json"
+    if report_path.exists():
+        report = json.loads(report_path.read_text())
+        dyn = report["dynamics"]
+        dynamics_evidence.update({
+            "transition_mae_mean_steps_1_2_4_compact23":
+                dyn["transition_mae_mean_steps_1_2_4_compact23"],
+            "strongest_simple_baseline":
+                dyn["strongest_simple_baseline_named_on_dev"],
+            "relative_improvement_vs_strongest":
+                dyn["relative_improvement_vs_strongest"],
+            "day_clustered_ci95_relative_improvement":
+                dyn["day_clustered_ci_relative_improvement_vs_ridge_ar"]
+                ["ci95"],
+        })
+        metrics.update({
+            "dev_mean_pr_auc": report["risk"]["probabilistic_gru"]
+            ["mean_pr_auc"],
+            "dev_mean_pr_auc_matched_lr": report["risk"]
+            ["matched_lr_490"]["mean_pr_auc"],
+            "dev_mean_pr_auc_diff_vs_lr": report["risk"]
+            ["mean_pr_auc_diff_challenger_minus_lr"],
+            "onsets_dev_descriptive": {
+                "total": report["onset"]["events_total"],
+                "caught_before_onset_any_horizon":
+                    report["onset"]["caught_before_onset_any_horizon"],
+            },
+        })
+    return {
+        "id": PROBGRU_ID,
+        "version": manifest["version"],
+        "kind": "probabilistic_gru_transition",
+        "status": "candidate",
+        "artifacts": [_artifact(f"models/probabilistic_gru/{m['file']}")
+                      for m in manifest["members"]]
+                     + [_artifact("models/probabilistic_gru/manifest.json")],
+        "contract": {"sequence_length": 10, "state_seconds": 30,
+                     "aggregate_features": 24, "host_features": 24,
+                     "mask_feature": "host_coverage_mask (conditioned, "
+                                     "never generated)",
+                     "horizons_seconds": [30, 60, 120, 300],
+                     "schema_version": manifest["schema_version"],
+                     "schema_sha256": manifest["schema_sha256"],
+                     "config_sha256": manifest["config_sha256"],
+                     "degraded_mode": "per-state mask; host imputed "
+                                      "where mask 0, labelled degraded"},
+        "schema_sha256": manifest["schema_sha256"],
+        "dynamics_evidence": dynamics_evidence,
+        "thresholds_by_horizon_seconds": {},
+        "metrics": metrics,
+        "caveats": [
+            "Candidate/research only; champion sentinelnet-ens5-v1 "
+            "unchanged and still serving by default",
+            "No sealed evaluation exists (ADR-0077 addendum "
+            "required); promotion gate cannot pass",
+            "Dev dynamics lose to ridge AR (-1.5%, CI includes 0); "
+            "pooled dev risk diff vs matched LR is in-sample "
+            "dominated and validation days trail LR (Stage 4 "
+            "report); recorded as a bound",
+            "No onset/early-warning or MITRE-stage claim",
+        ],
+        "provenance": {"adr": ["0076", "0077"],
+                       "design": "docs/research/probabilistic_gru_design.md",
+                       "dev_report": "docs/research/probabilistic_gru_dev_report.md",
+                       "dev_evaluation": "docs/research/probabilistic_gru_dev_evaluation.md"},
+    }
 
 
 class RegistryError(Exception):
@@ -245,7 +342,36 @@ class ModelRegistry:
             q = m.get("quiet_day_h1_f1_mean")
             checks["quiet_at_least_champion"] = bool(
                 isinstance(q, (int, float)) and q >= champ_quiet)
-        checks["onsets_reported"] = "onsets" in m
+        checks["onsets_reported"] = "onsets" in m or \
+            "onsets_dev_descriptive" in m
+        # Stage 6 extension (audit Section 2 / ADR-0076): a
+        # 49-schema dynamics challenger must prove its host
+        # contract, schema hash, and dynamics evidence, and cannot
+        # promote without sealed evidence. Other kinds are
+        # unaffected (checks pass as not-applicable).
+        if entry.get("kind") == "probabilistic_gru_transition":
+            checks["host_contract"] = c.get("host_features") == 24
+            schema_hash = entry.get("schema_sha256")
+            checks["schema_hash"] = bool(
+                isinstance(schema_hash, str)
+                and len(schema_hash) == 64
+                and c.get("schema_sha256") == schema_hash)
+            evidence = entry.get("dynamics_evidence") or {}
+            checks["dynamics_evidence"] = bool(
+                evidence.get("report")
+                and evidence.get("strongest_simple_baseline")
+                and isinstance(
+                    evidence.get("relative_improvement_vs_strongest"),
+                    (int, float)))
+            checks["sealed_evidence"] = bool(
+                evidence.get("sealed_status") == "passed"
+                and isinstance(m.get("sealed_mean_pr_auc"),
+                               (int, float)))
+        else:
+            checks["host_contract"] = True
+            checks["schema_hash"] = True
+            checks["dynamics_evidence"] = True
+            checks["sealed_evidence"] = True
         return {"passed": all(checks.values()), "checks": checks,
                 "champion_id": champ["id"], "candidate_id": entry["id"]}
 
@@ -391,6 +517,8 @@ class ShadowScorer:
                     f"{entry['contract'].get('sequence_length')} != 10")
             if entry["kind"] in ("gru", "lstm"):
                 self._scorer = _AggregateScorer(entry, self.registry.root)
+            elif entry["kind"] == "probabilistic_gru_transition":
+                self._scorer = _ProbGRUAdapter(entry, self.registry.root)
             elif entry["kind"] == "sentinelnet_ensemble":
                 from src.pipeline.champion import ChampionEngine
                 engine = ChampionEngine()
@@ -511,12 +639,99 @@ class _GenericServingEngine:
         }
 
 
+class _ProbGRUAdapter:
+    """Explicit-selection adapter for the probabilistic-GRU challenger.
+
+    Never the default: only constructed when a caller names the
+    challenger (CLI --model, shadow config). Promotion remains
+    gated on sealed evidence that does not exist yet.
+    """
+
+    def __init__(self, entry, root=ROOT, trajectories=32, seed=0):
+        import numpy as np
+        from src.pipeline.probabilistic_gru import (
+            ProbabilisticGRUEnsemble)
+        self.entry = entry
+        self.version = entry["version"]
+        self.identity = entry["id"]
+        self.trajectories = trajectories
+        self.seed = seed
+        self._np = np
+        self.ensemble = ProbabilisticGRUEnsemble.load(
+            root / "models/probabilistic_gru")
+        self.thresholds = {}
+
+    def _history_masks(self, sequence, host_features):
+        np = self._np
+        agg = np.asarray(sequence, dtype=np.float32)
+        if agg.shape != (10, 24):
+            raise ValueError(f"expected (10,24) aggregate, got {agg.shape}")
+        history = np.zeros((10, 48), np.float32)
+        history[:, :24] = agg
+        if host_features is None:
+            masks = np.zeros(10, np.float32)
+        else:
+            host = np.asarray(host_features, dtype=np.float32)
+            if host.shape != (10, 24):
+                raise ValueError(
+                    f"expected (10,24) host, got {host.shape}")
+            history[:, 24:] = host
+            masks = np.ones(10, np.float32)
+        return history, masks
+
+    def risks(self, sequence, host_features=None):
+        history, masks = self._history_masks(sequence, host_features)
+        result = self.ensemble.rollout(
+            history, masks, trajectories=self.trajectories,
+            seed=self.seed)
+        return {f"{h}s_ahead": float(result.risk_mean[i])
+                for i, h in enumerate((30, 60, 120, 300))}
+
+    def predict(self, sequence, host_features=None):
+        history, masks = self._history_masks(sequence, host_features)
+        result = self.ensemble.rollout(
+            history, masks, trajectories=self.trajectories,
+            seed=self.seed)
+        horizons = (30, 60, 120, 300)
+        return {
+            "model": {"name": self.identity, "version": self.version,
+                      "members": len(self.ensemble.members),
+                      "degraded": bool(result.degraded),
+                      "degraded_reason": result.degraded_reason or None,
+                      "candidate_only": True,
+                      "schema_sha256": result.schema_sha256},
+            "forecast_horizons": {
+                f"{h}s_ahead": float(result.risk_mean[i])
+                for i, h in enumerate(horizons)},
+            "risk_quantiles": {
+                f"{h}s": {"q10": float(result.risk_q10[i]),
+                          "q90": float(result.risk_q90[i])}
+                for i, h in enumerate(horizons)},
+            "onset_risk_by_horizon": {
+                f"{h}s": float(result.onset_risk_mean[i])
+                for i, h in enumerate(horizons)},
+            "intensity_by_horizon": {
+                f"{h}s": float(result.intensity_mean[i])
+                for i, h in enumerate(horizons)},
+            "abstain_by_horizon": {
+                f"{h}s": bool(result.abstain[i])
+                for i, h in enumerate(horizons)},
+            "abstain_reason": result.abstain_reason,
+            "clipping_rate": result.clipping_rate,
+            "caveats": "Candidate challenger, explicit selection "
+                       "only; sustained-risk forecasting, no "
+                       "early-warning claim; no sealed evidence.",
+        }
+
+
 def make_serving_engine(entry, root=ROOT):
     """Instantiate serving engine for a registry entry (integrity first
     is caller's job via ModelRegistry.verify)."""
     if entry["kind"] == "sentinelnet_ensemble":
         from src.pipeline.champion import ChampionEngine
         return ChampionEngine()
+    if entry["kind"] == "probabilistic_gru_transition":
+        return _ProbGRUAdapter(entry, root)
     if entry["kind"] == "lstm" and entry["id"] == "lstm10-rollback":
         from src.pipeline.m2_inference import ForecastEngine
         engine = ForecastEngine()

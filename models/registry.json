@@ -322,6 +322,108 @@
           "0022"
         ]
       }
+    },
+    {
+      "id": "probabilistic_gru_transition",
+      "version": "probgru-ens5-v1",
+      "kind": "probabilistic_gru_transition",
+      "status": "candidate",
+      "artifacts": [
+        {
+          "path": "models/probabilistic_gru/member_seed42.pt",
+          "sha256": "257c1ae8a0187bde1eb300df0c744a92ed0a5e3b01e90d0f9517b4dafd173645",
+          "exists": true
+        },
+        {
+          "path": "models/probabilistic_gru/member_seed1.pt",
+          "sha256": "527c70f21d14f6b004c3fa4061830b7374369d459bb758471fc8030b59a111d8",
+          "exists": true
+        },
+        {
+          "path": "models/probabilistic_gru/member_seed7.pt",
+          "sha256": "f3e1e588b5561b4ac85f9a7ae41398e16a035f25b5f737736b496ae6bffba526",
+          "exists": true
+        },
+        {
+          "path": "models/probabilistic_gru/member_seed123.pt",
+          "sha256": "21ef0d25056bb36ae32e95e4a830c25d9ac67bf9c7e38a8758a60d7de1f111cc",
+          "exists": true
+        },
+        {
+          "path": "models/probabilistic_gru/member_seed2024.pt",
+          "sha256": "341138c51850347d8ad80ae67076621348ce9ba47704a7a787457a03b0471313",
+          "exists": true
+        },
+        {
+          "path": "models/probabilistic_gru/manifest.json",
+          "sha256": "7323bcee979797f5caf3b01bd069576150bc03dd8a2e364a69e83d51d4aa02f4",
+          "exists": true
+        }
+      ],
+      "contract": {
+        "sequence_length": 10,
+        "state_seconds": 30,
+        "aggregate_features": 24,
+        "host_features": 24,
+        "mask_feature": "host_coverage_mask (conditioned, never generated)",
+        "horizons_seconds": [
+          30,
+          60,
+          120,
+          300
+        ],
+        "schema_version": 1,
+        "schema_sha256": "a9b329ba579cb51bdf89ac533de52e97d1edfb42c1dd3cc674816ba6e0c785bb",
+        "config_sha256": "e9dbcd33e97fae12ceffbdd83a695f4e62bf1383c641d2e2a6e78f837770eb50",
+        "degraded_mode": "per-state mask; host imputed where mask 0, labelled degraded"
+      },
+      "schema_sha256": "a9b329ba579cb51bdf89ac533de52e97d1edfb42c1dd3cc674816ba6e0c785bb",
+      "dynamics_evidence": {
+        "report": "reports/probabilistic_gru_dev_evaluation.json",
+        "surface": "dev (train+val) exploratory, not sealed",
+        "sealed_status": "INCONCLUSIVE_blocked_no_sealed_data",
+        "transition_mae_mean_steps_1_2_4_compact23": {
+          "persistence": 0.4678962033803232,
+          "damped_persistence": 0.4627008731292086,
+          "train_mean": 0.6314163453884033,
+          "time_of_day": 0.6026623325641374,
+          "ridge_ar": 0.41847382034170844,
+          "probabilistic_gru": 0.42473787683521974
+        },
+        "strongest_simple_baseline": "ridge_ar",
+        "relative_improvement_vs_strongest": -0.014968813314047544,
+        "day_clustered_ci95_relative_improvement": [
+          -0.058512230407463034,
+          0.03847059136234952
+        ]
+      },
+      "thresholds_by_horizon_seconds": {},
+      "metrics": {
+        "dev_only": true,
+        "note": "exploratory dev metrics; no exposed-test or sealed metrics exist",
+        "dev_mean_pr_auc": 0.8250258002992323,
+        "dev_mean_pr_auc_matched_lr": 0.7465825681436928,
+        "dev_mean_pr_auc_diff_vs_lr": 0.0784432321555395,
+        "onsets_dev_descriptive": {
+          "total": 213,
+          "caught_before_onset_any_horizon": 40
+        }
+      },
+      "caveats": [
+        "Candidate/research only; champion sentinelnet-ens5-v1 unchanged and still serving by default",
+        "No sealed evaluation exists (ADR-0077 addendum required); promotion gate cannot pass",
+        "Dev dynamics lose to ridge AR (-1.5%, CI includes 0); pooled dev risk diff vs matched LR is in-sample dominated and validation days trail LR (Stage 4 report); recorded as a bound",
+        "No onset/early-warning or MITRE-stage claim"
+      ],
+      "provenance": {
+        "adr": [
+          "0076",
+          "0077"
+        ],
+        "design": "docs/research/probabilistic_gru_design.md",
+        "dev_report": "docs/research/probabilistic_gru_dev_report.md",
+        "dev_evaluation": "docs/research/probabilistic_gru_dev_evaluation.md"
+      }
     }
   ]
 }
