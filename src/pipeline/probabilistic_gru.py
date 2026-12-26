@@ -158,37 +158,33 @@ def scheduled_sampling_p(epoch: int, p_start: float = 0.0,
 
 
 # ------------------------------------------------------------- transforms --
+_GROUP_MASK = {g: torch.tensor(
+    [GROUP_OF[n] == g for n in FEATURES]) for g in "ABCD"}
+
+
 def phi_transform(x: torch.Tensor) -> torch.Tensor:
     """Raw (..., 48) -> transformed space (unstandardised)."""
-    out = torch.empty_like(x, dtype=torch.float32)
-    for g, idx in GROUP_IDX.items():
-        v = x[..., idx].float()
-        if g == "A":
-            out[..., idx] = torch.log1p(v.clamp(min=0.0))
-        elif g == "B":
-            c = v.clamp(BETA_EPS, 1.0 - BETA_EPS)
-            out[..., idx] = torch.log(c) - torch.log1p(-c)
-        elif g == "C":
-            out[..., idx] = v.clamp(min=0.0)
-        else:  # D
-            c = (v / 2.0).clamp(BETA_EPS, 1.0 - BETA_EPS)
-            out[..., idx] = torch.log(c) - torch.log1p(-c)
+    v = x.float()
+    logit_b = torch.log(v.clamp(BETA_EPS, 1.0 - BETA_EPS)) - torch.log1p(
+        -v.clamp(BETA_EPS, 1.0 - BETA_EPS))
+    half = (v / 2.0).clamp(BETA_EPS, 1.0 - BETA_EPS)
+    logit_d = torch.log(half) - torch.log1p(-half)
+    out = torch.where(_GROUP_MASK["A"], torch.log1p(v.clamp(min=0.0)),
+                      v.clamp(min=0.0))          # A log1p, C identity
+    out = torch.where(_GROUP_MASK["B"], logit_b, out)
+    out = torch.where(_GROUP_MASK["D"], logit_d, out)
     return out
 
 
 def phi_inverse(z: torch.Tensor) -> torch.Tensor:
     """Transformed (unstandardised) -> raw, projected to support."""
-    out = torch.empty_like(z, dtype=torch.float32)
-    for g, idx in GROUP_IDX.items():
-        v = z[..., idx].float()
-        if g == "A":
-            out[..., idx] = torch.expm1(v.clamp(max=30.0)).clamp(min=0.0)
-        elif g == "B":
-            out[..., idx] = torch.sigmoid(v)
-        elif g == "C":
-            out[..., idx] = v.clamp(min=0.0)
-        else:
-            out[..., idx] = 2.0 * torch.sigmoid(v)
+    v = z.float()
+    out = torch.where(
+        _GROUP_MASK["A"],
+        torch.expm1(v.clamp(max=30.0)).clamp(min=0.0),
+        v.clamp(min=0.0))                        # A expm1, C identity
+    out = torch.where(_GROUP_MASK["B"], torch.sigmoid(v), out)
+    out = torch.where(_GROUP_MASK["D"], 2.0 * torch.sigmoid(v), out)
     return out
 
 
@@ -252,7 +248,7 @@ def _gamma_sample(shape: torch.Tensor,
     c = 1.0 / torch.sqrt(9.0 * d)
     out = torch.zeros_like(a)
     pending = torch.ones_like(a, dtype=torch.bool)
-    for _ in range(200):
+    for _ in range(60):
         if not bool(pending.any()):
             break
         x = torch.randn(a.shape, generator=generator)
@@ -316,13 +312,20 @@ class ProbabilisticGRU(nn.Module):
             layers += [nn.Linear(d, h), nn.ReLU(), nn.Dropout(dropout)]
             d = h
         self.head_mlp = nn.Sequential(*layers)
-        # Parameter slices in FEATURES order.
+        # Parameter layout is group-major (A block, B block, C block,
+        # D block; each row-major (n_group, width)) for vectorised
+        # NLL/sampling. _slices[j] still locates feature j's params.
+        self._group_slices: dict[str, slice] = {}
         self._slices: dict[int, slice] = {}
         pos = 0
-        for j, name in enumerate(FEATURES):
-            w = PARAM_WIDTH[GROUP_OF[name]]
-            self._slices[j] = slice(pos, pos + w)
-            pos += w
+        for g in "ABCD":
+            idx = GROUP_IDX[g]
+            w = PARAM_WIDTH[g]
+            self._group_slices[g] = slice(pos, pos + len(idx) * w)
+            for local, j in enumerate(idx):
+                self._slices[j] = slice(pos + local * w,
+                                        pos + (local + 1) * w)
+            pos += len(idx) * w
         self.param_dim = pos
         self.head_out = nn.Linear(d, self.param_dim)
         # Learned per-feature Student-t dof (Groups A/C), clamped.
@@ -384,8 +387,8 @@ class ProbabilisticGRU(nn.Module):
         nll = torch.empty_like(x_raw, dtype=torch.float32)
         phi = phi_transform(x_raw)
         for g, idx in GROUP_IDX.items():
-            cols = [self._slices[j] for j in idx]
-            p = torch.stack([params[:, s] for s in cols], 1)  # B,n,w
+            p = params[:, self._group_slices[g]].reshape(
+                params.shape[0], len(idx), PARAM_WIDTH[g])
             x = x_raw[:, idx].float()
             if g in ("A", "C"):
                 pi_logit, mu, log_sigma = p[..., 0], p[..., 1], \
@@ -457,48 +460,48 @@ class ProbabilisticGRU(nn.Module):
     def sample(self, params: torch.Tensor,
                generator: torch.Generator) -> torch.Tensor:
         """Sample raw states (B, 48) from params (B, param_dim)."""
-        out = torch.empty(params.shape[0], 48)
-        for g, idx in GROUP_IDX.items():
-            cols = [self._slices[j] for j in idx]
-            p = torch.stack([params[:, s] for s in cols], 1)
-            if g in ("A", "C"):
-                pi = torch.sigmoid(p[..., 0])
-                mu, sigma = p[..., 1], p[..., 2].clamp(-3.0, 2.0).exp()
-                nu = self._nu(idx).detach().unsqueeze(0).expand_as(mu)
-                normal = torch.randn(mu.shape, generator=generator)
-                chi2 = 2.0 * _gamma_sample(nu / 2.0, generator)
-                z = mu + sigma * normal / torch.sqrt(chi2 / nu)
-                phi = z * self.phi_std[idx] + self.phi_mean[idx]
-                if g == "A":
-                    val = torch.expm1(phi.clamp(max=30.0)).clamp(min=0.0)
-                else:
-                    val = phi.clamp(min=0.0)
-                is_zero = torch.rand(mu.shape, generator=generator) < pi
-                out[:, idx] = torch.where(is_zero, torch.zeros_like(val),
-                                          val)
-            elif g == "B":
-                pi = F.softmax(p[..., :3], -1)
-                mu = torch.sigmoid(p[..., 3]).clamp(1e-4, 1 - 1e-4)
-                kappa = F.softplus(p[..., 4]) + 2.0
-                alpha = (mu * kappa).clamp(min=0.01)
-                beta = ((1 - mu) * kappa).clamp(min=0.01)
-                interior = _beta_sample(alpha, beta, generator)
-                u = torch.rand(mu.shape, generator=generator)
-                val = torch.where(
-                    u < pi[..., 0], torch.zeros_like(mu),
-                    torch.where(u > 1.0 - pi[..., 2],
-                                torch.ones_like(mu), interior))
-                out[:, idx] = val
-            else:
-                pi0 = torch.sigmoid(p[..., 0])
-                mu = torch.sigmoid(p[..., 1]).clamp(1e-4, 1 - 1e-4)
-                kappa = F.softplus(p[..., 2]) + 2.0
-                alpha = (mu * kappa).clamp(min=0.01)
-                beta = ((1 - mu) * kappa).clamp(min=0.01)
-                val = 2.0 * _beta_sample(alpha, beta, generator)
-                is_zero = torch.rand(mu.shape, generator=generator) < pi0
-                out[:, idx] = torch.where(is_zero, torch.zeros_like(val),
-                                          val)
+        batch = params.shape[0]
+        out = torch.empty(batch, 48)
+        # Groups A+C share the ZI Student-t form: sample jointly.
+        ac_idx = GROUP_IDX["A"] + GROUP_IDX["C"]
+        p_ac = torch.cat([
+            params[:, self._group_slices["A"]].reshape(batch, 16, 3),
+            params[:, self._group_slices["C"]].reshape(batch, 13, 3)], 1)
+        pi = torch.sigmoid(p_ac[..., 0])
+        mu, sigma = p_ac[..., 1], p_ac[..., 2].clamp(-3.0, 2.0).exp()
+        nu = torch.cat([self._nu(GROUP_IDX["A"]),
+                        self._nu(GROUP_IDX["C"])]).detach().unsqueeze(0)
+        nu = nu.expand_as(mu)
+        normal = torch.randn(mu.shape, generator=generator)
+        chi2 = 2.0 * _gamma_sample(nu / 2.0, generator)
+        z = mu + sigma * normal / torch.sqrt(chi2 / nu)
+        phi = z * self.phi_std[ac_idx] + self.phi_mean[ac_idx]
+        val = phi.clamp(min=0.0)
+        val[:, :16] = torch.expm1(phi[:, :16].clamp(max=30.0)).clamp(min=0.0)
+        is_zero = torch.rand(mu.shape, generator=generator) < pi
+        out[:, ac_idx] = torch.where(is_zero, torch.zeros_like(val), val)
+        # Groups B+D share Beta sampling (D scaled by 2, zero-inflated).
+        p_b = params[:, self._group_slices["B"]].reshape(batch, 18, 5)
+        p_d = params[:, self._group_slices["D"]].reshape(batch, 1, 3)
+        mu_b = torch.sigmoid(p_b[..., 3]).clamp(1e-4, 1 - 1e-4)
+        kappa_b = F.softplus(p_b[..., 4]) + 2.0
+        mu_d = torch.sigmoid(p_d[..., 1]).clamp(1e-4, 1 - 1e-4)
+        kappa_d = F.softplus(p_d[..., 2]) + 2.0
+        mu_all = torch.cat([mu_b, mu_d], 1)
+        kappa_all = torch.cat([kappa_b, kappa_d], 1)
+        alpha = (mu_all * kappa_all).clamp(min=0.01)
+        beta = ((1 - mu_all) * kappa_all).clamp(min=0.01)
+        interior = _beta_sample(alpha, beta, generator)
+        pi_b = F.softmax(p_b[..., :3], -1)
+        u = torch.rand(mu_b.shape, generator=generator)
+        out[:, GROUP_IDX["B"]] = torch.where(
+            u < pi_b[..., 0], torch.zeros_like(mu_b),
+            torch.where(u > 1.0 - pi_b[..., 2], torch.ones_like(mu_b),
+                        interior[:, :18]))
+        pi0_d = torch.sigmoid(p_d[..., 0])
+        is_zero_d = torch.rand(mu_d.shape, generator=generator) < pi0_d
+        out[:, GROUP_IDX["D"]] = torch.where(
+            is_zero_d, torch.zeros_like(mu_d), 2.0 * interior[:, 18:])
         return out
 
     def deterministic_state(self, params: torch.Tensor) -> torch.Tensor:
@@ -510,8 +513,8 @@ class ProbabilisticGRU(nn.Module):
         """
         out = torch.empty(params.shape[0], 48)
         for g, idx in GROUP_IDX.items():
-            cols = [self._slices[j] for j in idx]
-            p = torch.stack([params[:, s] for s in cols], 1)
+            p = params[:, self._group_slices[g]].reshape(
+                params.shape[0], len(idx), PARAM_WIDTH[g])
             if g in ("A", "C"):
                 pi = torch.sigmoid(p[..., 0])
                 phi = p[..., 1] * self.phi_std[idx] + self.phi_mean[idx]
@@ -815,7 +818,7 @@ def stage_a_loss(model: ProbabilisticGRU, seq: torch.Tensor,
     total_steps = seq.shape[1]
     # --- teacher-forced / scheduled-sampling pass over states 0..18
     h = prev_phi = None
-    one_step = []
+    one_step_h = []
     for t in range(total_steps - 1):
         x_in = seq[:, t]
         if t >= hist_len and p_ss > 0:
@@ -831,18 +834,21 @@ def stage_a_loss(model: ProbabilisticGRU, seq: torch.Tensor,
         x_in = model.apply_mask_imputation(x_in, masks[:, t])
         h, prev_phi = model.step(x_in, masks[:, t], h, prev_phi)
         if t >= hist_len - 1:
-            one_step.append(model.weighted_nll(model.params_from_h(h),
-                                               seq[:, t + 1]))
-    l_1step = torch.stack(one_step).mean()
+            one_step_h.append(h)
+    # Head + NLL batched over the 10 scored steps (same objective).
+    h_all = torch.stack(one_step_h, 1).reshape(-1, model.hidden)
+    params_all = model.params_from_h(h_all)
+    targets_all = seq[:, hist_len:].reshape(-1, 48)
+    l_1step = model.weighted_nll(params_all, targets_all)
     # --- sampled free-running rollout from observed history
     hist = seq[:, :hist_len].clone()
     for t in range(hist_len):
         hist[:, t] = model.apply_mask_imputation(hist[:, t], masks[:, t])
     h, prev_phi = model.encode_history(hist, masks[:, :hist_len])
-    roll = []
+    roll_params = []
     for k in range(1, total_steps - hist_len + 1):
         params = model.params_from_h(h)
-        roll.append(model.weighted_nll(params, seq[:, hist_len - 1 + k]))
+        roll_params.append(params)
         with torch.no_grad():
             x_next = model.sample(params.detach(), generator)
             x_next, _ = model.project(x_next)
@@ -850,7 +856,9 @@ def stage_a_loss(model: ProbabilisticGRU, seq: torch.Tensor,
                 x_next, masks[:, hist_len - 1 + k])
         h, prev_phi = model.step(x_next, masks[:, hist_len - 1 + k], h,
                                  prev_phi)
-    l_roll = torch.stack(roll).mean()
+    l_roll = model.weighted_nll(
+        torch.stack(roll_params, 1).reshape(-1, model.param_dim),
+        seq[:, hist_len:].reshape(-1, 48))
     loss = l_1step + lambda_roll * l_roll
     return loss, {"l_1step": float(l_1step.detach()),
                   "l_roll": float(l_roll.detach())}
