@@ -6,7 +6,9 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.pipeline.host_graph import NODE_FEATURES, build_day, state_index  # noqa: E402
+from src.pipeline.host_graph import (  # noqa: E402
+    DEFAULT_INTERNAL_CIDRS, NODE_FEATURES, build_day, is_internal,
+    normalise_internal_cidrs, state_index)
 
 
 class TestHostGraph(unittest.TestCase):
@@ -17,6 +19,46 @@ class TestHostGraph(unittest.TestCase):
         epoch_08ast = calendar.timegm((2018, 2, 14, 12, 0, 0, 0, 0, 0))
         self.assertEqual(state_index(epoch_08ast, 8 * 3600), 0)
         self.assertEqual(state_index(epoch_13ast, 8 * 3600), 600)
+
+    def test_is_internal_default_preserves_training_network(self):
+        # ADR-0076: default must reproduce the historical
+        # ip.startswith("172.31.") behaviour exactly for valid IPv4.
+        self.assertEqual(DEFAULT_INTERNAL_CIDRS, ("172.31.0.0/16",))
+        for ip in ("172.31.0.1", "172.31.69.25", "172.31.255.255"):
+            self.assertTrue(is_internal(ip), ip)
+            self.assertTrue(ip.startswith("172.31."))
+        for ip in ("172.30.0.1", "172.32.0.1", "10.0.0.1",
+                   "192.168.1.1", "8.8.8.8"):
+            self.assertFalse(is_internal(ip), ip)
+            self.assertFalse(ip.startswith("172.31."))
+
+    def test_is_internal_explicit_cidrs(self):
+        cidrs = ("10.0.0.0/8", "192.168.50.0/24")
+        self.assertTrue(is_internal("10.20.30.40", cidrs))
+        self.assertTrue(is_internal("192.168.50.7", cidrs))
+        self.assertFalse(is_internal("192.168.51.7", cidrs))
+        # Training network is external once another network is named.
+        self.assertFalse(is_internal("172.31.69.25", cidrs))
+        # Host-bits-set and bare-address forms canonicalise.
+        self.assertEqual(normalise_internal_cidrs(["10.0.0.1/8"]),
+                         ("10.0.0.0/8",))
+        self.assertEqual(normalise_internal_cidrs(None),
+                         ("172.31.0.0/16",))
+
+    def test_is_internal_fail_safe(self):
+        # Unparseable address: external, never internal.
+        self.assertFalse(is_internal("not-an-ip"))
+        self.assertFalse(is_internal(""))
+        self.assertFalse(is_internal("172.31.999.1"))
+        # Empty/malformed config: loud error, not silent all-external.
+        with self.assertRaises(ValueError):
+            is_internal("10.0.0.1", ())
+        with self.assertRaises(ValueError):
+            normalise_internal_cidrs([])
+        with self.assertRaises(ValueError):
+            is_internal("10.0.0.1", ("banana/8",))
+        with self.assertRaises(ValueError):
+            build_day(Path("."), None, internal_cidrs=())
 
     def test_build_day_on_sample(self):
         root = Path(__file__).resolve().parents[1]

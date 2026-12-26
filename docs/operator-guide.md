@@ -192,6 +192,16 @@ Two different knobs, do not confuse them:
   skew is real, and closing it needs either scoping (implemented) or a
   full-coverage retrain through the promotion gate.
 
+The offline host-graph builder (`src/pipeline/host_graph.py`,
+`build_day(..., internal_cidrs=[...])` / `is_internal(ip, cidrs)`)
+takes the same explicit CIDR config (ADR-0076). Its default is the
+training network `172.31.0.0/16`, preserving existing dataset
+reproduction exactly; building features for any other network must
+pass that network's CIDRs, and an empty/malformed config is an error
+rather than silently classifying every host as external. The
+canonicalised CIDRs are returned in the builder result for
+provenance.
+
 Set `aggregate_from_packets: false` when aggregate comes from flow
 records and packets only feed the scoped host stream.
 

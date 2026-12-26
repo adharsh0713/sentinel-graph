@@ -1,7 +1,14 @@
 """Host-graph builder: per-host PCAP captures -> 30s graph snapshots.
 
-Nodes: internal hosts (172.31.0.0/16) observed in captures + one external
-supernode. Node features per 30s state summarise in/out volume, peer and
+Nodes: internal hosts observed in captures + one external supernode.
+Which addresses are internal is explicit configuration
+(``internal_cidrs``), defaulting to the CSE-CIC-IDS2018 training
+network ``172.31.0.0/16`` so existing dataset reproduction is
+unchanged (ADR-0076 pre-sealed fix: the previous implementation
+hardcoded the ``172.31.`` string prefix, which would silently
+classify every host of a new network as external). Building features
+for any other network MUST pass that network's CIDRs explicitly.
+Node features per 30s state summarise in/out volume, peer and
 port diversity, and TCP flag counts. Edges: directed internal->internal and
 external<->internal aggregates per state. Packets duplicated across host
 captures are deduplicated. Timestamp offset between PCAP epoch and the
@@ -10,9 +17,12 @@ processed-CSV state grid is estimated per day by profile correlation.
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import socket
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
+from typing import Iterable
 
 import dpkt
 import numpy as np
@@ -28,8 +38,65 @@ EDGE_FEATURES = ["packets", "bytes", "dst_ports", "syn", "rst", "mean_pkt_size"]
 EXTERNAL = "EXTERNAL"
 
 
-def is_internal(ip: str) -> bool:
-    return ip.startswith("172.31.")
+#: Training-network default. Preserves the exact pre-ADR-0076
+#: behaviour (``ip.startswith("172.31.")``) for every valid IPv4
+#: address, so existing datasets reproduce bit-for-bit.
+DEFAULT_INTERNAL_CIDRS: tuple[str, ...] = ("172.31.0.0/16",)
+
+
+@lru_cache(maxsize=64)
+def _parse_cidrs(cidrs: tuple[str, ...]) -> tuple:
+    if not cidrs:
+        # Fail-safe: an empty config would silently classify every
+        # host as external; that must be a loud configuration error,
+        # never a quiet feature change.
+        raise ValueError(
+            "internal_cidrs must name at least one CIDR; refusing to "
+            "classify every host as external")
+    networks = []
+    for cidr in cidrs:
+        # strict=False accepts host-bits-set forms ("10.0.0.1/8");
+        # malformed strings raise ValueError here, at config time.
+        networks.append(ipaddress.ip_network(cidr, strict=False))
+    return tuple(networks)
+
+
+def normalise_internal_cidrs(
+        internal_cidrs: Iterable[str] | None = None) -> tuple[str, ...]:
+    """Validate + canonicalise an internal-CIDR config.
+
+    ``None`` selects :data:`DEFAULT_INTERNAL_CIDRS` (dataset
+    reproduction). Raises ``ValueError`` on an empty or malformed
+    config rather than degrading silently.
+    """
+    cidrs = (DEFAULT_INTERNAL_CIDRS if internal_cidrs is None
+             else tuple(internal_cidrs))
+    return tuple(str(net) for net in _parse_cidrs(cidrs))
+
+
+def is_internal(ip: str,
+                internal_cidrs: Iterable[str] | None = None) -> bool:
+    """True iff ``ip`` lies in one of ``internal_cidrs``.
+
+    Default (``None``) is the training network 172.31.0.0/16,
+    identical to the historical hardcoded prefix for valid IPv4.
+    Fail-safe: an unparseable address is external (never internal);
+    an empty/malformed CIDR config raises ``ValueError``.
+    """
+    cidrs = (DEFAULT_INTERNAL_CIDRS if internal_cidrs is None
+             else tuple(internal_cidrs))
+    _parse_cidrs(cidrs)  # validate config even for a bad address
+    return _is_internal_cached(ip, cidrs)
+
+
+@lru_cache(maxsize=65536)
+def _is_internal_cached(ip: str, cidrs: tuple[str, ...]) -> bool:
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return False
+    return any(addr.version == net.version and addr in net
+               for net in _parse_cidrs(cidrs))
 
 
 def iter_packets(path: Path):
@@ -196,7 +263,18 @@ def alignment_correlation(counts, states) -> float:
     return float(np.corrcoef(np.log1p(counts), profile)[0, 1])
 
 
-def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | None = None):
+def build_day(day_dir: Path, states: pd.DataFrame,
+              node_index: dict[str, int] | None = None,
+              internal_cidrs: Iterable[str] | None = None):
+    """Build one day's host graph.
+
+    ``internal_cidrs`` names the internal network(s); ``None`` keeps
+    the training-network default (172.31.0.0/16) for dataset
+    reproduction. Any other network must pass its CIDRs explicitly
+    (ADR-0076); the canonicalised config is returned in the result
+    as ``internal_cidrs`` so provenance travels with the features.
+    """
+    cidrs = normalise_internal_cidrs(internal_cidrs)
     shift = -4 * 3600.0
     grid_start_tod = (states["timestamp"].iloc[0].hour * 3600
                       + states["timestamp"].iloc[0].minute * 60
@@ -206,9 +284,9 @@ def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | 
     if node_index is None:
         hosts = defaultdict(int)
         for _, src, dst, *_ in iter_day_packets(day_dir):
-            if is_internal(src):
+            if is_internal(src, cidrs):
                 hosts[src] += 1
-            if is_internal(dst):
+            if is_internal(dst, cidrs):
                 hosts[dst] += 1
         top = [h for h, _ in sorted(hosts.items(), key=lambda kv: -kv[1])[:255]]
         node_index = {h: i for i, h in enumerate(sorted(top))}
@@ -223,7 +301,7 @@ def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | 
     edges: dict[tuple, list] = {}
 
     def node_of(ip: str) -> int:
-        return node_index.get(ip, ext) if is_internal(ip) else ext
+        return node_index.get(ip, ext) if is_internal(ip, cidrs) else ext
 
     packet_count = 0
     state_counts = np.zeros(n_states, dtype=np.int64)
@@ -238,9 +316,9 @@ def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | 
         f[u, 1] += 1; f[u, 3] += length
         f[v, 0] += 1; f[v, 2] += length
         peers[(s, u, "out")].add(dst); peers[(s, v, "in")].add(src)
-        if not is_internal(dst):
+        if not is_internal(dst, cidrs):
             peers[(s, u, "out_ext")].add(dst)
-        if not is_internal(src):
+        if not is_internal(src, cidrs):
             peers[(s, v, "in_ext")].add(src)
         ports[(s, u, "src")].add(sport); ports[(s, v, "dst")].add(dport)
         if flags & dpkt.tcp.TH_SYN:
@@ -281,4 +359,5 @@ def build_day(day_dir: Path, states: pd.DataFrame, node_index: dict[str, int] | 
         "labels": labels, "intensity": intensity,
         "node_index": node_index, "offset_seconds": shift,
         "offset_correlation": alignment_correlation(state_counts, states), "packets": packet_count,
+        "internal_cidrs": list(cidrs),
     }
