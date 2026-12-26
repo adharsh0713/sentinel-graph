@@ -248,7 +248,7 @@ def day_cluster_ci_delta(day_deltas: dict, draws=10000, seed=42):
     return [float(np.quantile(boot, 0.025)), float(np.quantile(boot, 0.975))]
 
 
-def elastic_a_scores_parallel(train, val, workers=4):
+def elastic_a_scores_parallel(train, val, workers=2):
     """Stage 2/5 elastic-A recipe verbatim; only worker count differs
     (parallelism disclosed, results identical in kind)."""
     import multiprocessing as mp
