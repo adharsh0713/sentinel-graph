@@ -97,15 +97,15 @@ def read_flows(path: Path, chunksize: int = 250_000) -> tuple[pd.DataFrame, dict
     date_codes: dict[str, int] = {}
 
     def code(series: pd.Series, table: dict) -> np.ndarray:
-        values = series.to_numpy()
-        out = np.empty(len(values), dtype=np.int32)
-        for i, value in enumerate(values):
+        codes, uniques = pd.factorize(series.fillna(""))
+        mapped = np.empty(len(uniques), dtype=np.int32)
+        for i, value in enumerate(uniques):
             hit = table.get(value)
             if hit is None:
                 hit = len(table)
                 table[value] = hit
-            out[i] = hit
-        return out
+            mapped[i] = hit
+        return mapped[codes]
 
     for chunk in pd.read_csv(path, chunksize=chunksize, dtype=str,
                              low_memory=False):

@@ -116,9 +116,38 @@ def download_and_build() -> dict:
             print(f"{week}: {member} hashed, building states...",
                   flush=True)
             t0 = time.time()
-            flows, read_stats = read_flows(csv_path)
-            days, stats = build_states(flows)
-            del flows
+            week_npz = CACHE / f"{week}_states.npz"
+            week_json = CACHE / f"{week}_build.json"
+            if week_npz.exists() and week_json.exists():
+                saved = json.loads(week_json.read_text())
+                read_stats, stats = saved["read"], saved["build"]
+                z = np.load(week_npz)
+                days = {}
+                for key in z.files:
+                    date, field = key.split("|", 1)
+                    days.setdefault(date, {})[field] = z[key]
+                for day in days.values():
+                    day["family_counts"] = {
+                        f: day.pop(f"fam_{f}") for f in FAMILIES}
+                print(f"{week}: checkpoint hit", flush=True)
+            else:
+                flows, read_stats = read_flows(csv_path)
+                days, stats = build_states(flows)
+                del flows
+                arrays = {}
+                for date, day in days.items():
+                    arrays[f"{date}|X"] = day["X"]
+                    arrays[f"{date}|attack"] = day["attack"]
+                    arrays[f"{date}|intensity"] = day["intensity"]
+                    arrays[f"{date}|flow_count"] = day["flow_count"]
+                    arrays[f"{date}|attack_flow_count"] = \
+                        day["attack_flow_count"]
+                    for fam in FAMILIES:
+                        arrays[f"{date}|fam_{fam}"] = \
+                            day["family_counts"][fam]
+                np.savez_compressed(week_npz, **arrays)
+                week_json.write_text(json.dumps(
+                    {"read": read_stats, "build": stats}, indent=1))
             print(f"{week}: {read_stats} included={stats['dates_included']} "
                   f"excluded={stats['dates_excluded_span_rule']} "
                   f"({time.time() - t0:.0f}s)", flush=True)
