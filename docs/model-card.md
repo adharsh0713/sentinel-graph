@@ -217,6 +217,17 @@ and dev evidence is adverse (dynamics lose to ridge AR; validation
 risk trails matched LR). It is not promoted, not serving, and never
 the default; this card's champion, metrics, and limits are unchanged.
 
+The ridge-anchored residual-transition challenger (Programme 2,
+ADR-0079–0084) is likewise candidate/research only: dynamics
+validated on CSE dev and on fresh CIDDS-001 under a pre-frozen
+protocol (+8.0% transition MAE vs binding ridge baseline, CI
+excluding 0), but risk FAIL (hybrid below matched elastic-A;
+standalone only ties it), packet-value FAIL bound, quiet-state cost
+vs persistence, and no serving contract. The CIDDS-001 run is
+form-and-protocol confirmation in a second emulated environment —
+it does not create a sealed CSE partition, does not validate CSE
+weights or thresholds, and changes nothing on this card.
+
 ## Versioning and change control
 
 Champion changes require a new ADR, a manifest version bump, registry gate

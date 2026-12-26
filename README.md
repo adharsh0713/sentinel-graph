@@ -94,6 +94,21 @@ pooled-dev +0.078 in-sample dominated). Champion unchanged. Full
 record: `docs/research/probabilistic_gru_experiment_report.md`,
 `docs/research/challenger_promotion_assessment.md`.
 
+Residual-transition challenger (Programme 2, ADR-0079–0084,
+2026-12-26/27; candidate/research only, not promoted, never default):
+ridge-anchored residual dynamics beat ridge AR on CSE dev (+9.3%
+transition MAE, V3; V2 +10.0%) and again under a protocol frozen
+before data access on fresh CIDDS-001 (+8.0% vs binding baseline,
+day-clustered CI [+6.4%, +8.8%], 7 eval days) — dynamics gate PASS,
+reliability PASS. Risk gate FAIL (fresh hybrid 0.8429 vs elastic-A
+0.8843; standalone ties elastic-A), packet-value FAIL bound (no
+packet stream, ADR-0080), quiet-state MAE far worse than persistence.
+This is form-and-protocol confirmation in a second emulated
+environment, not a sealed CSE partition and not zero-shot weight
+transfer; champion, metrics, and limits above are unchanged. Full
+record: `docs/research/packet_aware_experiment_report.md`,
+`docs/research/final_promotion_assessment.md`.
+
 ## Product direction
 
 One console, no demo modes (ADR-0010). Live, recorded, and labelled test
