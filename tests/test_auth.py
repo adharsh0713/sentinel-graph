@@ -121,8 +121,15 @@ def test_rbac_matrix(api):
     assert _call(base, "POST", "/registry/rollback", viewer, {})[0] == 403
     assert _call(base, "GET", "/admin/tenants", viewer)[0] == 403
     # operator: ingest ok, tenant/key management + promote forbidden
+    # Stage 5 fail-safe: internal_cidrs is explicit live config.
     assert _call(base, "POST", "/live/start", operator,
-                 {"source": "flows"})[0] == 200
+                 {"source": "flows"})[0] == 400
+    assert _call(base, "POST", "/live/start", operator,
+                 {"source": "flows",
+                  "internal_cidrs": ["not-a-cidr"]})[0] == 400
+    assert _call(base, "POST", "/live/start", operator,
+                 {"source": "flows",
+                  "internal_cidrs": ["10.0.0.0/8"]})[0] == 200
     assert _call(base, "POST", "/admin/tenants", operator,
                  {"tenant_id": "evil"})[0] == 403
     assert _call(base, "POST", "/admin/keys", operator,
@@ -142,7 +149,8 @@ def test_cross_tenant_live_isolation(api):
     base, keys, _ = api
     acme_op, globex_viewer = keys[("acme", "operator")], keys[("globex", "viewer")]
     assert _call(base, "POST", "/live/start", acme_op,
-                 {"source": "flows"})[0] == 200
+                 {"source": "flows",
+                  "internal_cidrs": ["10.0.0.0/8"]})[0] == 200
     status, body = _call(base, "GET", "/live/status", globex_viewer)
     assert status == 200 and body["active"] is False
     assert body["tenant_id"] == "globex"

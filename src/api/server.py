@@ -466,9 +466,19 @@ class SentinelRequestHandler(BaseHTTPRequestHandler):
                     if source not in ("packets", "flows", "zeek", "cic"):
                         self._send_json(400, {"error": "source must be packets|flows|zeek|cic"})
                         return
+                    # Stage 5 fail-safe: internal CIDRs are explicit
+                    # live configuration. No silent training-network
+                    # default on a live deployment (audit Section 6);
+                    # missing/empty/malformed is a 400, never a
+                    # quiet all-external classification.
+                    if not payload.get("internal_cidrs"):
+                        self._send_json(400, {
+                            "error": "internal_cidrs is required for "
+                                     "/live/start (explicit live "
+                                     "configuration, no default)"})
+                        return
                     session["builder"] = LiveStateBuilder(
-                        internal_cidrs=payload.get(
-                            "internal_cidrs", ["172.31.0.0/16"]),
+                        internal_cidrs=payload["internal_cidrs"],
                         host_scope_cidrs=payload.get("host_scope_cidrs"),
                         aggregate_from_packets=payload.get(
                             "aggregate_from_packets", True),

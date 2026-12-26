@@ -180,9 +180,12 @@ default.
 Two different knobs, do not confuse them:
 
 - `internal_cidrs` — which addresses count as internal hosts for host
-  features. Default `172.31.0.0/16` (the training network). **Set this to
-  your network**; external peers collapse to one supernode for edge
-  counting, matching training semantics.
+  features. **Required on `/live/start`** (Stage 5 fail-safe: no silent
+  training-network default on a live deployment; missing, empty, or
+  malformed config is a 400). Set this to your network; external peers
+  collapse to one supernode for edge counting, matching training
+  semantics. The offline builders keep the `172.31.0.0/16` training
+  default for dataset reproduction only.
 - `host_scope_cidrs` — optionally restrict the host stream to packets
   involving these hosts, while the aggregate stream uses full capture.
   This matches the subset-capture distribution the champion's host
