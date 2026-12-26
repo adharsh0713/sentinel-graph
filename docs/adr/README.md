@@ -104,3 +104,5 @@ What this makes easier, what it makes harder, what we now owe.
 | [0073](0073-calibration-adaptive-transfer-results.md) | Adaptive calibration results — FAIL, not transferable without local labels | Accepted |
 | [0074](0074-final-test-run-predeclared.md) | Final test run predeclared — claims locked, nothing branches on outcome | Accepted |
 | [0075](0075-final-test-run-results.md) | Final test run results — serving recipe reported once, champion unchanged, no promotion | Accepted |
+| [0076](0076-probabilistic-gru-challenger-decision.md) | Probabilistic GRU challenger decision — one challenger, as an amendment, champion untouched | Accepted |
+| [0077](0077-probabilistic-gru-protocol-amendment.md) | Probabilistic GRU protocol amendment — architecture/schema/config/comparators/gates frozen before sealed access | Accepted |
