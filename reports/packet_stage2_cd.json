@@ -1,0 +1,337 @@
+{
+  "protocol": "ADR-0079 C/D bounded re-extraction; dev only; extract-process-discard; _tmp pcaps not used",
+  "sample_rule": "percentiles (20, 40, 60, 80), entry cap 134217728, total cap 1717986918",
+  "total_downloaded_bytes_this_run": 0,
+  "manifest": {
+    "Wednesday-14-02-2018": {
+      "zip_total_compressed": 39913267144,
+      "entries": [
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.66.56",
+          "percentile": 20,
+          "compressed_bytes": 37172381,
+          "uncompressed_bytes": 52978321,
+          "cached": true,
+          "packets_parsed": 154569,
+          "packets_in_grid": 154569
+        },
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.68.11",
+          "percentile": 40,
+          "compressed_bytes": 52780651,
+          "uncompressed_bytes": 73588251,
+          "cached": true,
+          "packets_parsed": 205479,
+          "packets_in_grid": 205479
+        },
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.68.10",
+          "percentile": 60,
+          "compressed_bytes": 67391630,
+          "uncompressed_bytes": 84974699,
+          "cached": true,
+          "packets_parsed": 194253,
+          "packets_in_grid": 194253
+        },
+        {
+          "name": "pcap/capPC1-172.31.67.104",
+          "percentile": 80,
+          "compressed_bytes": 126435872,
+          "uncompressed_bytes": 150742619,
+          "cached": true,
+          "packets_parsed": 215130,
+          "packets_in_grid": 215130
+        }
+      ]
+    },
+    "Thursday-15-02-2018": {
+      "zip_total_compressed": 41283296744,
+      "entries": [
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.64.85",
+          "percentile": 20,
+          "compressed_bytes": 35249947,
+          "uncompressed_bytes": 51360175,
+          "cached": true,
+          "packets_parsed": 166300,
+          "packets_in_grid": 166300
+        },
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.67.52",
+          "percentile": 40,
+          "compressed_bytes": 45024457,
+          "uncompressed_bytes": 62407418,
+          "cached": true,
+          "packets_parsed": 182318,
+          "packets_in_grid": 182318
+        },
+        {
+          "name": "pcap/capDESKTOP-AN3U28N-172.31.64.99",
+          "percentile": 60,
+          "compressed_bytes": 65874794,
+          "uncompressed_bytes": 79330106,
+          "cached": true,
+          "packets_parsed": 85695,
+          "packets_in_grid": 85695
+        },
+        {
+          "name": "pcap/UCAP172.31.69.25",
+          "percentile": 80,
+          "compressed_bytes": 120661078,
+          "uncompressed_bytes": 189153280,
+          "cached": true,
+          "packets_parsed": 421521,
+          "packets_in_grid": 421521
+        }
+      ]
+    },
+    "Friday-16-02-2018": {
+      "zip_total_compressed": 38535582681,
+      "entries": [
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.67.31",
+          "percentile": 20,
+          "compressed_bytes": 33054734,
+          "uncompressed_bytes": 47772311,
+          "cached": true,
+          "packets_parsed": 141378,
+          "packets_in_grid": 89931
+        },
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.66.37",
+          "percentile": 40,
+          "compressed_bytes": 40768421,
+          "uncompressed_bytes": 57972132,
+          "cached": true,
+          "packets_parsed": 170708,
+          "packets_in_grid": 96333
+        },
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.66.44",
+          "percentile": 60,
+          "compressed_bytes": 50300676,
+          "uncompressed_bytes": 68217561,
+          "cached": true,
+          "packets_parsed": 176667,
+          "packets_in_grid": 94791
+        },
+        {
+          "name": "pcap/capDESKTOP-AN3U28N-172.31.67.15",
+          "percentile": 80,
+          "compressed_bytes": 132505019,
+          "uncompressed_bytes": 150427465,
+          "cached": true,
+          "packets_parsed": 227260,
+          "packets_in_grid": 180598
+        }
+      ]
+    },
+    "Thursday-22-02-2018": {
+      "zip_total_compressed": 50240852661,
+      "entries": [
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.68.30",
+          "percentile": 20,
+          "compressed_bytes": 43731537,
+          "uncompressed_bytes": 59351759,
+          "cached": true,
+          "packets_parsed": 164977,
+          "packets_in_grid": 164977
+        },
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.67.48",
+          "percentile": 40,
+          "compressed_bytes": 77138224,
+          "uncompressed_bytes": 94756977,
+          "cached": true,
+          "packets_parsed": 193614,
+          "packets_in_grid": 193614
+        },
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.67.24",
+          "percentile": 60,
+          "compressed_bytes": 89138302,
+          "uncompressed_bytes": 113104974,
+          "cached": true,
+          "packets_parsed": 249546,
+          "packets_in_grid": 249546
+        },
+        {
+          "name": "pcap/capDESKTOP-AN3U28N-172.31.66.112",
+          "percentile": 80,
+          "compressed_bytes": 130326488,
+          "uncompressed_bytes": 151461615,
+          "cached": true,
+          "packets_parsed": 257676,
+          "packets_in_grid": 257676
+        }
+      ]
+    },
+    "Friday-23-02-2018": {
+      "zip_total_compressed": 59093837338,
+      "entries": [
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.64.92",
+          "percentile": 20,
+          "compressed_bytes": 50160084,
+          "uncompressed_bytes": 66565414,
+          "cached": true,
+          "packets_parsed": 178242,
+          "packets_in_grid": 178242
+        },
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.65.18",
+          "percentile": 40,
+          "compressed_bytes": 80154595,
+          "uncompressed_bytes": 99622973,
+          "cached": true,
+          "packets_parsed": 209728,
+          "packets_in_grid": 209728
+        },
+        {
+          "name": "pcap/capEC2AMAZ-O4EL3NG-172.31.66.48",
+          "percentile": 60,
+          "compressed_bytes": 94058366,
+          "uncompressed_bytes": 117079570,
+          "cached": true,
+          "packets_parsed": 254626,
+          "packets_in_grid": 254626
+        },
+        {
+          "name": "pcap/capDESKTOP-AN3U28N-172.31.66.54",
+          "percentile": 80,
+          "compressed_bytes": 133114243,
+          "uncompressed_bytes": 154618568,
+          "cached": true,
+          "packets_parsed": 247965,
+          "packets_in_grid": 247965
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "Wednesday-14-02-2018": {
+      "sampled_packets_in_grid": 769431,
+      "full_capture_packets_host_block": 84114064.0,
+      "packet_coverage_frac": 0.009147471462085104,
+      "compressed_byte_coverage_frac": 0.007109929963291907,
+      "states_ge_500_sampled_packets_frac": 0.3747697974217311,
+      "states_ge_100_sampled_packets_frac": 0.994475138121547,
+      "median_sampled_packets_per_state": 399.0,
+      "subwindows_nonempty_frac": 0.9935543278084714
+    },
+    "Thursday-15-02-2018": {
+      "sampled_packets_in_grid": 855834,
+      "full_capture_packets_host_block": 81156432.0,
+      "packet_coverage_frac": 0.010545485784786595,
+      "compressed_byte_coverage_frac": 0.006462911081314683,
+      "states_ge_500_sampled_packets_frac": 0.24825174825174826,
+      "states_ge_100_sampled_packets_frac": 0.8208041958041958,
+      "median_sampled_packets_per_state": 225.0,
+      "subwindows_nonempty_frac": 0.9223484848484849
+    },
+    "Friday-16-02-2018": {
+      "sampled_packets_in_grid": 461653,
+      "full_capture_packets_host_block": 53210216.0,
+      "packet_coverage_frac": 0.008676021912784567,
+      "compressed_byte_coverage_frac": 0.006659529508724182,
+      "states_ge_500_sampled_packets_frac": 0.31627906976744186,
+      "states_ge_100_sampled_packets_frac": 0.9472868217054263,
+      "median_sampled_packets_per_state": 339.0,
+      "subwindows_nonempty_frac": 0.9599483204134367
+    },
+    "Thursday-22-02-2018": {
+      "sampled_packets_in_grid": 865813,
+      "full_capture_packets_host_block": 105580232.0,
+      "packet_coverage_frac": 0.008200521855265482,
+      "compressed_byte_coverage_frac": 0.006774060012404773,
+      "states_ge_500_sampled_packets_frac": 0.39562443026435734,
+      "states_ge_100_sampled_packets_frac": 0.9826800364630811,
+      "median_sampled_packets_per_state": 415.0,
+      "subwindows_nonempty_frac": 0.9936189608021878
+    },
+    "Friday-23-02-2018": {
+      "sampled_packets_in_grid": 890561,
+      "full_capture_packets_host_block": 110776016.0,
+      "packet_coverage_frac": 0.00803929435411362,
+      "compressed_byte_coverage_frac": 0.006049485091910245,
+      "states_ge_500_sampled_packets_frac": 0.4091726618705036,
+      "states_ge_100_sampled_packets_frac": 0.9901079136690647,
+      "median_sampled_packets_per_state": 426.0,
+      "subwindows_nonempty_frac": 0.9958033573141487
+    }
+  },
+  "validity_bound_met": false,
+  "validity_bound": ">=10% capture packets and >=80% states >=500 sampled packets, every dev day",
+  "distinct_count_note": "distinct dport/src/dst counts summed across sampled entries (upper bound; sets do not merge exactly)",
+  "C_subwindow_5s": {
+    "features": [
+      "log1p_count",
+      "log1p_payload_bytes",
+      "syn_frac",
+      "synack_frac",
+      "ack_frac",
+      "psh_frac",
+      "fin_frac",
+      "rst_frac",
+      "flag_transition_rate",
+      "synack_per_syn",
+      "iat_mean_log1p_ms",
+      "iat_cv",
+      "burst_max100ms_share",
+      "log1p_distinct_dports",
+      "log1p_distinct_srcs",
+      "log1p_distinct_dsts",
+      "ttl_mean",
+      "win_log_mean",
+      "payload_mean_log1p",
+      "payload_zero_frac",
+      "tcp_frac",
+      "udp_frac",
+      "internal_src_frac",
+      "external_dst_frac"
+    ],
+    "pr_auc_mean_horizons_ens5": 0.22854083796810062,
+    "per_seed": [
+      0.22411259949939127,
+      0.21438721945158276,
+      0.22019285664344332,
+      0.19416536963757397,
+      0.24578960287800067
+    ],
+    "per_day": {
+      "Thursday-22-02-2018": 0.14101431811974735,
+      "Friday-23-02-2018": 0.2974984555846114
+    },
+    "shuffle_subwindows_pr_auc": 0.2252527417956117,
+    "reverse_subwindows_pr_auc": 0.22830249100339833
+  },
+  "D_packet_event_sequence": {
+    "features": [
+      "iat_log1p_ms",
+      "payload_log1p",
+      "syn",
+      "ack",
+      "psh",
+      "fin",
+      "rst",
+      "tcp",
+      "ttl_norm",
+      "win_log_norm",
+      "internal_src",
+      "external_dst",
+      "dport_wellknown",
+      "dport_ephemeral"
+    ],
+    "pr_auc_mean_horizons_ens3": 0.18750416505273132,
+    "per_seed": [
+      0.180989397479922,
+      0.18549308478555146,
+      0.17908591982710795
+    ],
+    "events_per_state_cap": 64,
+    "epochs": 8,
+    "note": "sampled hosts only; feasibility, not matched"
+  },
+  "runtime_seconds": 418.9
+}
