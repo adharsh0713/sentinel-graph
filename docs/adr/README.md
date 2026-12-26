@@ -111,3 +111,4 @@ What this makes easier, what it makes harder, what we now owe.
 | [0080](0080-packet-architecture-no-packet-stream.md) | Packet architecture selection — no packet stream | Accepted |
 | [0081](0081-residual-transition-risk-stages45-predeclared.md) | Stages 4+5 predeclared — ridge-anchored residual transition + generated-state risk | Accepted |
 | [0082](0082-residual-transition-risk-stages45-results.md) | Stages 4+5 results — residual dynamics pass dev gate, risk ties LR490, packet bound tightened | Accepted |
+| [0083](0083-fresh-confirmation-cidds001-predeclared.md) | Stages 6+7 predeclared — fresh confirmation on CIDDS-001, V2 form frozen | Accepted |
