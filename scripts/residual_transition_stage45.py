@@ -342,31 +342,63 @@ def lr490_scores(train, val, label="sustained"):
     return scores
 
 
-def elastic_a_scores(train, val):
-    """ADR-0080 hygiene baseline: saga elastic l1_ratio=0.5, C by
-    leave-one-train-day-out CV (never validation), Stage 2 recipe."""
+_ELASTIC = {}
+
+
+def _elastic_init(X, y, days):
+    _ELASTIC.update(X=X, y=y, days=days)
+
+
+def _elastic_task(task):
+    """One LODO fold/horizon/C saga fit; exact Stage 2 recipe.
+    Parallelised + checkpointed after diagnose: cold saga fits take
+    10-40 s each (max_iter=1500 epochs, weak-reg C hits the cap),
+    104 fits serially ~50 min. Parallel execution changes no result."""
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import average_precision_score
     from sklearn.preprocessing import StandardScaler
+    C, hold, j = task
+    X, y, days = _ELASTIC["X"], _ELASTIC["y"], _ELASTIC["days"]
+    mtr, mho = days != hold, days == hold
+    sc = StandardScaler().fit(X[mtr])
+    clf = LogisticRegression(solver="saga", l1_ratio=0.5, alpha=1.0 / C,
+                             max_iter=1500, class_weight="balanced",
+                             random_state=42)
+    clf.fit(sc.transform(X[mtr]), y[mtr, j].astype(int))
+    pr = average_precision_score(
+        y[mho, j], clf.predict_proba(sc.transform(X[mho]))[:, 1])
+    return (C, hold, j, float(pr), int(clf.n_iter_[0]))
+
+
+def elastic_a_scores(train, val):
+    """ADR-0080 hygiene baseline: saga elastic l1_ratio=0.5, C by
+    leave-one-train-day-out CV (never validation), Stage 2 recipe."""
+    import multiprocessing as mp
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
     X, y, days = flat490(train), train["sustained"], train["days"]
     uniq = sorted(set(days))
+    cache_path = CACHE / "elastic_lodo.json"
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    tasks = [(C, hold, j) for C in (0.01, 0.03, 0.1, 0.3, 1.0)
+             for hold in uniq for j in range(4)
+             if f"{C}|{hold}|{j}" not in cache]
+    if tasks:
+        print(f"  elastic-A LODO: {len(tasks)} fits "
+              f"({len(cache)} cached)", flush=True)
+        with mp.Pool(2, initializer=_elastic_init,
+                     initargs=(X, y, days)) as pool:
+            for C, hold, j, pr, n_iter in pool.imap_unordered(
+                    _elastic_task, tasks):
+                cache[f"{C}|{hold}|{j}"] = {"pr_auc": pr, "n_iter": n_iter}
+                cache_path.write_text(json.dumps(cache))
+                print(f"  elastic C={C} hold={hold} h{j} pr={pr:.4f} "
+                      f"iter={n_iter} ({len(cache)}/100)", flush=True)
     cv = {}
     for C in (0.01, 0.03, 0.1, 0.3, 1.0):
-        fold = []
-        for hold in uniq:
-            mtr, mho = days != hold, days == hold
-            sc = StandardScaler().fit(X[mtr])
-            prs = []
-            for j in range(4):
-                clf = LogisticRegression(solver="saga", l1_ratio=0.5,
-                                         alpha=1.0 / C, max_iter=1500,
-                                         class_weight="balanced",
-                                         random_state=42)
-                clf.fit(sc.transform(X[mtr]), y[mtr, j].astype(int))
-                prs.append(average_precision_score(
-                    y[mho, j],
-                    clf.predict_proba(sc.transform(X[mho]))[:, 1]))
-            fold.append(float(np.mean(prs)))
+        fold = [float(np.mean([cache[f"{C}|{hold}|{j}"]["pr_auc"]
+                                for j in range(4)])) for hold in uniq]
         cv[str(C)] = {"lodo_pr_auc_per_fold": fold,
                       "lodo_pr_auc_mean": float(np.mean(fold))}
         print(f"  elastic-A C={C} LODO {cv[str(C)]['lodo_pr_auc_mean']:.4f}",
@@ -805,10 +837,10 @@ def stage5(train, val, gen, seeds, args):
         [risk_row(y_va[:, j], scores["lr490"][:, j])["pr_auc"]
          for j in range(4)])), 4), flush=True)
     if args.skip_elastic or args.smoke:
-        out["elastic_a"] = {"skipped": True}
+        out["elastic_a_selection"] = {"skipped": True}
         scores["elastic_a"] = scores["lr490"]
     else:
-        scores["elastic_a"], out["elastic_a"] = elastic_a_scores(train, val)
+        scores["elastic_a"], out["elastic_a_selection"] = elastic_a_scores(train, val)
         print("elastic-A val PR-AUC", round(float(np.mean(
             [risk_row(y_va[:, j], scores["elastic_a"][:, j])["pr_auc"]
              for j in range(4)])), 4), flush=True)

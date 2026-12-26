@@ -110,3 +110,4 @@ What this makes easier, what it makes harder, what we now owe.
 | [0079](0079-packet-stage2-ablations-predeclared.md) | Packet Stage 2 ablations predeclared | Accepted |
 | [0080](0080-packet-architecture-no-packet-stream.md) | Packet architecture selection — no packet stream | Accepted |
 | [0081](0081-residual-transition-risk-stages45-predeclared.md) | Stages 4+5 predeclared — ridge-anchored residual transition + generated-state risk | Accepted |
+| [0082](0082-residual-transition-risk-stages45-results.md) | Stages 4+5 results — residual dynamics pass dev gate, risk ties LR490, packet bound tightened | Accepted |
