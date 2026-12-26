@@ -82,6 +82,18 @@ the same test days, so winner scores here (0.757 vs 0.707, blend 0.794)
 are upper-bound same-test comparisons, not confirmed improvements of
 that size; confirming them needs a fresh holdout.
 
+Probabilistic GRU challenger (ADR-0076–0078, 2026-12-26; candidate/
+research only, explicit CLI selection only, never default, not
+promoted): observation-space transition distributions with sampled
+free-running rollouts and a risk readout trained on generated states.
+Stage 7 verdict **INCONCLUSIVE** under the frozen ADR-0077 gates — no
+sealed partition exists to evaluate them on, and dev evidence is
+adverse (dynamics −1.5% vs ridge AR pooled dev, −7.3% validation,
+against a ≥+5% gate; risk validation PR-AUC 0.160 vs matched LR 0.187,
+pooled-dev +0.078 in-sample dominated). Champion unchanged. Full
+record: `docs/research/probabilistic_gru_experiment_report.md`,
+`docs/research/challenger_promotion_assessment.md`.
+
 ## Product direction
 
 One console, no demo modes (ADR-0010). Live, recorded, and labelled test

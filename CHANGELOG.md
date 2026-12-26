@@ -10,6 +10,23 @@ are load-bearing for the claims in `docs/model-card.md`.
 correction (2026-12-16) were computed on scrambled ordering and must not be
 quoted. Everything below that cites metrics uses the corrected ordering.
 
+## [Unreleased] — Probabilistic GRU challenger, Stage 7 assessment (ADR-0076–0078)
+
+### Added
+- Probabilistic GRU challenger `probgru-ens5-v1`: observation-space
+  transition distributions over the 49 schema, sampled free-running
+  rollouts, risk readout trained on generated states, live
+  provisional/revision/sensor-health pipeline, registry candidate
+  identity with extended promotion gate, explicit-selection CLI
+  (champion default unchanged).
+- Stage 7 verdict **INCONCLUSIVE**, no promotion: no sealed partition
+  exists for the frozen ADR-0077 gates; dev dynamics −1.5% vs ridge AR
+  (validation −7.3%, gate ≥+5%), validation risk PR-AUC 0.160 vs
+  matched LR 0.187 (pooled-dev +0.078 in-sample dominated). Champion
+  `sentinelnet-ens5-v1` untouched. Reports:
+  `docs/research/probabilistic_gru_experiment_report.md`,
+  `docs/research/challenger_promotion_assessment.md`.
+
 ## [Unreleased] — Full-coverage retrain (ADR-0037)
 
 ### Added

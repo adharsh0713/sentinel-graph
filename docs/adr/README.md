@@ -106,3 +106,4 @@ What this makes easier, what it makes harder, what we now owe.
 | [0075](0075-final-test-run-results.md) | Final test run results — serving recipe reported once, champion unchanged, no promotion | Accepted |
 | [0076](0076-probabilistic-gru-challenger-decision.md) | Probabilistic GRU challenger decision — one challenger, as an amendment, champion untouched | Accepted |
 | [0077](0077-probabilistic-gru-protocol-amendment.md) | Probabilistic GRU protocol amendment — architecture/schema/config/comparators/gates frozen before sealed access | Accepted |
+| [0078](0078-probabilistic-gru-stage7-assessment.md) | Probabilistic GRU Stage 7 assessment — INCONCLUSIVE, no promotion, champion untouched | Accepted |

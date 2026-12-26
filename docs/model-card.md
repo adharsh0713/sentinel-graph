@@ -208,6 +208,15 @@ direction), provenance, and an audit trail
   in training, which is realistic but bounds every number here.
 - Adversarial evasion has not been evaluated. Do not claim robustness.
 
+## Challenger status (does not change this card's model)
+
+The probabilistic GRU challenger `probgru-ens5-v1` (ADR-0076–0078) is
+candidate/research only and was assessed **INCONCLUSIVE** at Stage 7:
+no sealed partition exists for the frozen ADR-0077 promotion gates,
+and dev evidence is adverse (dynamics lose to ridge AR; validation
+risk trails matched LR). It is not promoted, not serving, and never
+the default; this card's champion, metrics, and limits are unchanged.
+
 ## Versioning and change control
 
 Champion changes require a new ADR, a manifest version bump, registry gate
