@@ -83,10 +83,30 @@ def _is_internal(tokens: pd.Series) -> np.ndarray:
     return out
 
 
-def read_flows(path: Path, chunksize: int = 500_000) -> tuple[pd.DataFrame, dict]:
-    """Read one CIDDS-001 internal CSV into a compact flow frame."""
+def read_flows(path: Path, chunksize: int = 250_000) -> tuple[pd.DataFrame, dict]:
+    """Read one CIDDS-001 internal CSV into a compact coded flow frame.
+
+    Host tokens and families are integer-coded chunk by chunk and
+    timestamps reduced to date/bin/sub-bin so a ~1.2 GB week CSV stays
+    well inside a 6 GiB budget (diagnose-fix after OOM, 2026-12-26;
+    protocol and feature definitions unchanged).
+    """
     frames, stats = [], {"rows_in": 0, "rows_dropped": 0,
                          "duration_colon_format": False}
+    token_codes: dict[str, int] = {}
+    date_codes: dict[str, int] = {}
+
+    def code(series: pd.Series, table: dict) -> np.ndarray:
+        values = series.to_numpy()
+        out = np.empty(len(values), dtype=np.int32)
+        for i, value in enumerate(values):
+            hit = table.get(value)
+            if hit is None:
+                hit = len(table)
+                table[value] = hit
+            out[i] = hit
+        return out
+
     for chunk in pd.read_csv(path, chunksize=chunksize, dtype=str,
                              low_memory=False):
         stats["rows_in"] += len(chunk)
@@ -98,46 +118,60 @@ def read_flows(path: Path, chunksize: int = 500_000) -> tuple[pd.DataFrame, dict
         if missing:
             raise ValueError(f"{path.name}: missing columns {sorted(missing)}; "
                              f"got {list(chunk.columns)}")
-        ts = pd.to_datetime(chunk["timestamp"].str.strip(),
-                            errors="coerce")
+        ts = pd.to_datetime(chunk["timestamp"].str.strip(), errors="coerce")
         duration, colon = parse_duration(chunk["duration"])
         stats["duration_colon_format"] |= bool(colon)
         packets = parse_suffixed_number(chunk["packets"])
         byte_count = parse_suffixed_number(chunk["bytes"])
-        ok = ts.notna() & duration.notna() & packets.notna() \
-            & byte_count.notna() & chunk["src"].notna() \
-            & chunk["dst"].notna()
+        ok = (ts.notna() & duration.notna() & packets.notna()
+              & byte_count.notna() & chunk["src"].notna()
+              & chunk["dst"].notna()).to_numpy()
         stats["rows_dropped"] += int((~ok).sum())
         flags = chunk["flags"].fillna("").astype(str).str.upper()
         cls = chunk["class"].fillna("").astype(str).str.strip().str.lower()
         fam = (chunk["attack_type"].fillna("").astype(str).str.strip()
                .str.lower().str.replace(r"[^a-z]", "", regex=True)
-               if "attack_type" in chunk else pd.Series("", index=chunk.index))
+               if "attack_type" in chunk
+               else pd.Series("", index=chunk.index))
+        fam_code = np.full(len(chunk), -1, dtype=np.int8)
+        for i, name in enumerate(FAMILIES):
+            fam_code[(fam == name).to_numpy()] = i
+        src_text = chunk["src"].astype(str).str.strip()
+        dst_text = chunk["dst"].astype(str).str.strip()
+        seconds = (ts.dt.hour * 3600 + ts.dt.minute * 60
+                   + ts.dt.second).to_numpy()
         frame = pd.DataFrame({
-            "ts": ts[ok],
-            "duration": duration[ok].astype(np.float64),
-            "packets": packets[ok].astype(np.float64),
-            "bytes": byte_count[ok].astype(np.float64),
-            "src": chunk["src"][ok].astype(str).str.strip(),
-            "dst": chunk["dst"][ok].astype(str).str.strip(),
-            "dport": pd.to_numeric(chunk["dport"][ok],
-                                   errors="coerce").fillna(0).astype(np.int64),
-            "syn": flags[ok].str.contains("S").astype(np.int8),
-            "ack": flags[ok].str.contains("A").astype(np.int8),
-            "rst": flags[ok].str.contains("R").astype(np.int8),
-            "attack": cls[ok].isin(["attacker", "victim"]).astype(np.int8),
-            "family": fam[ok],
-        })
+            "date_code": code(ts.dt.date.astype(str), date_codes),
+            "bin": (seconds // 30).astype(np.int16),
+            "sub": (ts.dt.second % 30).to_numpy().astype(np.int8),
+            "ts_seconds": (ts.astype("int64") // 10**9).to_numpy(),
+            "duration": duration.to_numpy(dtype=np.float64),
+            "packets": packets.to_numpy(dtype=np.float64),
+            "bytes": byte_count.to_numpy(dtype=np.float64),
+            "src": code(src_text, token_codes),
+            "dst": code(dst_text, token_codes),
+            "src_int": _is_internal(src_text),
+            "dst_int": _is_internal(dst_text),
+            "dport": pd.to_numeric(chunk["dport"], errors="coerce")
+                     .fillna(0).to_numpy().astype(np.int32),
+            "syn": flags.str.contains("S").to_numpy().astype(np.int8),
+            "ack": flags.str.contains("A").to_numpy().astype(np.int8),
+            "rst": flags.str.contains("R").to_numpy().astype(np.int8),
+            "attack": cls.isin(["attacker", "victim"]).to_numpy()
+                      .astype(np.int8),
+            "family_code": fam_code,
+        })[ok]
         frames.append(frame)
     flows = pd.concat(frames, ignore_index=True)
-    flows["src_int"] = _is_internal(flows["src"])
-    flows["dst_int"] = _is_internal(flows["dst"])
+    del frames
+    flows.attrs["date_labels"] = {v: k for k, v in date_codes.items()}
     stats["rows_used"] = int(len(flows))
+    stats["distinct_host_tokens"] = len(token_codes)
     return flows, stats
 
 
 def _derived(flows: pd.DataFrame) -> pd.DataFrame:
-    df = flows.copy()
+    df = flows
     pkts = df["packets"].clip(lower=0)
     dur = df["duration"].clip(lower=0)
     safe_pkts = pkts.where(pkts > 0, 1.0)
@@ -154,45 +188,49 @@ def _derived(flows: pd.DataFrame) -> pd.DataFrame:
     df["ack_rate"] = df["ack"] / safe_pkts
     df["rst_rate"] = df["rst"] / safe_pkts
     df["flow_duration"] = dur
-    df["date"] = df["ts"].dt.date.astype(str)
-    df["bin"] = ((df["ts"].dt.hour * 3600 + df["ts"].dt.minute * 60
-                  + df["ts"].dt.second) // 30).astype(np.int64)
-    df["sub"] = (df["ts"].dt.second % 30).astype(np.int64)
     return df
 
 
 def _grid(series: pd.Series, dates: list[str]) -> np.ndarray:
     """(date,bin)-indexed series -> (len(dates),2880) float array, 0 fill."""
     idx = pd.MultiIndex.from_product([dates, range(BINS_PER_DAY)],
-                                     names=["date", "bin"])
+                                     names=["date_code", "bin"])
     return series.reindex(idx).fillna(0.0).to_numpy(
         dtype=np.float64).reshape(len(dates), BINS_PER_DAY)
 
 
 def build_states(flows: pd.DataFrame) -> tuple[dict, dict]:
     """Per-day state arrays for included dates + build statistics."""
+    labels = flows.attrs["date_labels"]
     df = _derived(flows)
-    span = df.groupby("date")["ts"].agg(["min", "max"])
-    span_hours = (span["max"] - span["min"]).dt.total_seconds() / 3600
-    included = sorted(span_hours[span_hours >= 20].index)
-    excluded = sorted(set(span_hours.index) - set(included))
+    span = df.groupby("date_code")["ts_seconds"].agg(["min", "max"])
+    span_hours = (span["max"] - span["min"]) / 3600
+    included_codes = sorted(
+        (c for c in span_hours.index if span_hours[c] >= 20),
+        key=lambda c: labels[c])
+    included = [labels[c] for c in included_codes]
+    excluded = sorted(labels[c] for c in span_hours.index
+                      if c not in included_codes)
     if not included:
         raise ValueError("no date passes the >=20h span rule")
-    df = df[df["date"].isin(included)].copy()
-    stats = {"dates_included": included, "dates_excluded_span_rule": excluded,
-             "span_hours": {d: float(span_hours[d]) for d in span_hours.index},
+    df = df[df["date_code"].isin(included_codes)]
+    stats = {"dates_included": included,
+             "dates_excluded_span_rule": excluded,
+             "span_hours": {labels[c]: float(span_hours[c])
+                            for c in span_hours.index},
              "flows_included": int(len(df))}
-    keys = ["date", "bin"]
+    keys = ["date_code", "bin"]
     grouped = df.groupby(keys, observed=True)
-    flow_count = _grid(grouped.size().astype(float), included)
-    attack_count = _grid(grouped["attack"].sum().astype(float), included)
+    flow_count = _grid(grouped.size().astype(float), included_codes)
+    attack_count = _grid(grouped["attack"].sum().astype(float),
+                         included_codes)
 
     agg = np.zeros((len(included), BINS_PER_DAY, 24))
     col = 0
     for feat in _FLOW_FEATURES:
         ops = _AGG_OPS.get(feat, ("mean", "max"))
-        sums = _grid(grouped[feat].sum(), included)
-        maxs = _grid(grouped[feat].max(), included)
+        sums = _grid(grouped[feat].sum(), included_codes)
+        maxs = _grid(grouped[feat].max(), included_codes)
         mean = np.divide(sums, flow_count, out=np.zeros_like(sums),
                          where=flow_count > 0)
         for op in ops:
@@ -202,12 +240,13 @@ def build_states(flows: pd.DataFrame) -> tuple[dict, dict]:
     assert [f"{f}_{o}" for f in _FLOW_FEATURES
             for o in _AGG_OPS.get(f, ("mean", "max"))] == AGGREGATE_FEATURES
 
-    host = _host_block(df, included, flow_count)
+    host = _host_block(df, included_codes, flow_count)
     family_counts = {}
-    for fam in FAMILIES:
-        sub = df[(df["attack"] == 1) & (df["family"] == fam)]
+    for i, fam in enumerate(FAMILIES):
+        sub = df[(df["attack"] == 1) & (df["family_code"] == i)]
         family_counts[fam] = _grid(
-            sub.groupby(keys, observed=True).size().astype(float), included)
+            sub.groupby(keys, observed=True).size().astype(float),
+            included_codes)
     days = {}
     for i, date in enumerate(included):
         intensity = np.divide(attack_count[i], flow_count[i],
@@ -228,7 +267,7 @@ def build_states(flows: pd.DataFrame) -> tuple[dict, dict]:
 
 def _host_block(df: pd.DataFrame, dates: list[str],
                 flow_count: np.ndarray) -> np.ndarray:
-    keys = ["date", "bin"]
+    keys = ["date_code", "bin"]
 
     def distinct(cols, subset=None):
         sub = df if subset is None else df[subset]
@@ -236,7 +275,7 @@ def _host_block(df: pd.DataFrame, dates: list[str],
                      .groupby(keys, observed=True).size().astype(float), dates)
 
     def first_seen_count(cols):
-        first = df.groupby(["date"] + cols, observed=True)["bin"].min()
+        first = df.groupby(["date_code"] + cols, observed=True)["bin"].min()
         first = first.reset_index().rename(columns={"bin": "bin"})
         return _grid(first.groupby(keys, observed=True).size()
                      .astype(float), dates)
@@ -297,7 +336,7 @@ def _host_block(df: pd.DataFrame, dates: list[str],
     sub = df.groupby(keys + ["sub"], observed=True).size().unstack(
         fill_value=0).reindex(columns=range(30), fill_value=0)
     idx = pd.MultiIndex.from_product([dates, range(BINS_PER_DAY)],
-                                     names=["date", "bin"])
+                                     names=["date_code", "bin"])
     sub_arr = sub.reindex(idx).fillna(0).to_numpy(
         dtype=np.float64).reshape(len(dates), BINS_PER_DAY, 30)
     mean_bin = sub_arr.mean(2)

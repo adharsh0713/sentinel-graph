@@ -67,14 +67,26 @@ def download_and_build() -> dict:
     if manifest_path.exists() and states_path.exists():
         print("states checkpoint hit; raw already discarded", flush=True)
         return json.loads(manifest_path.read_text())
-    url = resolve_archive_url()
-    print(f"archive url: {url}", flush=True)
     archive = CACHE / "CIDDS-001.zip"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=300) as resp, \
-            archive.open("wb") as out:
-        while block := resp.read(1 << 20):
-            out.write(block)
+    if archive.exists():
+        # Diagnose-fix resume (2026-12-26): first build OOM-killed at
+        # 6 GiB before any statistic/report; archive + week1 CSV were
+        # retained, hashes recomputed before parsing, builder made
+        # memory-efficient. Protocol unchanged.
+        url = ("https://www.hs-coburg.de/wp-content/uploads/2024/11/"
+               "CIDDS-001.zip (resolved from official page on first "
+               "download; retained archive reused after OOM)")
+        print("reusing retained archive after OOM diagnose-fix",
+              flush=True)
+    else:
+        url = resolve_archive_url()
+        print(f"archive url: {url}", flush=True)
+        req = urllib.request.Request(url,
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=300) as resp, \
+                archive.open("wb") as out:
+            while block := resp.read(1 << 20):
+                out.write(block)
     manifest = {"official_page": OFFICIAL_PAGE, "archive_url": url,
                 "archive_bytes": archive.stat().st_size,
                 "archive_sha256_before_parsing": sha256_file(archive),
@@ -94,9 +106,10 @@ def download_and_build() -> dict:
                 raise RuntimeError(f"internal {week} CSV not in archive; "
                                    f"members sample: {names[:20]}")
             csv_path = CACHE / Path(member).name
-            with zf.open(member) as src, csv_path.open("wb") as out:
-                while block := src.read(1 << 20):
-                    out.write(block)
+            if not csv_path.exists():
+                with zf.open(member) as src, csv_path.open("wb") as out:
+                    while block := src.read(1 << 20):
+                        out.write(block)
             manifest["members_extracted"][week] = {
                 "member": member, "bytes": csv_path.stat().st_size,
                 "sha256_before_parsing": sha256_file(csv_path)}
