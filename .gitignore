@@ -121,4 +121,5 @@ data/packet_features_full/
 data/world_model_cache/
 !models/world_model_w2/normalisation.npz
 data/world_model_v2_cache/
+data/probabilistic_gru_cache/
 !models/world_model_v2/normalisation.npz
