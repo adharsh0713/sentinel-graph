@@ -23,10 +23,16 @@ evaluates under a locked protocol (ADR-0001/0002):
 
 ## Current model and results
 
-**Champion (2026-12-16, ADR-0031): SentinelNet** — dual-stream
+**Champion and default inference model (2026-12-16, ADR-0031):
+SentinelNet `sentinelnet-ens5-v1`** — dual-stream
 (aggregate|host) delta-attention GRU, 5-seed ensemble, −onset-weight
-variant. Input: 10 consecutive 30-second states × 24 aggregate features
-plus 24 host/packet features and a coverage mask. Aggregate-only
+variant. This is the model every default path (API, console, offline
+CLI) serves; research challengers below are explicit-selection only
+and are not serving. Input: 10 consecutive 30-second states × 24
+flow-aggregate features plus 24 host-behaviour features (derived
+from PCAP host/edge activity) and a coverage mask. The separate
+24-feature packet block is not a champion input (negative result,
+ADR-0042/0080). Aggregate-only
 requests run degraded (host stream train-mean imputed, labelled in the
 response). Rollback: `SENTINEL_MODEL=lstm`, or one audited registry
 switch (`POST /registry/rollback`).
@@ -108,6 +114,39 @@ environment, not a sealed CSE partition and not zero-shot weight
 transfer; champion, metrics, and limits above are unchanged. Full
 record: `docs/research/packet_aware_experiment_report.md`,
 `docs/research/final_promotion_assessment.md`.
+
+## Architecture
+
+```
+PCAP / flow CSV / Zeek / live packets
+        |
+        v
+30-second state builder ---- 24 flow-aggregate features
+        |                  +- 24 host-behaviour features + coverage mask
+        v
+10-state history (5 minutes)
+        |
+        +--> SentinelNet champion (default) --> risk + intensity at
+        |    30/60/120/300 s, gradient-times-input drivers,
+        |    MITRE candidate + abstention, audit log
+        |
+        +--> research only, explicit selection, never default:
+             probabilistic GRU transition model (ADR-0076-0078),
+             ridge-anchored residual dynamics (ADR-0079-0084)
+```
+
+Live ingestion emits provisional states at window close (partial-flow
+aggregation, sensor-health and abstention handling, ADR-0078 era
+Stage 5); offline PCAP/CSV inference uses the same state builder and
+champion contract. Packet-block features exist in the extraction
+pipeline and were evaluated, but are not inputs to the serving
+architecture (ADR-0042, ADR-0080).
+
+Submission package (SIH PS 26153): this README,
+[architecture document](docs/architecture-document.md) (2 pages),
+[presentation](docs/sentinelgraph-deck.pptx) (5 slides),
+[demo video](docs/sentinelgraph-demo.mp4) (under 2 minutes), and the
+[submission index + checklist](docs/submission/final_submission_checklist.md).
 
 ## Product direction
 

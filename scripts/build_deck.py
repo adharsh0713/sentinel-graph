@@ -60,68 +60,75 @@ def bars(s, rows, top=2.0, maxv=0.85):
         tx = s.shapes.add_textbox(Inches(5.5 + 6.4 * value / maxv), Inches(y),
                                   Inches(1), Inches(0.4))
         p = tx.text_frame.paragraphs[0]
-        p.text, p.font.size, p.font.bold = f"{value:.3f}", Pt(16), True
+        p.text, p.font.size, p.font.bold = (f"{value:.1f}%" if value > 1 else f"{value:.3f}"), Pt(16), True
         p.font.color.rgb = INK
         y += 0.72
 
 
-# 1 Title / problem
-s = slide("SentinelGraph", "Forecasting network attack risk from traffic state, 30 to 300 seconds ahead")
+# 1 Problem and motivation
+s = slide("SentinelGraph: attack risk forecasting",
+          "SIH PS 26153. Sustained-risk forecast 30 to 300 seconds ahead, evidence attached")
 bullets(s, [
-    "Static classifiers label flows in isolation and discard how an attack unfolds over time.",
-    "SentinelGraph learns network state evolution and forecasts sustained attack risk, with explanations.",
-    "Honest scope: sustained-risk forecasting. Early warning tested, not demonstrated; precursor test negative.",
-    "Offline demo, live ingestion, registry with gated promotion. One surface, no theatre.",
+    "Static IDS classifiers label flows in isolation and discard how an attack unfolds over time.",
+    "SentinelGraph learns network state evolution and forecasts sustained attack risk per horizon.",
+    "The trap: copying the last window scores F1 0.996 on sustained attacks. Persistence is reported beside every result.",
+    "Honest scope: early warning was tested and not demonstrated. Onsets 0 of 5, chance-level by simulation.",
+    "One console, offline CLI, live provisional ingestion. No demo modes, no hardcoded predictions.",
 ])
 
-# 2 Data and state
-s = slide("Data and state representation", "CSE-CIC-IDS2018, 10 days, chronological 5/2/3 split, unseen test families")
+# 2 System architecture
+s = slide("System architecture",
+          "Default serving is SentinelNet. Research candidates are explicit-selection only, never default")
 bullets(s, [
-    "30-second states, 10-state history. Aggregate stream: 24 flow features per state.",
-    "Host stream: 24 PCAP host features plus coverage mask. Labels, IPs, ports never inputs.",
-    "Found and fixed a 12-hour timestamp flaw in the published CSVs before canonical results.",
-    "Packet block built over 353 GiB of captures: documented negative result, retained for evasion analysis.",
-    "Persistence baseline reported everywhere. Copying the last window is the trap to beat.",
-])
+    "Ingest: PCAP, flow CSV, Zeek, or live packets into one 30-second state builder.",
+    "State: 24 flow-aggregate features + 24 host-behaviour features + coverage mask. Labels, IPs, ports never inputs.",
+    "History: 10 states (5 minutes). Champion: dual-stream delta-GRU attention, 5-seed ensemble.",
+    "Output: risk and intensity at 30/60/120/300 s, gradient-times-input drivers, MITRE candidate with abstention.",
+    "Packet block (24 features, 353 GiB processed) is not a serving input: no incremental value, ADR-0042/0080.",
+    "Registry, shadow scoring, gated promotion, rollback, RBAC, audit log. Not deployed in any enterprise network.",
+], size=19)
 
-# 3 Stage and cross-dataset bounds (replaces the generic models slide;
-# champion/challenger detail lives on slide 4 and in the architecture doc)
-s = slide("Transfer tests: stage and cross-dataset",
-          "Real bars, labelled metrics. Bounds, not claims (ADR-0067, ADR-0069, ADR-0071)")
+# 3 Temporal modelling and world-model research
+s = slide("Temporal modelling and world-model research",
+          "Dynamics validated. Generated-state risk and packet value failed their gates")
 bars(s, [
-    ("Stage accuracy k=2: rollout head", 0.181, CLAY),
-    ("Stage accuracy k=2: persistence", 0.894, MOSS),
-    ("CSE-CIC to external DDoS: ROC", 0.660, OCHRE),
-    ("External to CSE-CIC: ROC", 0.621, OCHRE),
-    ("Zero-shot F1 on external DDoS", 0.000, CLAY),
-    ("F1 after 1 labelled local day", 0.265, MOSS),
-], top=1.95, maxv=1.0)
+    ("Residual dynamics gain, CSE dev (%)", 9.3, MOSS),
+    ("Residual dynamics gain, fresh CIDDS-001 (%)", 8.0, MOSS),
+    ("Probabilistic GRU dynamics vs ridge (%)", 0.0, CLAY),
+    ("Packet incremental PR-AUC gate needed", 2.0, OCHRE),
+], top=1.95, maxv=10.0)
 bullets(s, [
-    "Stage progression is consistency-only. Ranking transfers weakly; the operating point needs local labels.",
-], top=6.35, size=17)
+    "Ridge-anchored residual dynamics beat ridge AR on transition steps, fresh CI [+6.4%, +8.8%], 7 of 7 days.",
+    "CIDDS-001 validates the model form with an adapted schema, not zero-shot weight transfer.",
+    "Generated-state risk gate: FAIL. Packet-value gate: FAIL (bound). Reliability: PASS. No promotion.",
+], top=5.15, size=17)
 
-# 4 Results
-s = slide("Results, stated plainly", "Test F1, mean over horizons. Final locked run: champion 0.707, ROC 0.832, ECE 0.143")
+# 4 Experimental findings and benchmarks
+s = slide("Experimental findings, stated plainly",
+          "Final pre-registered test run: champion F1 0.707, ROC 0.832, PR 0.833, ECE 0.143")
 bars(s, [
-    ("GRU + host, full coverage", 0.757, MOSS),
-    ("SentinelNet, full coverage", 0.739, MOSS),
-    ("Champion SentinelNet", 0.707, OCHRE),
+    ("GRU + host, full coverage (challenger)", 0.757, MOSS),
+    ("SentinelNet, full coverage (challenger)", 0.739, MOSS),
+    ("Champion SentinelNet (serving)", 0.707, OCHRE),
+    ("Logistic regression, fixed 0.5 protocol", 0.675, MUTED),
     ("Temporal GNN, full coverage", 0.134, CLAY),
-    ("Logistic regression, val-FPR rule", 0.012, CLAY),
-])
+    ("Zero-shot F1, external DDoS", 0.000, CLAY),
+], top=1.95, maxv=0.85)
 bullets(s, [
-    "Onsets: champion 0 of 5 in the final run, chance-level by simulation. Early warning not claimed.",
-], top=5.9, size=17)
+    "Per-day champion h1 F1: 0.232 / 0.195 / 0.966. The pooled headline is carried by the botnet day.",
+    "Challengers not promoted: same exposed test days, winner scores are upper-bound comparisons.",
+], top=6.25, size=16)
 
-# 5 Limits and system
-s = slide("Limits, and what ships", "The negative results are part of the deliverable")
+# 5 Demonstration, limitations, conclusion
+s = slide("Demonstration, limitations, conclusion",
+          "The negative results are part of the deliverable")
 bullets(s, [
-    "Precursor test negative and placebo-invalidated: no established signal before onset at 60 s or more.",
-    "Cross-dataset transfer is asymmetric; adaptive calibration failed its pre-registered rule.",
-    "A new network needs labelled local data for threshold and calibration. No generalisation claim beyond the bounds.",
-    "Explainability: gradient-times-input and rollout-change attribution, labelled, never SHAP. MITRE abstains.",
-    "Ships: console, offline CLI for PCAP and CSV, registry, shadow scoring, rollback, RBAC, audit, ops metrics.",
-])
+    "Demo: offline CLI on PCAP/CSV, risk timeline, flagged windows, top drivers, model identity shown.",
+    "No early warning, no MITRE stage accuracy, scores are not calibrated probabilities.",
+    "Transfer bounds: ranking weak, operating point dead zero-shot, calibration needs local labels.",
+    "Packet features, stage head, DANN, adaptive calibration: tested, bounded, documented in 85 ADRs.",
+    "Conclusion: sustained-risk forecasting that ships, transition dynamics validated, claims kept inside evidence.",
+], size=19)
 
 out = ROOT / "docs/sentinelgraph-deck.pptx"
 prs.save(out)
