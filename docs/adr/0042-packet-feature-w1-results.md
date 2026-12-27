@@ -99,3 +99,16 @@ exist and are measured, and the measured answer is that the packet
 block does not earn a place in the serving contract. W2 world-model
 v2 (ADR-0041) was predeclared to train when W1 landed; that remains
 its own programme and gate.
+
+## Correction note (2026-12-27, ADR-0085)
+
+The original text above is preserved as historical evidence. Its
+statement that no raw PCAP was retained was inaccurate: 267
+temporary per-entry captures (`_tmp_*.pcap`, 70.922 GiB) survived
+the extract-process-discard pass under
+`data/packet_features_full/`. They were discovered by the
+Programme 2 forensic audit, not used in Programme 2, inventoried
+with SHA-256 hashes
+(`reports/cleanup/tmp_pcap_deletion_manifest.json`) and deleted
+on 2026-12-27 under ADR-0085. Derived features and all results
+in this ADR are unaffected.

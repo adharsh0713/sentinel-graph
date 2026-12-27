@@ -113,3 +113,4 @@ What this makes easier, what it makes harder, what we now owe.
 | [0082](0082-residual-transition-risk-stages45-results.md) | Stages 4+5 results — residual dynamics pass dev gate, risk ties LR490, packet bound tightened | Accepted |
 | [0083](0083-fresh-confirmation-cidds001-predeclared.md) | Stages 6+7 predeclared — fresh confirmation on CIDDS-001, V2 form frozen | Accepted |
 | [0084](0084-fresh-confirmation-cidds001-results.md) | Stages 6+7 results — fresh CIDDS-001: dynamics PASS, risk FAIL, packet bound stands, reliability PASS | Accepted |
+| [0085](0085-temporary-pcap-artifact-remediation.md) | Temporary PCAP artifact remediation — 267 orphaned _tmp_*.pcap (70.922 GiB) inventoried and deleted, derived artifacts unchanged | Accepted |

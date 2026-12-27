@@ -32,10 +32,20 @@ extract-process-discard streaming), `scripts/pcap_packet_merge.py`.
 
 The full pass streamed all 8 selected days of CSE-CIC-IDS2018 per-host
 captures: 3,558/3,558 entries, 353.41 GiB compressed, coverage fraction
-1.0 on every day, 819,672,735 packets observed. Raw PCAP was discarded
-after aggregation; peak disk was the largest single entry plus
-aggregates. An earlier host-graph pass processed the same corpus for
-host features (ADR-0030/0037).
+1.0 on every day, 819,672,735 packets observed. Raw PCAP was meant
+to be discarded after aggregation; peak disk was the largest single
+entry plus aggregates. An earlier host-graph pass processed the same
+corpus for host features (ADR-0030/0037).
+
+Correction (2026-12-27, ADR-0085): 267 temporary per-entry captures
+(`_tmp_*.pcap`, 70.922 GiB) in fact survived the original
+extract-process-discard pass under `data/packet_features_full/`,
+contrary to the discard claim above. They were discovered by the
+Programme 2 forensic audit, not used in Programme 2, inventoried
+with SHA-256 hashes
+(`reports/cleanup/tmp_pcap_deletion_manifest.json`) and deleted on
+2026-12-27. Raw temporary captures have now been removed; derived
+packet features and experiment artifacts remain.
 
 ## Result: documented negative
 

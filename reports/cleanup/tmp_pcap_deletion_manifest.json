@@ -1,0 +1,1613 @@
+{
+ "generated_utc": "2026-12-27T05:07:10.719029+00:00",
+ "decision": "Delete orphaned temporary PCAP artifacts (owner decision 2026-12-27); ADR-0085 (0084 already used by fresh-confirmation results)",
+ "directory": "data/packet_features_full",
+ "pattern": "_tmp_*.pcap",
+ "count": 267,
+ "total_bytes": 76151482268,
+ "total_gib": 70.922,
+ "files": [
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_UCAP172.31.69.25.6930.pcap",
+   "size_bytes": 4215899,
+   "sha256": "e7b6d7130de0997ecb2502bc9b218bf7982f63c878714f79bac4f5b3371e3c9d",
+   "mtime_utc": "2026-12-19T13:50:16.195030+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.64.111.12742.pcap",
+   "size_bytes": 105008686,
+   "sha256": "0fe8858fdd23cd103eed19b1dda7df950888501e51586d85ab252a1c38da2cd5",
+   "mtime_utc": "2026-12-20T16:12:57.951278+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.64.17.12665.pcap",
+   "size_bytes": 57215549,
+   "sha256": "47f9cb761a622c29e868df91854e0a88c11a2cc8b6d077379d3c425f8b1031ed",
+   "mtime_utc": "2026-12-21T20:19:54.611214+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.64.17.8234.pcap",
+   "size_bytes": 73843749,
+   "sha256": "4dc96167ba651ff9a8469c801da9b7599c10f8d17918c67bb5ca5e16aeb31960",
+   "mtime_utc": "2026-12-21T19:50:03.110215+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.64.26.13775.pcap",
+   "size_bytes": 7811616,
+   "sha256": "7ea801f0efbce357b3cf3b7bde48cc6ffc936a915a5ded40d47e7a073424efce",
+   "mtime_utc": "2026-12-20T12:13:23.523598+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.64.54.1913.pcap",
+   "size_bytes": 354934362,
+   "sha256": "483dd6fd4f1c4f6df7abe7b663773f44564ed1d800ef657f40cff41eeabb2d2c",
+   "mtime_utc": "2026-12-21T18:52:53.017215+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.64.54.2044.pcap",
+   "size_bytes": 348741052,
+   "sha256": "79d7f4acdb4d44556fb3f3c756713a3dde914ff2b35f6159d76a498111d35518",
+   "mtime_utc": "2026-12-21T01:55:21.227635+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.64.63.2340.pcap",
+   "size_bytes": 118467758,
+   "sha256": "71f1e4fdedd3cb12f9d153d696806e174b2d718511a1ec9875bcbe06f613461a",
+   "mtime_utc": "2026-12-20T13:52:16.490611+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.66.100.1995.pcap",
+   "size_bytes": 159295184,
+   "sha256": "bee454cf4556efdaa9fd1d205cdc2cc19a21ff7c3269c77c1f54a60451e9f409",
+   "mtime_utc": "2026-12-21T00:15:55.276001+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.66.120.1922.pcap",
+   "size_bytes": 91153319,
+   "sha256": "fb4b4505f21fb4054a48964c10cb81ca1aa978802cc3969051166ac01cb50700",
+   "mtime_utc": "2026-12-20T09:49:53.620993+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.66.43.1922.pcap",
+   "size_bytes": 155217659,
+   "sha256": "2b1feb3e1e16a51dc589e1360c807c1faf7cf52a1485b91ae827cb5b578fe059",
+   "mtime_utc": "2026-12-20T09:49:53.015993+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.66.62.2038.pcap",
+   "size_bytes": 50832552,
+   "sha256": "ba2dd2f16da70b464865588fba6e0040a03535272f78a49ba533e9eece54f4c1",
+   "mtime_utc": "2026-12-21T04:59:16.982950+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.66.72.2065.pcap",
+   "size_bytes": 309787526,
+   "sha256": "6c16237af574dd3269c49022ed2789d2d50e2a128b2b46a57d44a431234976ad",
+   "mtime_utc": "2026-12-20T23:50:44.023858+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.66.89.13335.pcap",
+   "size_bytes": 69047734,
+   "sha256": "0922c56200b7249614927b171eec45557e9050cc824e78c1ddbb7bbac7031a9e",
+   "mtime_utc": "2026-12-21T16:23:07.951710+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.67.119.13443.pcap",
+   "size_bytes": 64618592,
+   "sha256": "b70eaa6882540c4c7def63a443f27fb64906e349622480d88befe0830298f059",
+   "mtime_utc": "2026-12-21T06:12:52.567949+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.67.13.2053.pcap",
+   "size_bytes": 48470890,
+   "sha256": "5a86bb552671867b9fb0d1a90f3eb1d2074c38c67b52fd79746556cbf2229d65",
+   "mtime_utc": "2026-12-20T10:04:56.051319+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.67.41.2340.pcap",
+   "size_bytes": 146181558,
+   "sha256": "50b3564b1529a62d586bd95473a3f9e012db1481592212c0ae3e71583e184be0",
+   "mtime_utc": "2026-12-20T13:52:17.408611+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capDESKTOP-AN3U28N-172.31.67.80.1990.pcap",
+   "size_bytes": 130513730,
+   "sha256": "2e8c79d03dbdf6992af94d56624f4ab4fa4036ea30152d9b5c3b8dd821628590",
+   "mtime_utc": "2026-12-20T10:56:50.164633+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capEC2AMAZ-O4EL3NG-172.31.64.81.14930.pcap",
+   "size_bytes": 23391333,
+   "sha256": "a870eed66587fcc3de19e289b7f94116d80ed7d8ca1635c1ab22b2328b223dc7",
+   "mtime_utc": "2026-12-19T16:03:31.412582+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capEC2AMAZ-O4EL3NG-172.31.66.17.14930.pcap",
+   "size_bytes": 39823628,
+   "sha256": "d057087cad2170a938f46e27993b6830f89cf8383b82715b209b02c5eb2e3a27",
+   "mtime_utc": "2026-12-19T16:03:31.280582+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capEC2AMAZ-O4EL3NG-172.31.66.5.1986.pcap",
+   "size_bytes": 27825056,
+   "sha256": "a250dad38323fddea35fa4707157b82b12bab1961ae096d26e9257d9a102fba4",
+   "mtime_utc": "2026-12-21T11:50:09.187233+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capEC2AMAZ-O4EL3NG-172.31.67.38.14930.pcap",
+   "size_bytes": 22777323,
+   "sha256": "feae4feea899bb44c9481d115136e8d8ced3a4d4bfd53220814d70d267a1ef4d",
+   "mtime_utc": "2026-12-19T16:03:31.004582+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capEC2AMAZ-O4EL3NG-172.31.67.42.9908.pcap",
+   "size_bytes": 44644036,
+   "sha256": "7333fb06729d181077d3fdc14bb0b72196e21100cdfa528b870f4eb149bca409",
+   "mtime_utc": "2026-12-19T17:50:03.661023+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capEC2AMAZ-O4EL3NG-172.31.68.12.9908.pcap",
+   "size_bytes": 51131779,
+   "sha256": "4af3d01934d986606c6a3e17c4504efcef626ee1835cf15e43daabde909c1c6f",
+   "mtime_utc": "2026-12-19T17:50:03.640023+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capEC2AMAZ-O4EL3NG-172.31.68.14.9908.pcap",
+   "size_bytes": 48068240,
+   "sha256": "ec9ad0387cbdf3cfc3c80bf8fec5b96af0b5cb757bdeccf364e1c928809d008e",
+   "mtime_utc": "2026-12-19T17:50:03.231023+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capEC2AMAZ-O4EL3NG-172.31.69.9.2010.pcap",
+   "size_bytes": 91445464,
+   "sha256": "4e794f29ed6921a68ad6640b5d15be799783dafeb1b69d81b447ef2c02fde58d",
+   "mtime_utc": "2026-12-19T18:50:36.676738+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.64.106.1978.pcap",
+   "size_bytes": 263058835,
+   "sha256": "c010ee0f1df0a28874a07a6c710949b3d3ab2c5b53e5d99cb5241983af3103e1",
+   "mtime_utc": "2026-12-21T18:23:22.628734+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.65.49.8993.pcap",
+   "size_bytes": 238238006,
+   "sha256": "c0961abc2c69314d106f671b90f1a1223a08b999b81f5624cdbf34de759ce4e0",
+   "mtime_utc": "2026-12-20T17:53:00.848441+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.65.61.13775.pcap",
+   "size_bytes": 52733002,
+   "sha256": "e7caa0fb2eaa5479f5f76539bd79ef3ae3778e7506e44b06863b13ddc4b6ac99",
+   "mtime_utc": "2026-12-20T12:13:22.649598+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.65.68.13145.pcap",
+   "size_bytes": 109504317,
+   "sha256": "c7b3883b9cfa41fa20b49848a78db2e2ebc88f76d8f8b8fc315fe16a4c1a2711",
+   "mtime_utc": "2026-12-20T18:14:07.981486+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.65.77.1997.pcap",
+   "size_bytes": 1820904035,
+   "sha256": "aaed398af52cd1fea963b4706b87455972cd00f3016a57a7db7439dbf34b5429",
+   "mtime_utc": "2026-12-21T10:50:16.329571+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.65.77.2005.pcap",
+   "size_bytes": 836725697,
+   "sha256": "77d1efe13486c9003898da4b6e40886391c1d82683f032b23a740cacaf7e6cbc",
+   "mtime_utc": "2026-12-21T10:15:32.867055+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.65.77.2016.pcap",
+   "size_bytes": 774137232,
+   "sha256": "48ec52a75675653018797b5601d0d7006f235316eb2aebc15adbebdfe18ccf75",
+   "mtime_utc": "2026-12-21T09:49:43.242699+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.66.118.9128.pcap",
+   "size_bytes": 305793623,
+   "sha256": "7f214d478dd4ac992bcdaf7d0553f1e78ee8c5e5c6b1f5f1911440c4a2d10744",
+   "mtime_utc": "2026-12-20T21:49:53.365138+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.66.9.1990.pcap",
+   "size_bytes": 158146782,
+   "sha256": "e666c751f874e674f8dedbc83e65f39e4a020a1d6eb83467783d406e993cbdbb",
+   "mtime_utc": "2026-12-20T10:56:49.970633+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.67.108.15821.pcap",
+   "size_bytes": 42858538,
+   "sha256": "1a2792fa45ff76ad36a3dbce3b845a9275455f06b6a798f18fba4e8edd905634",
+   "mtime_utc": "2026-12-21T04:10:31.646690+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.67.111.9591.pcap",
+   "size_bytes": 194662782,
+   "sha256": "b8848f2020652c7c7f7a95b154220939acf8be483db6fa528ebc5dfd75241210",
+   "mtime_utc": "2026-12-20T11:50:48.202608+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.67.121.8993.pcap",
+   "size_bytes": 203726885,
+   "sha256": "46fe251ec220c2b1c9e386db9d97cf83e97529240e77e4ddb7d0f3a8cb462f6f",
+   "mtime_utc": "2026-12-20T17:53:00.935441+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.67.14.2690.pcap",
+   "size_bytes": 213698994,
+   "sha256": "390f8e6941678018d38402684d4985409801c34c03edac4881feeb2dfd836a6d",
+   "mtime_utc": "2026-12-20T14:18:35.450562+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capPC1-172.31.67.9.9174.pcap",
+   "size_bytes": 459230071,
+   "sha256": "d5ff5e50d5fe46487841ff08c56e722f983fde5f1bbfc125e23d3700e23acf45",
+   "mtime_utc": "2026-12-21T05:52:41.537949+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-02-03-2018_capWIN-J6GMIG1DQE5-172.31.65.42.7701.pcap",
+   "size_bytes": 23379087,
+   "sha256": "80a15d295b1f16c76659c07da46bb6abd2b259b019c518eb13c89cc26c65b4a9",
+   "mtime_utc": "2026-12-19T14:12:32.249020+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capDESKTOP-AN3U28N-172.31.64.122.2053.pcap",
+   "size_bytes": 159086894,
+   "sha256": "2b8e390ab65d91ee14b7c4ab3eb2c4c72314dcd23f9306f8af42307bf276e5b4",
+   "mtime_utc": "2026-12-20T10:04:26.332319+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capDESKTOP-AN3U28N-172.31.64.125.1990.pcap",
+   "size_bytes": 137885399,
+   "sha256": "ddbb9131f416739c24c3683bb5d6eed51b62836a552d54cd195a73bc59cc1cbd",
+   "mtime_utc": "2026-12-20T10:56:50.714633+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capDESKTOP-AN3U28N-172.31.64.99.12742.pcap",
+   "size_bytes": 105689478,
+   "sha256": "67a683f844421700c6fa483d4f19c9b3185752789f33f8f51cdbdfa6437e4dc0",
+   "mtime_utc": "2026-12-20T16:12:58.796278+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capDESKTOP-AN3U28N-172.31.65.56.1953.pcap",
+   "size_bytes": 158507607,
+   "sha256": "67994125e125108d1cf0ab84edc1e324e629eb7d31db2ee461fd879d37abf07a",
+   "mtime_utc": "2026-12-21T17:51:14.152145+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capDESKTOP-AN3U28N-172.31.65.88.3101.pcap",
+   "size_bytes": 106743399,
+   "sha256": "06475cd343eb887eaad975fa7be8d090b547d01ac533198339932d0910e0d1b9",
+   "mtime_utc": "2026-12-20T01:50:27.547744+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capDESKTOP-AN3U28N-172.31.66.54.13145.pcap",
+   "size_bytes": 102933179,
+   "sha256": "dd26d3297e71d5bf906b5904382cbead4c9b7bf7d75914e3e7252dc107640fd7",
+   "mtime_utc": "2026-12-20T18:14:06.601486+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capDESKTOP-AN3U28N-172.31.67.54.9591.pcap",
+   "size_bytes": 172284577,
+   "sha256": "c67e289b5beddad1f1e458c8b74442dd8c9afee9305f0e7cae694169b2148b39",
+   "mtime_utc": "2026-12-20T11:50:47.578608+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capEC2AMAZ-O4EL3NG-172.31.64.104.15258.pcap",
+   "size_bytes": 3321125,
+   "sha256": "9b0efa31300af6292bdf7952130a51f7acab9c1df775c829c153b206cd617a75",
+   "mtime_utc": "2026-12-19T18:03:51.310052+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capEC2AMAZ-O4EL3NG-172.31.64.7.2322.pcap",
+   "size_bytes": 11971382,
+   "sha256": "8454f9e94f1c7588d1b17c03b39aa6eeb5f4b8c7e23bd862fb13e692dff709c7",
+   "mtime_utc": "2026-12-19T15:04:33.168609+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capEC2AMAZ-O4EL3NG-172.31.64.70.1902.pcap",
+   "size_bytes": 42333614,
+   "sha256": "17cf0d8be40cbaa29fadf0ffa55f32a5de356826becf1ccd6ffdf7b80b3ad269",
+   "mtime_utc": "2026-12-19T16:54:36.209907+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capEC2AMAZ-O4EL3NG-172.31.66.12.1902.pcap",
+   "size_bytes": 41125863,
+   "sha256": "6fb956a7ca38fae664c6b3965bc15d891ad88614c53829b2abc81397e788fa04",
+   "mtime_utc": "2026-12-19T16:54:35.781907+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capEC2AMAZ-O4EL3NG-172.31.66.78.10429.pcap",
+   "size_bytes": 41784858,
+   "sha256": "46e776f06bbfcac512e7a0178e64d7b624ed0a746076319c87683d1fba4ecab4",
+   "mtime_utc": "2026-12-19T15:55:43.584586+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capEC2AMAZ-O4EL3NG-172.31.69.9.15258.pcap",
+   "size_bytes": 63456137,
+   "sha256": "1e6ef1f0ae93d92b8865a8a64a2a56412c7c74dc0b1e8538874f04d0eaa112d6",
+   "mtime_utc": "2026-12-19T18:03:51.661052+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.64.121.1995.pcap",
+   "size_bytes": 141699630,
+   "sha256": "91cb426a6f2584d8181d6232784949dd112f6149ad8e6ee5c65b55533d94b920",
+   "mtime_utc": "2026-12-21T00:15:55.637001+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.64.31.13253.pcap",
+   "size_bytes": 90680304,
+   "sha256": "56dd5ec4bb72d6de4fd90ad58260861dd45d22d6792ca2048eefef41897fc10a",
+   "mtime_utc": "2026-12-21T08:15:53.529868+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.64.32.11255.pcap",
+   "size_bytes": 364018265,
+   "sha256": "27489cef371a83b0dc9a71f9c5cbb244ed426d83c671438b209517f3d3f5b219",
+   "mtime_utc": "2026-12-21T03:56:30.019654+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.64.94.2009.pcap",
+   "size_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime_utc": "2026-12-20T22:11:00.773163+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.65.67.9128.pcap",
+   "size_bytes": 70681955,
+   "sha256": "244e091cd239bfc998f7ee37fadb5c4a4a390273380b158ea6f1b99629e65959",
+   "mtime_utc": "2026-12-20T21:49:53.124138+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.66.118.1898.pcap",
+   "size_bytes": 153158834,
+   "sha256": "4107dcf1c7e3e18d69b04beb6bbfa66a60ca33c8355ec7b907cc80d513f02d9d",
+   "mtime_utc": "2026-12-20T16:59:16.759328+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.66.96.1898.pcap",
+   "size_bytes": 194925308,
+   "sha256": "7b4bee79faaba74904eab11792605a571ed717188d7686620671e2ba6e58dbc1",
+   "mtime_utc": "2026-12-20T16:59:17.792328+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.67.102.1996.pcap",
+   "size_bytes": 139828166,
+   "sha256": "3ddb5044ab2854349673f1f082f678e086bf380b811efb7bd1dea7f421ac04fc",
+   "mtime_utc": "2026-12-20T07:50:40.716232+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.67.78.1884.pcap",
+   "size_bytes": 112471749,
+   "sha256": "d3f58a09ae67f28a6d51e68881dcc3e47527c8d5aa99eb07c74bf580eece4b00",
+   "mtime_utc": "2026-12-20T14:59:17.474107+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capPC1-172.31.67.97.1923.pcap",
+   "size_bytes": 255218631,
+   "sha256": "e386646b192f386165c7aa2ed69c933cc292d6eea623ffb874b333bb3e3b49d9",
+   "mtime_utc": "2026-12-20T22:52:27.039111+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-16-02-2018_capWIN-J6GMIG1DQE5-172.31.65.104.7701.pcap",
+   "size_bytes": 23692468,
+   "sha256": "ca8f61db88eb553b67b72e46e3c4bc4b82d1346130ef3a0d7720196f1da6a6ac",
+   "mtime_utc": "2026-12-19T14:12:45.427020+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.64.35.2041.pcap",
+   "size_bytes": 66989433,
+   "sha256": "3c2221545f239662d62b4ed4276b0339f6433c09a6f6aa1ef61e17b3761b8713",
+   "mtime_utc": "2026-12-19T23:51:35.823517+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.64.67.1953.pcap",
+   "size_bytes": 142863878,
+   "sha256": "aa15538b8f26abc2b9d0451c39ca1d2b04b6a806a3f7ea24a3984087fda64108",
+   "mtime_utc": "2026-12-21T17:51:13.486145+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.65.14.13335.pcap",
+   "size_bytes": 124293244,
+   "sha256": "da13a32231d800450648e242ca3480ee0d5589bbf3d05da92a95f1d7e79a7e6a",
+   "mtime_utc": "2026-12-21T16:23:07.919710+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.65.14.8972.pcap",
+   "size_bytes": 85082315,
+   "sha256": "9c45a74db66f925adbf30906896459868bfa17aa2c28528d3dc15d8e7bef32a3",
+   "mtime_utc": "2026-12-21T15:49:44.380796+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.65.86.8910.pcap",
+   "size_bytes": 280079424,
+   "sha256": "3146f15209a1e3c030a516d32696eb90f2b1cf2dd6f49a6cb13f23c4c1142a72",
+   "mtime_utc": "2026-12-20T19:51:45.562051+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.66.112.2690.pcap",
+   "size_bytes": 210217646,
+   "sha256": "71d490731cbaf64dc423b73459b890352d295229aa2fab37b30f2cc464ba7693",
+   "mtime_utc": "2026-12-20T14:18:35.179561+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.66.114.1978.pcap",
+   "size_bytes": 201662431,
+   "sha256": "019fb4be126a2cd6c869c4ffe1218db7a48b56557eb715cbe003684dbb6c40a4",
+   "mtime_utc": "2026-12-21T18:23:22.450734+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.66.115.2034.pcap",
+   "size_bytes": 211619707,
+   "sha256": "2145860d08e551daf2708d91ca4a585abb0644e30268528d2f2f9ed48f443b29",
+   "mtime_utc": "2026-12-20T18:59:17.476072+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.67.116.10437.pcap",
+   "size_bytes": 13343271,
+   "sha256": "124135601b8fe901bf362e57d8068ebe45f70c76b4cdf6b0748c0b81d0d02389",
+   "mtime_utc": "2026-12-21T02:18:00.917625+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capDESKTOP-AN3U28N-172.31.67.21.1963.pcap",
+   "size_bytes": 498351118,
+   "sha256": "0f13f50adb48c16c41e5aabb5b45b816608559db9593d9f47f059c82af382c52",
+   "mtime_utc": "2026-12-21T06:59:16.957689+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capEC2AMAZ-O4EL3NG-172.31.64.45.2875.pcap",
+   "size_bytes": 49500640,
+   "sha256": "eb188c46b3252f86bb9a7c8ced44df77fddcde3df00a8482e7d2189a46df9c1d",
+   "mtime_utc": "2026-12-19T22:50:35.409637+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capEC2AMAZ-O4EL3NG-172.31.64.81.1898.pcap",
+   "size_bytes": 45331706,
+   "sha256": "72dc90868de756f3cdd887891564bf78d686d1412580743cfcf9c034548ce65c",
+   "mtime_utc": "2026-12-19T20:52:24.646779+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capEC2AMAZ-O4EL3NG-172.31.65.121.13839.pcap",
+   "size_bytes": 101365474,
+   "sha256": "420ec26ec8aa872f02674d2b83d93887c3142ee4bb843ea24e3ed0e4635ebacd",
+   "mtime_utc": "2026-12-21T14:25:55.431585+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capEC2AMAZ-O4EL3NG-172.31.65.30.1996.pcap",
+   "size_bytes": 18941727,
+   "sha256": "e88a983093142377f1ee8573f347509176f4b73a30a69fe2bd42d0b5fb24c7f4",
+   "mtime_utc": "2026-12-20T07:50:40.599232+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capEC2AMAZ-O4EL3NG-172.31.66.105.1976.pcap",
+   "size_bytes": 92124004,
+   "sha256": "c93847a6c365bab6959cfe5a5b38f6227602648ae93c4d5f6d931aa7f7ec4a2b",
+   "mtime_utc": "2026-12-21T14:53:01.680943+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capEC2AMAZ-O4EL3NG-172.31.66.25.5528.pcap",
+   "size_bytes": 82764580,
+   "sha256": "99022b2237b805af6f9073175b09171194c73bbe257ae55b023dc943bba89936",
+   "mtime_utc": "2026-12-21T13:50:30.659593+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.45.15258.pcap",
+   "size_bytes": 64819928,
+   "sha256": "828b2f2e6a0cebd537323d747a8348a59fb3a07f8672e505050eede96ae28b3f",
+   "mtime_utc": "2026-12-19T18:03:51.907052+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capEC2AMAZ-O4EL3NG-172.31.68.25.3101.pcap",
+   "size_bytes": 114201757,
+   "sha256": "fca069e97d9d3a9ac63f08b26176969b28d355526474984bb64a10608799f131",
+   "mtime_utc": "2026-12-20T01:51:01.980745+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.64.18.2034.pcap",
+   "size_bytes": 163557507,
+   "sha256": "0c0dd28651e01aa20c5177690d8746b640c689e8b0178f062e59cee733afb939",
+   "mtime_utc": "2026-12-20T12:50:57.895362+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.64.94.2038.pcap",
+   "size_bytes": 13382440,
+   "sha256": "94a955ed06308b2936c013fb06d60f777ebcbef99058bc331f508c9028d6669d",
+   "mtime_utc": "2026-12-21T04:59:17.704950+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.65.117.1942.pcap",
+   "size_bytes": 937322662,
+   "sha256": "3ae404e3a661ae09a5e1b80abdf337aad9281adca0cf0aa85bae58a9c64eac18",
+   "mtime_utc": "2026-12-21T21:55:26.056708+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.65.13.1861.pcap",
+   "size_bytes": 296903302,
+   "sha256": "b88cf4052dc5bd757c4841952fdef08413b5e823309eb79ac3f0cbe597ecdb91",
+   "mtime_utc": "2026-12-21T00:53:11.986955+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.65.20.8972.pcap",
+   "size_bytes": 142823562,
+   "sha256": "d5016079846476f5de2a6173cb8f77f52760835b0b421752d873b31c0608af99",
+   "mtime_utc": "2026-12-21T15:49:45.260797+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.65.83.2009.pcap",
+   "size_bytes": 310624991,
+   "sha256": "783ce6c6cc81ba2ee9461ee43aec4d30638bbbd33b19e9d01e5d36cba207e33a",
+   "mtime_utc": "2026-12-20T22:10:59.576163+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.66.118.1995.pcap",
+   "size_bytes": 177998551,
+   "sha256": "5c409a123f3838731e97bef847da402b0d0278f621373c6f98d31d077ebfdff9",
+   "mtime_utc": "2026-12-21T00:15:56.364001+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.66.121.13253.pcap",
+   "size_bytes": 80425466,
+   "sha256": "034772fa187e24151f3625b5b34fe500b59d23bc60cbadfd7cd29a54e813b0c8",
+   "mtime_utc": "2026-12-21T08:15:53.255868+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.66.15.10437.pcap",
+   "size_bytes": 19815197,
+   "sha256": "0aa9dc64469b7b5c0d0bc1d0c71761c401d0339d012b5424c748ac7642822948",
+   "mtime_utc": "2026-12-21T02:18:01.148625+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.66.79.1903.pcap",
+   "size_bytes": 137840523,
+   "sha256": "c5fccf7037abfdb9731ca4efc9b97cd1fa3059b3c6e9218a47b1650f5d0cdf3b",
+   "mtime_utc": "2026-12-20T08:49:36.526703+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.66.92.1923.pcap",
+   "size_bytes": 256722678,
+   "sha256": "577509759b18ab9e4cd3e09ed66dd5b7f67369f4124895f551d668e4e45f9693",
+   "mtime_utc": "2026-12-20T22:52:27.205111+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.67.121.2690.pcap",
+   "size_bytes": 212521725,
+   "sha256": "e1034fda903f14cf9eb7085fddd25622684e77995817f9d6539c8997c9cc8447",
+   "mtime_utc": "2026-12-20T14:18:32.561561+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.67.33.10182.pcap",
+   "size_bytes": 69334532,
+   "sha256": "3a30cdd1da79e7ccd19c48069c38e4f0d3acb29b63b743291c1db43642666524",
+   "mtime_utc": "2026-12-19T20:01:14.935404+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.67.33.1904.pcap",
+   "size_bytes": 75349214,
+   "sha256": "897588929170beb6e16efedd580da125ebdd10f59436b56913cc07921d53a1c4",
+   "mtime_utc": "2026-12-19T19:49:51.471407+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capPC1-172.31.67.9.15821.pcap",
+   "size_bytes": 41286020,
+   "sha256": "e98d697cb38ff53f142775361470070719a6df52f8489fd359e5ded3bcc2ce34",
+   "mtime_utc": "2026-12-21T04:10:32.142690+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.65.73.7701.pcap",
+   "size_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime_utc": "2026-12-19T14:12:55.209020+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.10042.pcap",
+   "size_bytes": 944495702,
+   "sha256": "795914a771ee2a13a28619b9ca6737e487d9a7c5df3dbc3b5294f92dd85738b7",
+   "mtime_utc": "2026-12-21T12:22:16.567219+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.13839.pcap",
+   "size_bytes": 1064982294,
+   "sha256": "cf7aad150ac3fd94b3e3be1284a2dd79bbf32e7922a344eec88a271a4b04d816",
+   "mtime_utc": "2026-12-21T14:25:54.649585+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.1942.pcap",
+   "size_bytes": 368193344,
+   "sha256": "f85976ba18136a7096346d5b4145ee545678cc120e1ed14a38a40b71b030fce2",
+   "mtime_utc": "2026-12-21T21:55:26.086708+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.1958.pcap",
+   "size_bytes": 1363489448,
+   "sha256": "8aeeffb1a544a8d83550ca4d49f6e794644ddca1c2ea1ceb68159bee32d5081f",
+   "mtime_utc": "2026-12-21T12:52:12.956607+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.1986.pcap",
+   "size_bytes": 2167783660,
+   "sha256": "cd6712b6d1f83c02e439ca9e70692d2c3bdd9af7a2c58b031405b1d63bff2f96",
+   "mtime_utc": "2026-12-21T11:50:09.562233+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.1997.pcap",
+   "size_bytes": 1778016284,
+   "sha256": "774ce46b44aa09ccca0e6a75b6134d68cb2ff9a53968509c756eef55310afff3",
+   "mtime_utc": "2026-12-21T10:50:15.912571+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.2005.pcap",
+   "size_bytes": 839836305,
+   "sha256": "caf9cfbbd330a72cf9daf7702375fa503868670fbc71ee39e4419adda9159661",
+   "mtime_utc": "2026-12-21T10:15:33.206055+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.2016.pcap",
+   "size_bytes": 663109041,
+   "sha256": "b32e80432129b102c911b2bc7e4fab0e742e9d4c38a1769c5542775c2958eb51",
+   "mtime_utc": "2026-12-21T09:49:43.523699+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.5528.pcap",
+   "size_bytes": 1989639364,
+   "sha256": "d336e9cda218e03702eb3087b5343199e45a46e52862e8035d49d80f878b3cba",
+   "mtime_utc": "2026-12-21T13:50:30.016593+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.62.9931.pcap",
+   "size_bytes": 2578928879,
+   "sha256": "0618a8bf526d0a56c16be7365f878bac895b005414239b870e034563e065f049",
+   "mtime_utc": "2026-12-21T22:58:39.598679+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Friday-23-02-2018_capWIN-J6GMIG1DQE5-172.31.67.8.2322.pcap",
+   "size_bytes": 55948630,
+   "sha256": "d3290b8f499b4946e108e8b375ac561015e088259a437ae8c6d7529a9af92507",
+   "mtime_utc": "2026-12-19T15:04:33.383609+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_UCAP172.31.69.27.6930.pcap",
+   "size_bytes": 4193663,
+   "sha256": "4b96f1cbe0f520c2cabb42b3705d8ae156865417ca4610442a1b351b07866fdb",
+   "mtime_utc": "2026-12-19T13:49:34.815031+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.64.125.1903.pcap",
+   "size_bytes": 141109991,
+   "sha256": "6ba16a7574869539c2096bfd3dc6a115f64911725bf72154f9c5aa1b0c45003d",
+   "mtime_utc": "2026-12-20T08:49:37.024703+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.64.38.9787.pcap",
+   "size_bytes": 125719070,
+   "sha256": "37997fc3ee011785fd61b16eca90eb892abb673df13795d9f7e525aaa1dce68a",
+   "mtime_utc": "2026-12-20T05:50:12.611962+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.64.63.2034.pcap",
+   "size_bytes": 197736096,
+   "sha256": "0c657e79eed7fe9c5dc285d3218129b6af04c3a553a7521d07e67cd5406028e3",
+   "mtime_utc": "2026-12-20T12:50:57.242362+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.64.71.2053.pcap",
+   "size_bytes": 161061773,
+   "sha256": "4af11e82954e3c1442d23c4b4e2c0f1b20dcc59e42a525be35566a885efb2c19",
+   "mtime_utc": "2026-12-20T10:04:23.239319+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.64.75.1881.pcap",
+   "size_bytes": 157425912,
+   "sha256": "0c9bcb908771ef49cc50b3ec11e047facbaefe13c3414875e5341792b40d0d03",
+   "mtime_utc": "2026-12-20T20:59:17.358173+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.65.113.2034.pcap",
+   "size_bytes": 72972651,
+   "sha256": "9e752a845b3fec632df97e2a2aafab399201f76a233ca239184bc164cafacb99",
+   "mtime_utc": "2026-12-20T18:59:17.252072+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.65.50.12742.pcap",
+   "size_bytes": 116716214,
+   "sha256": "53aead1fa958facc4cd1deedf2018cce783689bd566ac8d21314e83f2dd6228f",
+   "mtime_utc": "2026-12-20T16:12:57.735278+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.65.81.13247.pcap",
+   "size_bytes": 154324264,
+   "sha256": "70a7794dc096279ef15f66e0a7cef99acdc1cb982134a2a3e89976e645fc8f5e",
+   "mtime_utc": "2026-12-20T20:10:07.977253+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.66.49.12665.pcap",
+   "size_bytes": 72568956,
+   "sha256": "3a4db83f9e97c9452b016e896963c4a492e7442e24fc628a30e8da2a5905d258",
+   "mtime_utc": "2026-12-21T20:19:55.237215+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.66.49.8234.pcap",
+   "size_bytes": 248988079,
+   "sha256": "1a3cb64f272b38914695162e5ebce9a68cc15c32857ec7adb8356173505cc39b",
+   "mtime_utc": "2026-12-21T19:50:02.451215+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.66.72.1996.pcap",
+   "size_bytes": 16875992,
+   "sha256": "3f4746ded627d81f68948d437e0492cc5062528bc5f462d10e94d630be7cd5f7",
+   "mtime_utc": "2026-12-20T07:50:40.999232+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.67.80.1881.pcap",
+   "size_bytes": 152390639,
+   "sha256": "e62d7860980addd9aeb334880d8a31c9883cc15219889e55b7caa89644d7d656",
+   "mtime_utc": "2026-12-20T20:59:16.535172+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capDESKTOP-AN3U28N-172.31.67.86.2053.pcap",
+   "size_bytes": 36055533,
+   "sha256": "1c933c7d45b5143873e8627aa2041507d3d7bd0aa395971f3cea3d7a9e16779e",
+   "mtime_utc": "2026-12-20T10:04:55.893319+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capEC2AMAZ-O4EL3NG-172.31.64.101.9787.pcap",
+   "size_bytes": 11826329,
+   "sha256": "140b9ebf391cc9bb9c7ca9ce4ce1b5ef272aba9a97774b44796cf6ab1956e127",
+   "mtime_utc": "2026-12-20T05:50:12.853962+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capEC2AMAZ-O4EL3NG-172.31.64.51.1888.pcap",
+   "size_bytes": 38834375,
+   "sha256": "45b0056a2242b28a9d628086fd4affaa00334aaa74602dd4b5a2384fc957ad4f",
+   "mtime_utc": "2026-12-20T04:53:06.225988+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capEC2AMAZ-O4EL3NG-172.31.65.39.16388.pcap",
+   "size_bytes": 71609149,
+   "sha256": "99db8a6e85c169acc16e90a1c6496d499e4abe9616f3a202b39a16b2d02f2dbc",
+   "mtime_utc": "2026-12-20T04:01:35.183000+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capEC2AMAZ-O4EL3NG-172.31.65.41.1888.pcap",
+   "size_bytes": 89224740,
+   "sha256": "f828c95f503d10f1054a4082a95a925e210c01e0dd69e791bea37b9e2af2e724",
+   "mtime_utc": "2026-12-20T04:53:07.093988+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capEC2AMAZ-O4EL3NG-172.31.66.26.9787.pcap",
+   "size_bytes": 23187136,
+   "sha256": "3b76820b0643c51772c5c4d3e4024eabc172f882b8fe9fffe51f75b70c14b780",
+   "mtime_utc": "2026-12-20T05:50:12.318962+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capEC2AMAZ-O4EL3NG-172.31.67.64.13839.pcap",
+   "size_bytes": 96482127,
+   "sha256": "b56651bf21a68e47a17fc4032a5ff32d37962448bc7ad5e98bb11631d0e75a01",
+   "mtime_utc": "2026-12-21T14:25:54.642585+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capEC2AMAZ-O4EL3NG-172.31.67.91.2030.pcap",
+   "size_bytes": 53083552,
+   "sha256": "a43e7e4def0c63946f5abdf468fb45f909cb065d79cce1cafc3534999c95de08",
+   "mtime_utc": "2026-12-20T00:49:42.688479+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capEC2AMAZ-O4EL3NG-172.31.68.12.1942.pcap",
+   "size_bytes": 65227981,
+   "sha256": "3e57684b35a4ca4d729c4a83fa57ecfdf15175e10194d1f0425bbdd9d7cb8122",
+   "mtime_utc": "2026-12-20T02:49:48.032033+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.64.116.13775.pcap",
+   "size_bytes": 5432792,
+   "sha256": "de98947cbdac91291ee7a37fc3f030b6706460a893ce0609a27fc8680ee5a884",
+   "mtime_utc": "2026-12-20T12:13:23.301598+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.64.40.8995.pcap",
+   "size_bytes": 604151594,
+   "sha256": "41ee462f28be279aee2a00de3a71ff39c14927bf49b5f1169d197f293e412112",
+   "mtime_utc": "2026-12-21T07:54:28.343818+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.64.41.1903.pcap",
+   "size_bytes": 135304350,
+   "sha256": "1f714dd9bc90a36ad1c4ff8e1644a62234ba896b2043e18105b4d150b0694738",
+   "mtime_utc": "2026-12-20T08:49:36.103703+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.64.64.13145.pcap",
+   "size_bytes": 99565173,
+   "sha256": "b2aa4864a51b5076e0f9cd3315c605d59877671a290c43233bc6633308963cff",
+   "mtime_utc": "2026-12-20T18:14:07.185486+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.10042.pcap",
+   "size_bytes": 939375784,
+   "sha256": "2c70478e4508533601ca0b28f10f6e84a844b3172c39d61d561e63dd2cf2d628",
+   "mtime_utc": "2026-12-21T12:22:16.484219+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.13335.pcap",
+   "size_bytes": 1144191605,
+   "sha256": "675d14644a9e03dc97849d135f2637d247af3b62c938ae232e24f0ac88787d38",
+   "mtime_utc": "2026-12-21T16:23:07.398710+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.13839.pcap",
+   "size_bytes": 1063092205,
+   "sha256": "137ba2063caf2cec32c225f75f6100b26f6ad33811c82c7299f388b5386bed2b",
+   "mtime_utc": "2026-12-21T14:25:54.259585+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.1901.pcap",
+   "size_bytes": 1367138852,
+   "sha256": "1747843820a4d36eaa8932e2a0b84b0b11c305288c86f5b83a9ef863a099356e",
+   "mtime_utc": "2026-12-21T16:51:20.205478+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.1913.pcap",
+   "size_bytes": 1461778066,
+   "sha256": "cfc6d59c456c43a2c48c1487e8471848a3ee2b2c32a696d82650a23d4228012b",
+   "mtime_utc": "2026-12-21T18:52:53.535216+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.1942.pcap",
+   "size_bytes": 454130397,
+   "sha256": "08a2d0afd473a90e7f9f954f072d40261e4f83df82fd264885d5c75dd7ab914b",
+   "mtime_utc": "2026-12-21T21:55:26.906708+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.1953.pcap",
+   "size_bytes": 2205375479,
+   "sha256": "9b44a7604b21f520639d7b90d0da09cff30f7f8f3254e9d8e849d1081b17b35b",
+   "mtime_utc": "2026-12-21T17:51:13.452145+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.1958.pcap",
+   "size_bytes": 1370492020,
+   "sha256": "3e6cc5c28c1a783f359970a8cafcb41c449ea01a5f2832f9ebd952633f927e7e",
+   "mtime_utc": "2026-12-21T12:52:13.228607+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.1978.pcap",
+   "size_bytes": 1117500600,
+   "sha256": "afad3d7c3c554d3837168ffc6b54fdea8c7abc315aa7e5531fc05e5cf2434f28",
+   "mtime_utc": "2026-12-21T18:23:22.224735+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.1986.pcap",
+   "size_bytes": 2192920577,
+   "sha256": "2a20513b16686034a287f37579571153cb62f260827c8e86aa4594e6bd04b490",
+   "mtime_utc": "2026-12-21T11:50:09.402233+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.1997.pcap",
+   "size_bytes": 1825613023,
+   "sha256": "58da4b6c5467ea4e49c2ee3f97405216ec6cde5ea87ebe88e15f505422f92d85",
+   "mtime_utc": "2026-12-21T10:50:15.348571+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.2005.pcap",
+   "size_bytes": 832129038,
+   "sha256": "49ab7b2e801026ff92c48fc505d8d75c6e5e513389731547a291990545113e88",
+   "mtime_utc": "2026-12-21T10:15:33.264055+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.2016.pcap",
+   "size_bytes": 749685533,
+   "sha256": "b644e2d26661f91daf7e8072588b2382cbe058b5a435927d1ad038339d7b8b88",
+   "mtime_utc": "2026-12-21T09:49:42.696699+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.5528.pcap",
+   "size_bytes": 2011474375,
+   "sha256": "43002428327edf0d465ac1859c80d29d2b08c9473dab9140575e1b5da30fde4c",
+   "mtime_utc": "2026-12-21T13:50:29.907593+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.8972.pcap",
+   "size_bytes": 2627187375,
+   "sha256": "5b10dcaa069d10e757bebcfbc3ccb1d7d8b96451e1748f4e60fde04bb3b086bb",
+   "mtime_utc": "2026-12-21T15:49:44.872797+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.65.77.9931.pcap",
+   "size_bytes": 2653901258,
+   "sha256": "29b75c79259534b69a8a76c7fe57614fceeab2a00ef122db6fbd1754809328ec",
+   "mtime_utc": "2026-12-21T22:58:39.835679+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.66.69.9174.pcap",
+   "size_bytes": 360777232,
+   "sha256": "6dd41d99817ce7510837c37128ee1799f4a9119aaae387a2299daff89ce6c9fc",
+   "mtime_utc": "2026-12-21T05:52:41.845949+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.66.96.13775.pcap",
+   "size_bytes": 4281437,
+   "sha256": "449b98b78f17e701a009800005318d6287f72753a084d2b1703e401ac829859c",
+   "mtime_utc": "2026-12-20T12:13:23.141598+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.67.107.2009.pcap",
+   "size_bytes": 268405542,
+   "sha256": "b285e950f14f7813a87265b8d325ea68a44e5ee9859f7ae5bb263d653bedeaee",
+   "mtime_utc": "2026-12-20T22:11:02.020163+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.67.9.8588.pcap",
+   "size_bytes": 241150836,
+   "sha256": "d0e156fdfbcb35d958e142eddb0f30d9accf6b553678090f1fd910a9376f4de0",
+   "mtime_utc": "2026-12-20T15:52:55.407231+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capPC1-172.31.67.97.1901.pcap",
+   "size_bytes": 113108007,
+   "sha256": "afd5c1c1caa2bfbbb7376b8706b54438fdb801e3acd6b11fb1e2296c355340af",
+   "mtime_utc": "2026-12-21T16:51:21.081478+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capWIN-J6GMIG1DQE5-172.31.67.30.7701.pcap",
+   "size_bytes": 1845885,
+   "sha256": "b557c6518faeed0105f03d666c9ec3795abf3073a3434a539e0b8bab53f332aa",
+   "mtime_utc": "2026-12-19T14:12:55.515020+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-01-03-2018_capWIN-J6GMIG1DQE5-172.31.67.62.13253.pcap",
+   "size_bytes": 93603665,
+   "sha256": "541e35d3abc70c949a436c52344ef81b8ca8e32627890889d55fa2acc7d6efa7",
+   "mtime_utc": "2026-12-21T08:15:54.326868+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capDESKTOP-AN3U28N-172.31.64.35.8588.pcap",
+   "size_bytes": 196211681,
+   "sha256": "4bff057569f445a6868815c3ebad83e35df7d9e683507b31c891872386a61f59",
+   "mtime_utc": "2026-12-20T15:52:54.926231+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capDESKTOP-AN3U28N-172.31.66.62.1901.pcap",
+   "size_bytes": 105792414,
+   "sha256": "68612eb1051eed14efa509bcf84d9417756921379ba95b1593ee4ce47a2b6178",
+   "mtime_utc": "2026-12-21T16:51:20.986478+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.64.8.14930.pcap",
+   "size_bytes": 37955511,
+   "sha256": "066789e6ae23b37778e312e310a006bfe5b4809e89b3293ae8e311ed2bd30cea",
+   "mtime_utc": "2026-12-19T16:03:31.301582+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.64.81.1902.pcap",
+   "size_bytes": 36846013,
+   "sha256": "2398ca6f28ba72e78a7ff20d4b5e45d524886f88a5ed3ea81da6345aaaefc9c8",
+   "mtime_utc": "2026-12-19T16:54:36.591907+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.64.87.10429.pcap",
+   "size_bytes": 34390435,
+   "sha256": "e8cb93e72d0f25de6d1429fe140cfda96fca12d3a2545bad47d8cdceb911b375",
+   "mtime_utc": "2026-12-19T15:55:43.242586+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.65.121.10182.pcap",
+   "size_bytes": 74945220,
+   "sha256": "061d5170f2c203b664fa83cb6f09c3d16af3c76931dea498a7a33b3d1e6e029d",
+   "mtime_utc": "2026-12-19T20:01:14.827404+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.65.121.1904.pcap",
+   "size_bytes": 21974550,
+   "sha256": "e0e0f9f8e376e217534959cfdd4312db3aa2991b2348ac4ca27cb92d5f8337c5",
+   "mtime_utc": "2026-12-19T19:49:51.140407+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.65.37.15258.pcap",
+   "size_bytes": 63276100,
+   "sha256": "02b086281c924bb17566d2cd74042b8578656e2f4c24b8a95740ee668a586f54",
+   "mtime_utc": "2026-12-19T18:03:51.810052+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.65.41.10042.pcap",
+   "size_bytes": 19600699,
+   "sha256": "eb3bbbf338333044bfb8b94843a04cdc0e02736e619cad9b1b77f7e9aa073b13",
+   "mtime_utc": "2026-12-21T12:22:16.937219+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.120.10182.pcap",
+   "size_bytes": 74587393,
+   "sha256": "6624c40cdf7a7f18ad45ddc5bb1e774e8d41cc55d4b34d5f7843e18c91ce5fb4",
+   "mtime_utc": "2026-12-19T20:01:14.860404+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.120.1904.pcap",
+   "size_bytes": 58855746,
+   "sha256": "f6a4a9555091249a48857e614ef88649fb63cec252dab2cb95b9c87f59f40a6a",
+   "mtime_utc": "2026-12-19T19:49:51.412407+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.37.10429.pcap",
+   "size_bytes": 47951627,
+   "sha256": "027664955bb47cc21c280cef579dc6a815d077648ed3d38b30e71e1e637a4b44",
+   "mtime_utc": "2026-12-19T15:55:42.432585+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.67.10042.pcap",
+   "size_bytes": 22196897,
+   "sha256": "bc3ee5c3a8bcfe1917c7a87a6be4c5129be9b03c23290a4f45105de8f3de9196",
+   "mtime_utc": "2026-12-21T12:22:16.756219+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.68.26.10182.pcap",
+   "size_bytes": 73624110,
+   "sha256": "9aa3c7e16ac9a0087cf07ffa374b2daa205cd0075f1a9fce00cc69d4145377fa",
+   "mtime_utc": "2026-12-19T20:01:14.899404+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.68.8.2322.pcap",
+   "size_bytes": 17630132,
+   "sha256": "c01f55820650faedb0b161b69c184c387de7549f94244ca5d99a7b7be52658de",
+   "mtime_utc": "2026-12-19T15:04:33.319609+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capEC2AMAZ-O4EL3NG-172.31.69.9.2010.pcap",
+   "size_bytes": 39537751,
+   "sha256": "df7e12b49b8913852679805caf309bd5af4d704e93384ce7787827fd4fa9c978",
+   "mtime_utc": "2026-12-19T18:50:45.921738+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.64.113.9174.pcap",
+   "size_bytes": 374570128,
+   "sha256": "fb2caaa0f40a34f95133f6ec4415035dfe12434f295c57ce420dcffdb73304bf",
+   "mtime_utc": "2026-12-21T05:52:41.782949+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.64.116.13443.pcap",
+   "size_bytes": 46648106,
+   "sha256": "dda04bca2c737ebc747113857471a3affcc997c251ee121c2a61c65ce0602eb2",
+   "mtime_utc": "2026-12-21T06:12:52.951949+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.64.40.1963.pcap",
+   "size_bytes": 474079937,
+   "sha256": "d2d251ecce4fb23d7135f5f022ca45b78098e53755b75d13c5d9300bda0aac4e",
+   "mtime_utc": "2026-12-21T06:59:17.427689+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.64.64.2044.pcap",
+   "size_bytes": 378177786,
+   "sha256": "747db48bceb3caabfe6e88891e3bd2a7dc8d4539928e877f4c61b4fe8241e968",
+   "mtime_utc": "2026-12-21T01:54:55.933635+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.64.97.1884.pcap",
+   "size_bytes": 117802155,
+   "sha256": "0efbcf6f2fa2777a1177522a6573cd462bc8aaac2aeea512927e6ead71451943",
+   "mtime_utc": "2026-12-20T14:59:17.690107+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.65.100.2038.pcap",
+   "size_bytes": 126001034,
+   "sha256": "08cb7e900fd5b9f495be6b5aab814f67884ed29c1ab3d4e8d8e874ea3236b8cb",
+   "mtime_utc": "2026-12-21T04:59:17.855950+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.65.117.2340.pcap",
+   "size_bytes": 144131163,
+   "sha256": "31b34d94d88f719eac58cd42b22208bdaaca97ff1a7d25ffdb4f6d8404e473a0",
+   "mtime_utc": "2026-12-20T13:52:16.861611+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.65.13.13443.pcap",
+   "size_bytes": 49565614,
+   "sha256": "2274e8b878c182c1fce9443d1c7ebfe44dcad6388c60af08af228d2afa04dc1b",
+   "mtime_utc": "2026-12-21T06:12:52.207949+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.65.83.15821.pcap",
+   "size_bytes": 39061347,
+   "sha256": "7d5f4867083f3514e8f391d3c27d58ada6e9c4ef904f5f03490ea68548598bd5",
+   "mtime_utc": "2026-12-21T04:10:31.963690+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.66.69.13247.pcap",
+   "size_bytes": 183061781,
+   "sha256": "c22ca1412a2141294763dd6e3597c25446c36cf8394a111d084b15ce92b3e22e",
+   "mtime_utc": "2026-12-20T20:10:07.959253+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.66.79.2012.pcap",
+   "size_bytes": 310861083,
+   "sha256": "b7d4c8345949c004bfc75f460186b02a296ea39743ba62d2703979eafa79e7e7",
+   "mtime_utc": "2026-12-21T08:52:36.815702+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.66.96.1881.pcap",
+   "size_bytes": 127288295,
+   "sha256": "475fd0c0cee46889e0b336e76bafc4b2cfd5b12d57900682e5bc889ddbf4820f",
+   "mtime_utc": "2026-12-20T20:59:17.239172+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.66.99.2012.pcap",
+   "size_bytes": 299905658,
+   "sha256": "8cd878c42ffff51a37e975b7bed79d532a9429a935dff32b119b355f1dc6ef07",
+   "mtime_utc": "2026-12-21T08:52:36.815702+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.67.104.1881.pcap",
+   "size_bytes": 138266518,
+   "sha256": "1787a2a3f17c5ea6a44b4651a06e32e43b342d3b802c50e971294b3ff789db7d",
+   "mtime_utc": "2026-12-20T20:59:16.648173+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.67.108.1923.pcap",
+   "size_bytes": 238662134,
+   "sha256": "ca643ef6dda785996a73ba9c2c66e1366a97979140a38a279dcc3c3a5d4b4e70",
+   "mtime_utc": "2026-12-20T22:52:27.262111+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.67.123.13443.pcap",
+   "size_bytes": 65362788,
+   "sha256": "3f7e319506e69f1257c7ac18d45e442d5d9d0f2ee2e5c4c3bf342cdcac371612",
+   "mtime_utc": "2026-12-21T06:12:52.589949+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capPC1-172.31.67.78.1898.pcap",
+   "size_bytes": 140775708,
+   "sha256": "a570bdb1b68f11f31246d9102d38d2473d15eecabd16012386beeb63d579104e",
+   "mtime_utc": "2026-12-20T16:59:17.013328+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-15-02-2018_capWIN-J6GMIG1DQE5-172.31.65.69.2005.pcap",
+   "size_bytes": 6040447,
+   "sha256": "3fa3ce4dabc3c4db1935fb3f1079635701c366ab6737e329b01289510e0b300b",
+   "mtime_utc": "2026-12-21T10:15:33.343055+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capDESKTOP-AN3U28N-172.31.64.46.1949.pcap",
+   "size_bytes": 100844447,
+   "sha256": "b20f9b4d150f9e25b15a88e9f4e31d53940cd55bc3210bbbd3706dcd6d7988f3",
+   "mtime_utc": "2026-12-20T06:51:47.005416+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capDESKTOP-AN3U28N-172.31.64.65.13145.pcap",
+   "size_bytes": 94369274,
+   "sha256": "ebf5202eb98c80cafcdde1665bb6f1b4ff8c748625b04c1b39d96d14a61af7ca",
+   "mtime_utc": "2026-12-20T18:14:07.542486+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capDESKTOP-AN3U28N-172.31.65.50.8910.pcap",
+   "size_bytes": 223568730,
+   "sha256": "b7b670a5462dd4654d7e9230419a8770f60f74b1226f76c6d92249b5c9b389be",
+   "mtime_utc": "2026-12-20T19:51:45.023206+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capDESKTOP-AN3U28N-172.31.66.22.2041.pcap",
+   "size_bytes": 69302656,
+   "sha256": "d3ff5ec128746c3442f8ed660317e18c30ff5d1dc37576ee5cb137e47295da8c",
+   "mtime_utc": "2026-12-19T23:51:35.256517+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capDESKTOP-AN3U28N-172.31.67.28.9128.pcap",
+   "size_bytes": 279404794,
+   "sha256": "f07ae27eeabaf0d0cf856dfe2d927300ec94d3c8b836c316545f8fee5557e624",
+   "mtime_utc": "2026-12-20T21:49:52.845138+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capDESKTOP-AN3U28N-172.31.67.32.13247.pcap",
+   "size_bytes": 166847434,
+   "sha256": "8c8d08403949c64a8752caab7e614564781263da8970b80bedc5e983541c66a3",
+   "mtime_utc": "2026-12-20T20:10:08.996253+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capDESKTOP-AN3U28N-172.31.67.63.11063.pcap",
+   "size_bytes": 75826738,
+   "sha256": "9d27b6b510291694f0427994960c513cb3c713004fdc3c557254b7a73497793c",
+   "mtime_utc": "2026-12-20T03:50:25.328005+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capDESKTOP-AN3U28N-172.31.67.63.16388.pcap",
+   "size_bytes": 65025862,
+   "sha256": "5899c8e3f0ce2d2693ee0d22ea54c848491728b94f63c912139569ba19d74189",
+   "mtime_utc": "2026-12-20T04:01:34.723000+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capEC2AMAZ-O4EL3NG-172.31.66.55.1982.pcap",
+   "size_bytes": 13414869,
+   "sha256": "c46307db4185070eea37fadeb9f60a746444fb990d39d5580198ac063d89c180",
+   "mtime_utc": "2026-12-19T21:50:04.670674+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capEC2AMAZ-O4EL3NG-172.31.66.70.2875.pcap",
+   "size_bytes": 28792908,
+   "sha256": "da9726a06e98e656c6a9f2e6c30f51b86fa8710d0f0f574d4329d5ba56b98bb6",
+   "mtime_utc": "2026-12-19T22:50:35.057637+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.17.2030.pcap",
+   "size_bytes": 17520358,
+   "sha256": "94fb4207004a41bc4c89f47330c099a2d3eb7addad5ca0b1fe4af3f377608fe1",
+   "mtime_utc": "2026-12-20T00:49:43.034479+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.24.3101.pcap",
+   "size_bytes": 113096574,
+   "sha256": "c2e1714c4a2c7334ed70c96190a1cb9a410568e338c85d1c96dabb5bbe29c1a2",
+   "mtime_utc": "2026-12-20T01:50:31.622744+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.42.1942.pcap",
+   "size_bytes": 105087066,
+   "sha256": "117c86246d2150941dda802d3c8079ceade087f601ca347ec2d5f1b871d01041",
+   "mtime_utc": "2026-12-20T02:49:47.404033+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capEC2AMAZ-O4EL3NG-172.31.69.5.1982.pcap",
+   "size_bytes": 34350316,
+   "sha256": "250523f7a0e83b0c5e7db0b31da8350ade14fb7478f402e4aaf7068d5aaa0e1c",
+   "mtime_utc": "2026-12-19T21:50:04.481674+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.64.121.13253.pcap",
+   "size_bytes": 625942444,
+   "sha256": "d613b9c497b190637b2a030fac09b84be45492f31f177e49b9a43213167930cd",
+   "mtime_utc": "2026-12-21T08:15:50.217868+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.64.121.8995.pcap",
+   "size_bytes": 578233087,
+   "sha256": "b4cae6de0df6cccf9766ee7e2ece54e4cd8ab715bf74b68a63b59de2c6654c58",
+   "mtime_utc": "2026-12-21T07:54:27.331818+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.65.6.12665.pcap",
+   "size_bytes": 441290057,
+   "sha256": "ed014b31b1ecb9244a79f90287c9bade4c1e6c2b564ba166161e059256804089",
+   "mtime_utc": "2026-12-21T20:19:50.395215+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.65.6.8234.pcap",
+   "size_bytes": 441284312,
+   "sha256": "e6695cc11f86f0033fddbd559ad871a87866bd640f8d9e77d21ef47a3cd9f919",
+   "mtime_utc": "2026-12-21T19:49:10.538215+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.65.79.2065.pcap",
+   "size_bytes": 36014769,
+   "sha256": "584cd699a162fd363858967437fcd3e7173e09c6a09d0ec4a44a2240d48ce8a4",
+   "mtime_utc": "2026-12-20T23:50:44.160858+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.65.80.1995.pcap",
+   "size_bytes": 201349027,
+   "sha256": "0af174a39e0e364c41bb0333a7b8bcc00fcea26b9016ef7b67ef2e3b644a95d2",
+   "mtime_utc": "2026-12-21T00:15:55.618001+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.66.102.2065.pcap",
+   "size_bytes": 302284266,
+   "sha256": "8c6123e1d427663e1ca3b1883598b5d9f9c4bcb30caac1aa499a00d51ff6de2a",
+   "mtime_utc": "2026-12-20T23:50:43.703858+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.66.79.8995.pcap",
+   "size_bytes": 588180880,
+   "sha256": "50b01eb844d32fd460c64f8105fc0a99e19af4376a095eaa9d5b83ffb6428733",
+   "mtime_utc": "2026-12-21T07:54:28.189818+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.66.99.12665.pcap",
+   "size_bytes": 449958354,
+   "sha256": "b17f20cb69b36260204325c7c7508033897a6498cc5210150063b86382694166",
+   "mtime_utc": "2026-12-21T20:19:55.241215+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Thursday-22-02-2018_capPC1-172.31.67.78.2034.pcap",
+   "size_bytes": 204968193,
+   "sha256": "f9e590ffd1f05f1ed777fd7e2f111c56bcaa855b9b2fc19190ded02f83f8590e",
+   "mtime_utc": "2026-12-20T12:50:27.030361+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_UCAP172.31.69.27.6930.pcap",
+   "size_bytes": 5528560,
+   "sha256": "c7ebabbcec812c7f19d6b252b8eddd21c0db5dfe985bec924d100ba0ffcb198c",
+   "mtime_utc": "2026-12-19T13:49:55.149031+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capDESKTOP-AN3U28N-172.31.64.35.1898.pcap",
+   "size_bytes": 72557444,
+   "sha256": "4b8727baed1e6572b39a611ec9917d0063f6272e71e851f8855ccee9253f2bae",
+   "mtime_utc": "2026-12-19T20:52:24.868779+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capDESKTOP-AN3U28N-172.31.64.46.1949.pcap",
+   "size_bytes": 111322302,
+   "sha256": "e9ae28215b1150bb8ef9e44ae3b675696eb580382f132c20cdf12ffd5f586560",
+   "mtime_utc": "2026-12-20T06:51:46.679416+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capDESKTOP-AN3U28N-172.31.64.63.1884.pcap",
+   "size_bytes": 100373256,
+   "sha256": "f111e61efc71c0ff0ac345a9a4a4002f15585274388748c4562217a222eb5d4e",
+   "mtime_utc": "2026-12-20T14:59:16.613106+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capDESKTOP-AN3U28N-172.31.65.14.12742.pcap",
+   "size_bytes": 100868190,
+   "sha256": "0805e8c084221590d9ec5abdb769780911a93fa2ade918274600b70341367274",
+   "mtime_utc": "2026-12-20T16:12:58.401278+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capDESKTOP-AN3U28N-172.31.66.101.9591.pcap",
+   "size_bytes": 59716836,
+   "sha256": "abed9950871c9f75153d344645eb36e24eeb5cfc3d0318001f35e86045950962",
+   "mtime_utc": "2026-12-20T11:50:48.163608+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capDESKTOP-AN3U28N-172.31.67.119.1963.pcap",
+   "size_bytes": 464051074,
+   "sha256": "3e0696cdd145a3500a84cc037415afcf9a67c598625f5504b0d87ed77f071edb",
+   "mtime_utc": "2026-12-21T06:59:17.002689+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capDESKTOP-AN3U28N-172.31.67.63.13335.pcap",
+   "size_bytes": 177245806,
+   "sha256": "a30afbfa85f8bd28288528f0f4fbdb4f82b7538a1bca8ae7cbeba933fb2bba28",
+   "mtime_utc": "2026-12-21T16:23:07.958710+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capEC2AMAZ-O4EL3NG-172.31.65.32.1958.pcap",
+   "size_bytes": 51792335,
+   "sha256": "bebcc382ad1719888634fc7b4ea724b91c5a521e63f49799d62ddb910bee6ab4",
+   "mtime_utc": "2026-12-21T12:52:13.034607+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capEC2AMAZ-O4EL3NG-172.31.66.109.2875.pcap",
+   "size_bytes": 29976794,
+   "sha256": "458ee7939262218b458c79e78776ff9dfc8d4848eb074eed55c054fc162bd129",
+   "mtime_utc": "2026-12-19T22:50:35.759637+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capEC2AMAZ-O4EL3NG-172.31.66.16.2010.pcap",
+   "size_bytes": 45492215,
+   "sha256": "f2fc931a6e37ec37c76dbe6fde738c698525e352da292619a78fac11bdaa9f82",
+   "mtime_utc": "2026-12-19T18:50:45.790738+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capPC1-172.31.64.32.8993.pcap",
+   "size_bytes": 206916916,
+   "sha256": "6dff4e50a3fcefcb2cae4c295064e59a8d3041a1999fbc9efe9c8eb64953615d",
+   "mtime_utc": "2026-12-20T17:53:01.164441+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capPC1-172.31.64.33.8910.pcap",
+   "size_bytes": 172965871,
+   "sha256": "2c2d62416ac99c520ccf6880e7c7240db06ab499cfec0796dc4209dafa78ca73",
+   "mtime_utc": "2026-12-20T19:51:45.456206+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capPC1-172.31.64.37.1963.pcap",
+   "size_bytes": 459531838,
+   "sha256": "b3e4efedd03102f0c8082eb0c21dad63af6c547d0339390a93b55e957db55d26",
+   "mtime_utc": "2026-12-21T06:59:17.112689+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capPC1-172.31.66.102.11255.pcap",
+   "size_bytes": 399723147,
+   "sha256": "410d12421964fe0ff48cebdd8ff3e65e8d259e148468de8ea02848207bf5a0e1",
+   "mtime_utc": "2026-12-21T03:56:30.084654+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capPC1-172.31.66.110.2038.pcap",
+   "size_bytes": 46321848,
+   "sha256": "3dd11fe566aee0cb7815602619ab3109343510fe5ab093c664794c459080c2ba",
+   "mtime_utc": "2026-12-21T04:59:17.801950+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capPC1-172.31.66.46.2034.pcap",
+   "size_bytes": 222428709,
+   "sha256": "cb868d7b02253f186130840b917c003c3232e936801698c1f8bfd48497cd0605",
+   "mtime_utc": "2026-12-20T18:59:16.552072+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capPC1-172.31.66.92.13247.pcap",
+   "size_bytes": 138893667,
+   "sha256": "a2cfe4fd1312c26c028eb919bf82a41df7cd6b533913a34dad53b703b3dda345",
+   "mtime_utc": "2026-12-20T20:10:08.906253+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capPC1-172.31.67.107.1949.pcap",
+   "size_bytes": 106451792,
+   "sha256": "c82e8cc2209b0d797061652e8276796220fd7156c10932a0f50594cf320b9abe",
+   "mtime_utc": "2026-12-20T06:51:46.206416+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capPC1-172.31.67.76.1888.pcap",
+   "size_bytes": 43294848,
+   "sha256": "76c3a1516efaf941861e227d79864d26e78e83248aa2529631ee35a71cc6337c",
+   "mtime_utc": "2026-12-20T04:53:06.537988+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capWIN-J6GMIG1DQE5-172.31.64.80.2044.pcap",
+   "size_bytes": 372938382,
+   "sha256": "7e8d4435bd0df7a5fbc50033356f837861ab2d780cb1bc971fd5c21324fd4fd9",
+   "mtime_utc": "2026-12-21T01:54:43.083635+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-14-02-2018_capWIN-J6GMIG1DQE5-172.31.64.88.8588.pcap",
+   "size_bytes": 195945193,
+   "sha256": "cc94ecd77da3119cc45ad9a5969a818f412141d6178ea9f9a38e79264c4be2b4",
+   "mtime_utc": "2026-12-20T15:52:55.593231+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capDESKTOP-AN3U28N-172.31.64.118.1922.pcap",
+   "size_bytes": 149781223,
+   "sha256": "b681da056f3d9a4c0911a6ebfc91f09e4074a1942b2186c66e439fdbd7803da2",
+   "mtime_utc": "2026-12-20T09:49:53.093993+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capDESKTOP-AN3U28N-172.31.65.124.2034.pcap",
+   "size_bytes": 164378806,
+   "sha256": "be049e7080f993a35de6e41b4dead6c3aa6629026bedefb1e498a4f82593b8c0",
+   "mtime_utc": "2026-12-20T18:59:17.751072+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capDESKTOP-AN3U28N-172.31.65.126.1884.pcap",
+   "size_bytes": 147720528,
+   "sha256": "c56f6d49a57f2577cf5f490d1c0f757b2924b569e2b6b209c5901857559f9b44",
+   "mtime_utc": "2026-12-20T14:59:17.474107+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capDESKTOP-AN3U28N-172.31.66.101.1898.pcap",
+   "size_bytes": 138987637,
+   "sha256": "95993eba829e0452036585e7463a904bb8be8a6d86640095391c3c2b89b43104",
+   "mtime_utc": "2026-12-20T16:59:17.661328+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capDESKTOP-AN3U28N-172.31.66.112.2690.pcap",
+   "size_bytes": 92506152,
+   "sha256": "505792fc84bc4811a76c2dbfac45d1580d7dcb2540aee2f42c0a3dc850e8f518",
+   "mtime_utc": "2026-12-20T14:18:35.569561+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capDESKTOP-AN3U28N-172.31.67.101.11255.pcap",
+   "size_bytes": 369047246,
+   "sha256": "ad5d09ec4cd22e29757821566fac4d97450668b572e591c43ebec26184fd50a1",
+   "mtime_utc": "2026-12-21T03:56:29.983654+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capDESKTOP-AN3U28N-172.31.67.119.1913.pcap",
+   "size_bytes": 362395728,
+   "sha256": "66613d001a84c3f871ba317c9023b020665f05b1efccebb59b45e8b32abfacdc",
+   "mtime_utc": "2026-12-21T18:52:45.094216+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capDESKTOP-AN3U28N-172.31.67.13.2009.pcap",
+   "size_bytes": 259798672,
+   "sha256": "087e7602b1c1b241987bc27913dbf5af2d8bc5ad52c2e844a56517516631934b",
+   "mtime_utc": "2026-12-20T22:11:02.064162+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.64.123.1942.pcap",
+   "size_bytes": 68058168,
+   "sha256": "af65943603d9c182777148f018dd9dd64e8b01fe0dd1c8946ff12bb228748469",
+   "mtime_utc": "2026-12-20T02:49:48.167033+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.65.93.1982.pcap",
+   "size_bytes": 11488708,
+   "sha256": "6c936cb93fd742efd54fc6e829b701fd15d15eb40e3395d5ccc68c42161ae67d",
+   "mtime_utc": "2026-12-19T21:50:04.795674+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.66.78.1976.pcap",
+   "size_bytes": 92734497,
+   "sha256": "80df08091082e856d697cdaf875b06852a793344499f6f8d187c286a13db4451",
+   "mtime_utc": "2026-12-21T14:53:01.293943+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.37.11063.pcap",
+   "size_bytes": 81891601,
+   "sha256": "2285d5efc8e06720a9227f4cf5ae4db2a3428a84c82d1d662db79accde934c30",
+   "mtime_utc": "2026-12-20T03:50:24.200005+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.37.16388.pcap",
+   "size_bytes": 70285936,
+   "sha256": "2a28c076387f80322f1cea54808b037dea369de77f25c9dd8947345c61881dcf",
+   "mtime_utc": "2026-12-20T04:01:34.584000+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.47.11063.pcap",
+   "size_bytes": 112808467,
+   "sha256": "e40050965643fc14ba172c28a4dd3a878bf841f4907a73bf31563b558e0f84b2",
+   "mtime_utc": "2026-12-20T03:50:24.617005+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.47.16388.pcap",
+   "size_bytes": 69428699,
+   "sha256": "dc0c0dcc144afccba5c199ad998c71ad26930223a60a45a806459f1e4f9639e9",
+   "mtime_utc": "2026-12-20T04:01:34.685000+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.67.99.2030.pcap",
+   "size_bytes": 59682677,
+   "sha256": "f30b053f7dfe77bb75b38bf50a11c0a65bcd43608985b578bcb8901085042662",
+   "mtime_utc": "2026-12-20T00:49:42.270479+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.68.30.1898.pcap",
+   "size_bytes": 95197197,
+   "sha256": "87e5e9378f714bfeda35d67cdd64687c068778d254be19664733dc55e9e8a4f1",
+   "mtime_utc": "2026-12-19T20:52:22.520779+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capEC2AMAZ-O4EL3NG-172.31.68.5.2041.pcap",
+   "size_bytes": 83891693,
+   "sha256": "bd593b69ec15fa323a81c5b92dc51dc3a81f6cea61f2b1779d9cd5b1394715e1",
+   "mtime_utc": "2026-12-19T23:51:35.766517+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capPC1-172.31.64.121.15821.pcap",
+   "size_bytes": 36069498,
+   "sha256": "ffdca3dde69ea8ebbbd650e3868901e4b074c392640264b2f3d49836ec896be7",
+   "mtime_utc": "2026-12-21T04:10:30.792690+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capPC1-172.31.64.41.1845.pcap",
+   "size_bytes": 363945364,
+   "sha256": "3d729201d3fd91e15aa69642618bfbde7a9264310a9ee200c29e06b472d3318d",
+   "mtime_utc": "2026-12-21T02:52:00.362489+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capPC1-172.31.66.90.2012.pcap",
+   "size_bytes": 357008979,
+   "sha256": "35d9f930b307854aa372a5fdf6b19451b96a183884838df0cbb9193ffbfb8ff8",
+   "mtime_utc": "2026-12-21T08:52:36.822702+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capPC1-172.31.67.78.1978.pcap",
+   "size_bytes": 221883384,
+   "sha256": "4ac61b2466a5aade3ea5423b03e960f747aa57f379b75eab3bc7c06465d59aed",
+   "mtime_utc": "2026-12-21T18:23:22.970734+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capPC1-172.31.67.97.10437.pcap",
+   "size_bytes": 95887604,
+   "sha256": "298db847b59fce604dd654468c0831e2558c807099dc7960a7f3c11a083db1f7",
+   "mtime_utc": "2026-12-21T02:18:01.126625+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capWIN-J6GMIG1DQE5-172.31.65.108.1861.pcap",
+   "size_bytes": 308102535,
+   "sha256": "54ec3f0611ac5f13a63d50bfb0fbdd10f57b1c12429174e1a1d7d56f2fd16aa2",
+   "mtime_utc": "2026-12-21T00:53:12.346955+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capWIN-J6GMIG1DQE5-172.31.65.38.10437.pcap",
+   "size_bytes": 14448897,
+   "sha256": "f484e31cafe55d81ad9d29025e1a260de6c1528b366b450634238c9b1235fdfb",
+   "mtime_utc": "2026-12-21T02:18:02.204625+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capWIN-J6GMIG1DQE5-172.31.65.51.1845.pcap",
+   "size_bytes": 377619407,
+   "sha256": "44e62b5686886772e1b9bc656660d265407a97023202ee7474721b56cffe80f6",
+   "mtime_utc": "2026-12-21T02:52:00.702489+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capWIN-J6GMIG1DQE5-172.31.65.58.1845.pcap",
+   "size_bytes": 362716375,
+   "sha256": "74f7a67b22d9d1522938d89d51dfee1dbb7c5905191487921938452b90d7a3fd",
+   "mtime_utc": "2026-12-21T02:52:00.837489+00:00"
+  },
+  {
+   "path": "data/packet_features_full/_tmp_Wednesday-28-02-2018_capWIN-J6GMIG1DQE5-172.31.67.19.1861.pcap",
+   "size_bytes": 316912683,
+   "sha256": "d64c7c61b6921623564f3eb5b672e73594c545cabd462e668c0d2812c1d2e455",
+   "mtime_utc": "2026-12-21T00:53:12.481955+00:00"
+  }
+ ]
+}
