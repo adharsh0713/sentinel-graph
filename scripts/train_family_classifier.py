@@ -25,7 +25,7 @@ from torch.utils.data import DataLoader, TensorDataset
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.pipeline.data_pipeline import correct_cic_12h_timestamps  # noqa: E402
-from src.pipeline.mitre import FAMILIES, MITRE_MAP, family_for_label  # noqa: E402
+from src.pipeline.mitre import FAMILIES, MITRE_MAP, family_for_label, require_known_labels  # noqa: E402
 
 DAYS = {
     "train": ["Wednesday-14-02-2018", "Thursday-15-02-2018", "Friday-16-02-2018",
@@ -38,7 +38,7 @@ FAM_IDX = {f: i for i, f in enumerate(FAMILIES)}
 
 def family_counts_for_day(day: str) -> dict[int, Counter]:
     """bin epoch-second -> Counter of family flow counts."""
-    cache = ROOT / "data/family_labels" / f"{day}.corrected12h.json"  # ADR-0019: old cache used scrambled bins
+    cache = ROOT / "data/family_labels" / f"{day}.corrected12h.v2.json"  # ADR-0019 scrambled bins; v2: ADR-0086 LOIC-UDP mapping, v1 cache is defective for 21 Feb and must not be reused
     if cache.exists():
         return {int(k): Counter(v) for k, v in json.loads(cache.read_text()).items()}
     raw = ROOT / "data/raw/CIC-IDS2018" / f"{day}_TrafficForML_CICFlowMeter.csv"
@@ -59,7 +59,9 @@ def family_counts_for_day(day: str) -> dict[int, Counter]:
                 continue
             bins.setdefault(int(b), Counter())[fam] += 1
     if unknown:
-        print(f"WARNING {day}: unknown labels {dict(unknown)}")
+        # Programme 3 ADR-0086: unknown attack labels must surface, never
+        # be silently dropped into the benign family target.
+        require_known_labels(unknown.keys())
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps({str(k): dict(v) for k, v in bins.items()}))
     return bins

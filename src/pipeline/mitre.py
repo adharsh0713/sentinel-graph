@@ -22,6 +22,11 @@ LABEL_TO_FAMILY = {
     "dos attacks-slowloris": "dos",
     "ddos attacks-loic-http": "ddos",
     "ddos attacks-loic-udp": "ddos",
+    # Actual CSE-CIC-IDS2018 raw label uses singular "attack"
+    # (Wednesday-21-02-2018, 1,730 flows). Its absence silently dropped
+    # those flows from the family target (postmortem label audit §7,
+    # Programme 3 ADR-0086). Binary presence was unaffected.
+    "ddos attack-loic-udp": "ddos",
     "ddos attack-hoic": "ddos",
     "infilteration": "infiltration",
     "infiltration": "infiltration",
@@ -68,5 +73,47 @@ MITRE_MAP = {
 }
 
 
+def canonical_label(label: object) -> str:
+    """Canonical form for lookup: stripped, case-folded, single-spaced."""
+    return " ".join(str(label).strip().casefold().split())
+
+
 def family_for_label(label: str) -> str | None:
-    return LABEL_TO_FAMILY.get(str(label).strip().lower())
+    """Family for a raw label, or None if unmapped.
+
+    None means *unknown*, never benign. Callers building family targets
+    must surface unmapped non-benign labels (see audit_label and
+    require_known_labels) instead of dropping them.
+    """
+    return LABEL_TO_FAMILY.get(canonical_label(label))
+
+
+def audit_label(label: object) -> dict:
+    """Reconcile one raw label across binary presence and family target.
+
+    Binary presence follows the dataset convention used by
+    data_pipeline.clean_flows: every non-"Benign" label is attack.
+    Family is the stricter table above. An unmapped attack label keeps
+    binary_attack=1 with family=None and status="unknown_attack" so it
+    can never silently become a benign family example.
+    """
+    canonical = canonical_label(label)
+    family = LABEL_TO_FAMILY.get(canonical)
+    if canonical == "benign":
+        return {"original": str(label), "canonical": canonical,
+                "family": "benign", "binary_attack": 0, "status": "benign"}
+    if family is not None:
+        return {"original": str(label), "canonical": canonical,
+                "family": family, "binary_attack": 1, "status": "mapped_attack"}
+    return {"original": str(label), "canonical": canonical,
+            "family": None, "binary_attack": 1, "status": "unknown_attack"}
+
+
+def require_known_labels(labels) -> None:
+    """Raise if any label is an unmapped (unknown) attack label."""
+    unknown = sorted({canonical_label(v) for v in labels
+                      if audit_label(v)["status"] == "unknown_attack"})
+    if unknown:
+        raise ValueError(
+            f"unknown attack label(s) with no family mapping: {unknown}; "
+            "add an authoritative mapping instead of dropping them")
